@@ -1,0 +1,24 @@
+
+  services:
+    db:
+      image: postgres:17
+      container_name: fristo_db
+      restart: unless-stopped
+      environment:
+        POSTGRES_DB: ${POSTGRES_DB}
+        POSTGRES_USER: ${POSTGRES_USER}
+        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ports:
+        - "5432:5432"
+      volumes:
+        - fristo_pgdata:/var/lib/postgresql/data
+
+    redis:
+      image: redis:7-alpine
+      container_name: fristo_redis
+      restart: unless-stopped
+      ports:
+        - "6379:6379"
+
+  volumes:
+    fristo_pgdata:
