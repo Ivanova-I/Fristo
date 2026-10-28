@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Databases
+db.sqlite3
+
+# Secrets
+.env
+
+# PyCharm
+.idea/
+
+# Uploads and collected static files
+media/
+staticfiles/
+
+# Celery beat
+celerybeat-schedule*
