@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Never miss a deadline" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">{% translate "Frist = deadline" %}</span>
+    <h1>{% translate "Every date that matters, in one place." %}</h1>
+    <p class="hero-lead">
+      {% translate "Enter a contract once. Fristo works out the last day to cancel and reminds you before it passes." %}
+    </p>
+    <div class="btn-row">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'home' %}">{% translate "Go to my overview" %}</a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'login' %}">{% translate "Log in" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-preview" aria-label="{% translate 'Example of upcoming deadlines' %}">
+    <div class="cal-page is-red">
+      <div class="cal-month">{% translate "Nov" %}</div>
+      <span class="cal-day">14</span>
+      <span class="cal-title">{% translate "Gym" %}</span>
+      <span class="stamp stamp-red">{% translate "5 days left" %}</span>
+    </div>
+    <div class="cal-page is-amber">
+      <div class="cal-month">{% translate "Dec" %}</div>
+      <span class="cal-day">2</span>
+      <span class="cal-title">{% translate "Tax letter" %}</span>
+      <span class="stamp stamp-amber">{% translate "23 days left" %}</span>
+    </div>
+    <div class="cal-page">
+      <div class="cal-month">{% translate "Mar" %}</div>
+      <span class="cal-day">31</span>
+      <span class="cal-title">{% translate "Electricity" %}</span>
+      <span class="stamp stamp-green">{% translate "142 days left" %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">{% translate "How Fristo helps" %}</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">📄</div>
+      <h3>{% translate "Contracts" %}</h3>
+      <p class="muted">{% translate "Start date, minimum term (Mindestlaufzeit) and notice period (Kündigungsfrist). Fristo calculates the last day to cancel." %}</p>
+    </article>
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">✉️</div>
+      <h3>{% translate "Letters" %}</h3>
+      <p class="muted">{% translate "Keep track of official letters and when you have to answer them, so nothing stays unanswered." %}</p>
+    </article>
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">🔔</div>
+      <h3>{% translate "Reminders" %}</h3>
+      <p class="muted">{% translate "An email before each deadline, as many days ahead as you choose." %}</p>
+    </article>
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">🔒</div>
+      <h3>{% translate "Private by design" %}</h3>
+      <p class="muted">{% translate "Only you can see your contracts and letters. Not other users, and not the admin panel." %}</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

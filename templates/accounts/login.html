@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="paper auth-card">
+    <h1 class="text-center">{% translate "Welcome back" %}</h1>
+    <p class="text-center muted">{% translate "Log in to see your contracts and deadlines." %}</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% include "partials/form_field.html" with field=form.username %}
+      {% include "partials/form_field.html" with field=form.password %}
+
+      {# Sends the user back to the page they wanted after login #}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Log in" %}</button>
+    </form>
+
+    {# Add later: "Forgot your password?" (password_reset) and "Sign up" (register) links #}
+  </div>
+</div>
+{% endblock %}

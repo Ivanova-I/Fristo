@@ -1,0 +1,13 @@
+{# Usage: {% include "partials/form_field.html" with field=form.username %} #}
+<div class="form-field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}
+    <p class="help-text" id="{{ field.id_for_label }}-help">{{ field.help_text|safe }}</p>
+  {% endif %}
+  {% if field.errors %}
+    <ul class="field-error">
+      {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>

@@ -1,0 +1,35 @@
+{% load i18n %}
+<header class="site-header">
+  <nav class="container nav" aria-label="{% translate 'Main navigation' %}">
+    <a class="brand" href="{% url 'home' %}">
+      Fristo
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label">{% translate "Menu" %}</label>
+
+    <ul class="nav-links">
+      <li>
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
+          {% translate "Home" %}
+        </a>
+      </li>
+      {% if user.is_authenticated %}
+        {# Add links here as the pages are built: Dashboard, Contracts, Letters #}
+        <li>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-button">{% translate "Log out" %}</button>
+          </form>
+        </li>
+      {% else %}
+        <li>
+          <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>
+            {% translate "Log in" %}
+          </a>
+        </li>
+        {# Add the "Sign up" link once the register URL exists #}
+      {% endif %}
+    </ul>
+  </nav>
+</header>
