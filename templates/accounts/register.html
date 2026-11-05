@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Sign up" %}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="paper auth-card">
+    <h1 class="text-center">{% translate "Create your account" %}</h1>
+    <p class="text-center muted">{% translate "Free, private, and only yours." %}</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        {% include "partials/form_field.html" with field=field %}
+      {% endfor %}
+
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Sign up" %}</button>
+    </form>
+
+    <p class="auth-footer">
+      {% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
