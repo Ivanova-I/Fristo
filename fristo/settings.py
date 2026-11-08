@@ -33,7 +33,7 @@ ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
-
+PASSWORD_RESET_TIMEOUT = 3600
 # Application definition
 
 INSTALLED_APPS = [

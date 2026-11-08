@@ -27,7 +27,12 @@
       <button type="submit" class="btn btn-primary btn-block">{% translate "Log in" %}</button>
     </form>
 
-    {# Add later: "Forgot your password?" (password_reset) and "Sign up" (register) links #}
+         <p class="text-center muted">
+      <a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
+    </p>
+    <p class="text-center muted">
+      {% translate "No account yet?" %} <a href="{% url 'register' %}">{% translate "Sign up" %}</a>
+    </p>
   </div>
 </div>
 {% endblock %}
