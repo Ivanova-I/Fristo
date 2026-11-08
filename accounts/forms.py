@@ -11,3 +11,16 @@ class UserRegisterForm(UserCreationForm):
                       'username': 'The name you log in with. Letters, numbers and @ . + - _ only'}
         widgets = {'username': forms.TextInput(attrs={'placeholder': 'example_name'}),
                    'email': forms.EmailInput(attrs={'placeholder': 'example@email.com'}), }
+
+
+User = get_user_model()
+
+
+class ProfileEditForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].disabled = True
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'reminder_days_before']
+
