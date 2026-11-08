@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Privacy" %}{% endblock %}
+
+{% block content %}
+<div class="text-page">
+  <div class="page-head">
+    <h1>{% translate "Your data stays yours" %}</h1>
+    <p>{% translate "In plain words: what Fristo stores, who can see it, and how to remove it." %}</p>
+  </div>
+
+  <h2>{% translate "What we store" %}</h2>
+  <ul>
+    <li>{% translate "Your username, email address and the number of days you want to be reminded ahead." %}</li>
+    <li>{% translate "The contracts, letters, categories and tags you add. Nothing else is required: no address, no bank details, no document scans." %}</li>
+  </ul>
+
+  <h2>{% translate "Who can see it" %}</h2>
+  <ul>
+    <li>{% translate "Only you. Other users cannot open your pages, even if they guess the address." %}</li>
+    <li>{% translate "Not the administrators either: contracts and letters are deliberately not available in the admin area." %}</li>
+  </ul>
+
+  <h2>{% translate "What we do not do" %}</h2>
+  <ul>
+    <li>{% translate "No advertising, no tracking, no selling or sharing of data." %}</li>
+    <li>{% translate "The only cookies are the ones the site needs to keep you logged in and to protect forms." %}</li>
+  </ul>
+
+  <h2>{% translate "Emails" %}</h2>
+  <p>{% translate "We send deadline reminders, a welcome message, and password reset links to the address you gave us." %}</p>
+
+  <h2>{% translate "Take control" %}</h2>
+  <ul>
+    <li>{% translate "Change your details any time on your profile page." %}</li>
+    <li>{% translate "Delete your account on your profile page. Everything you added is deleted with it." %}</li>
+  </ul>
+
+  <p class="muted">{% translate "Fristo is a student project by Iva Ivanova." %}</p>
+</div>
+{% endblock %}

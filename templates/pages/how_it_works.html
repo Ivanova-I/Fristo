@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "How it works" %}{% endblock %}
+
+{% block content %}
+<div class="text-page">
+  <div class="page-head">
+    <h1>{% translate "How Fristo works" %}</h1>
+    <p>{% translate "Three steps, then Fristo keeps watch for you." %}</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h3>{% translate "Add your contracts" %}</h3>
+      <p class="muted">{% translate "Enter the start date, the first term, the renewal term and the notice period. That is all Fristo needs." %}</p>
+    </li>
+    <li>
+      <h3>{% translate "Fristo does the math" %}</h3>
+      <p class="muted">{% translate "It works out the last day you can cancel and shows how many days are left, with a red, amber or green stamp." %}</p>
+    </li>
+    <li>
+      <h3>{% translate "You get a reminder" %}</h3>
+      <p class="muted">{% translate "An email arrives before the deadline, as many days ahead as you choose in your profile." %}</p>
+    </li>
+  </ol>
+
+  <h2>{% translate "German terms, explained" %}</h2>
+  <dl class="glossary">
+    <dt>Frist</dt>
+    <dd>{% translate "A deadline. Hence the name Fristo." %}</dd>
+    <dt>Kündigungsfrist</dt>
+    <dd>{% translate "Notice period: how many days or weeks before the term ends you must cancel." %}</dd>
+    <dt>Mindestlaufzeit</dt>
+    <dd>{% translate "Minimum term: how long the contract runs before you can cancel it at all." %}</dd>
+    <dt>Vertragsverlängerung</dt>
+    <dd>{% translate "Renewal: many contracts renew automatically for another term if you do not cancel in time." %}</dd>
+    <dt>Widerspruch</dt>
+    <dd>{% translate "Objection: a written answer to an official letter or a decision, usually with its own deadline." %}</dd>
+  </dl>
+
+  <p class="muted">{% translate "Fristo shows a calculated date, not legal advice. Contracts count notice periods in different ways, so always check your contract." %}</p>
+</div>
+{% endblock %}

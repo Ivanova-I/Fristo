@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Delete account" %}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="paper auth-card">
+    <h1 class="text-center">{% translate "Delete your account?" %}</h1>
+    <p class="text-center">
+      {% blocktranslate with name=user.username %}You are about to delete the account <strong>{{ name }}</strong>.{% endblocktranslate %}
+    </p>
+    <p class="muted">
+      {% translate "Your contracts, letters, categories and tags will be deleted too. This cannot be undone." %}
+    </p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="btn-row">
+        <button type="submit" class="btn btn-danger">{% translate "Yes, delete everything" %}</button>
+        <a class="btn btn-secondary" href="{% url 'profile' %}">{% translate "No, keep my account" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

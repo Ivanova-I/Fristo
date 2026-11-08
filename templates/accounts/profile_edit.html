@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Edit profile" %}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="paper auth-card">
+    <h1 class="text-center">{% translate "Edit profile" %}</h1>
+
+    {# enctype is already set for the avatar upload that comes later #}
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        {% include "partials/form_field.html" with field=field %}
+      {% endfor %}
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">{% translate "Save changes" %}</button>
+        <a class="btn btn-secondary" href="{% url 'profile' %}">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

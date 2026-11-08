@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My profile" %}{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="paper">
+    <div class="page-head">
+      <h1>{% translate "My profile" %}</h1>
+      <p>{% translate "Only you can see this page." %}</p>
+    </div>
+
+    <dl class="detail-list">
+      <div><dt>{% translate "Username" %}</dt><dd>{{ user.username }}</dd></div>
+      <div><dt>{% translate "Email" %}</dt><dd>{{ user.email }}</dd></div>
+      <div><dt>{% translate "Reminder" %}</dt><dd>{{ user.reminder_days_before }} {% translate "days before a deadline" %}</dd></div>
+      <div><dt>{% translate "Member since" %}</dt><dd>{{ user.date_joined|date:"j M Y" }}</dd></div>
+    </dl>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{% url 'profile_edit' %}">{% translate "Edit profile" %}</a>
+      <a class="btn btn-secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a>
+    </div>
+
+    <section class="danger-zone">
+      <h2>{% translate "Delete account" %}</h2>
+      <p>{% translate "This removes your account and everything in it. It cannot be undone." %}</p>
+      <a class="btn btn-danger" href="{% url 'account_delete' %}">{% translate "Delete my account" %}</a>
+    </section>
+  </div>
+</div>
+{% endblock %}
