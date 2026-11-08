@@ -1,9 +1,11 @@
+from django.contrib.auth import logout
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
-from django.views.generic import CreateView, TemplateView, UpdateView
-from django.urls import reverse_lazy
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, TemplateView, UpdateView, DeleteView
+
 from .forms import UserRegisterForm, ProfileEditForm
 
 
@@ -38,4 +40,15 @@ class ProfileEditView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return self.request.user
 
 
+class ProfileDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
+    template_name = 'accounts/account_confirm_delete.html'
+    success_url = reverse_lazy('home')
+    success_message = 'Your account has been deleted!'
 
+    def get_object(self, queryset=None):
+        return self.request.user
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        logout(self.request)
+        return response
