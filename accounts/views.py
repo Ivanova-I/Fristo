@@ -3,6 +3,7 @@ from django.views.generic import CreateView
 from django.urls import reverse_lazy
 from .forms import UserRegisterForm
 from django.contrib.messages.views import SuccessMessageMixin
+from django.shortcuts import redirect
 
 
 class Login(LoginView):
@@ -15,3 +16,8 @@ class UserRegisterView(SuccessMessageMixin, CreateView):
     template_name = 'accounts/register.html'
     success_url = reverse_lazy('login')
     success_message = 'Your account has successfully been created! You are now able to log in'
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect('home')
+        return super().dispatch(request, *args, **kwargs)
