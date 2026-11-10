@@ -1,13 +1,14 @@
 {% load i18n %}
 <footer class="site-footer">
   <div class="container footer-inner">
-        <p>
+    <p>
       &copy; {% now "Y" %} Fristo · {% translate "Your deadlines, your data." %}<br>
       {% translate "Created by" %} <a href="https://github.com/Ivanova-I" target="_blank" rel="noopener">Iva Ivanova</a>
     </p>
     <ul class="footer-links">
       <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
-      {# Add later: How it works, Privacy #}
+      <li><a href="{% url 'how_it_works' %}">{% translate "How it works" %}</a></li>
+      <li><a href="{% url 'privacy' %}">{% translate "Privacy" %}</a></li>
     </ul>
   </div>
 </footer>

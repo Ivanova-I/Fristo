@@ -22,4 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
     path('accounts/', include('accounts.urls')),
+    path('how-it-works/', TemplateView.as_view(template_name='pages/how_it_works.html'), name='how_it_works'),
+    path('privacy/', TemplateView.as_view(template_name='pages/privacy.html'), name='privacy'),
 ]
