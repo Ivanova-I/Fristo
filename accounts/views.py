@@ -2,6 +2,7 @@ from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
+from django.utils.translation import gettext_lazy as _
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, TemplateView, UpdateView, DeleteView
 from django.contrib.auth.views import (LoginView, PasswordResetView, PasswordResetDoneView,
@@ -20,7 +21,7 @@ class UserRegisterView(SuccessMessageMixin, CreateView):
     form_class = UserRegisterForm
     template_name = 'accounts/register.html'
     success_url = reverse_lazy('login')
-    success_message = 'Your account has successfully been created! You are now able to log in'
+    success_message = _('Your account has successfully been created! You are now able to log in')
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
@@ -36,7 +37,7 @@ class ProfileEditView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     template_name = 'accounts/profile_edit.html'
     form_class = ProfileEditForm
     success_url = reverse_lazy('profile')
-    success_message = 'Your profile has been updated!'
+    success_message = _('Your profile has been updated!')
 
     def get_object(self, queryset=None):
         return self.request.user
@@ -45,7 +46,7 @@ class ProfileEditView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
 class ProfileDeleteView(LoginRequiredMixin, SuccessMessageMixin, DeleteView):
     template_name = 'accounts/account_confirm_delete.html'
     success_url = reverse_lazy('home')
-    success_message = 'Your account has been deleted!'
+    success_message = _('Your account has been deleted!')
 
     def get_object(self, queryset=None):
         return self.request.user
