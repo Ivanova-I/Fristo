@@ -31,7 +31,7 @@ class ProfileEditForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'reminder_days_before']
+        fields = ['username', 'email', 'reminder_days_before', 'avatar']
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()
@@ -40,3 +40,9 @@ class ProfileEditForm(forms.ModelForm):
         if already_exists:
             raise forms.ValidationError(_('Email address already exists.'))
         return email
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get('avatar')
+        if avatar and avatar.size > 2 * 1024 * 1024:
+            raise forms.ValidationError(_('Avatar size must be 2 MB or smaller'))
+        return avatar

@@ -8,7 +8,12 @@
   <div class="paper auth-card">
     <h1 class="text-center">{% translate "Edit profile" %}</h1>
 
-    {# enctype is already set for the avatar upload that comes later #}
+    {% if user.avatar %}
+      <div class="avatar-preview">
+        <img src="{{ user.avatar.url }}" alt="{% translate 'Your current avatar' %}" class="avatar avatar-lg">
+      </div>
+    {% endif %}
+
     <form method="post" enctype="multipart/form-data" novalidate>
       {% csrf_token %}
 
