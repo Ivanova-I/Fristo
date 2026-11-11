@@ -1,8 +1,10 @@
+from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from .forms import UserRegisterForm
 
 User = get_user_model()
+
 
 class DuplicateEmail(TestCase):
     def setUp(self):
@@ -16,9 +18,16 @@ class DuplicateEmail(TestCase):
             data={
                 'username': 'anna1',
                 'email': 'ANNA@Example.com',
-                'password1' : 'aNna!23@',
-                'password2' : 'aNna!23@',
+                'password1': 'aNna!23@',
+                'password2': 'aNna!23@',
             }
         )
         self.assertFalse(form.is_valid())
         self.assertIn('email', form.errors)
+
+
+class GroupPermissionsTests(TestCase):
+    def test_support_group_permission(self):
+        support_group = Group.objects.get(name='Support')
+        codenames = set(support_group.permissions.values_list('codename', flat=True))
+        self.assertEqual(codenames, {'view_appuser', 'change_appuser'})
