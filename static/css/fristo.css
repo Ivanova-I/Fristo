@@ -564,3 +564,19 @@ main { flex: 1; padding: var(--space-5) 0; }
 .avatar-lg { width: 96px; height: 96px; }
 .avatar-sm { width: 32px; height: 32px; }
 .avatar-preview { display: flex; justify-content: center; margin-bottom: 1rem; }
+
+/* Profile link in the nav */
+.nav-profile { display: inline-flex; align-items: center; gap: 0.5rem; }
+.avatar-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: var(--color-ink);
+  background: var(--color-ink-soft);
+}
+
+/* Profile head with avatar */
+.profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
+.avatar-lg.avatar-initial { font-size: 2.5rem; }

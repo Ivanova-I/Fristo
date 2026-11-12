@@ -6,7 +6,12 @@
 {% block content %}
 <div class="narrow">
   <div class="paper">
-    <div class="page-head">
+    <div class="page-head profile-head">
+      {% if user.avatar %}
+        <img src="{{ user.avatar.url }}" alt="{% translate 'Your avatar' %}" class="avatar avatar-lg">
+      {% else %}
+        <span class="avatar avatar-lg avatar-initial" aria-hidden="true">{{ user.username|first|upper }}</span>
+      {% endif %}
       <h1>{% translate "My profile" %}</h1>
       <p>{% translate "Only you can see this page." %}</p>
     </div>
@@ -20,13 +25,13 @@
 
     <div class="btn-row">
       <a class="btn btn-primary" href="{% url 'profile_edit' %}">{% translate "Edit profile" %}</a>
-     {<a class="btn btn-secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a>}
+      <a class="btn btn-secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a>
     </div>
 
     <section class="danger-zone">
       <h2>{% translate "Delete account" %}</h2>
       <p>{% translate "This removes your account and everything in it. It cannot be undone." %}</p>
-      {<a class="btn btn-danger" href="{% url 'profile_delete' %}">{% translate "Delete my account" %}</a>}
+      <a class="btn btn-danger" href="{% url 'profile_delete' %}">{% translate "Delete my account" %}</a>
     </section>
   </div>
 </div>

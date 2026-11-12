@@ -17,6 +17,16 @@
       {% if user.is_authenticated %}
         {# Add links here as the pages are built: Dashboard, Contracts, Letters #}
         <li>
+          <a class="nav-profile" href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>
+            {% if user.avatar %}
+              <img src="{{ user.avatar.url }}" alt="" class="avatar avatar-sm">
+            {% else %}
+              <span class="avatar avatar-sm avatar-initial" aria-hidden="true">{{ user.username|first|upper }}</span>
+            {% endif %}
+            {% translate "Profile" %}
+          </a>
+        </li>
+        <li>
           <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit" class="link-button">{% translate "Log out" %}</button>
@@ -28,7 +38,11 @@
             {% translate "Log in" %}
           </a>
         </li>
-        {# Add the "Sign up" link once the register URL exists #}
+        <li>
+          <a href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>
+            {% translate "Sign up" %}
+          </a>
+        </li>
       {% endif %}
     </ul>
   </nav>
