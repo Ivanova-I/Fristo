@@ -43,7 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accounts', 'contracts'
+    'accounts',
+    'contracts',
+    'providers',
 ]
 AUTH_USER_MODEL = 'accounts.AppUser'
 MIDDLEWARE = [
