@@ -4,10 +4,139 @@
 {% block title %}{% translate "Page not found" %}{% endblock %}
 
 {% block content %}
-<section class="error-page">
-  <p class="error-code">404</p>
-  <h1>{% translate "This page doesn't exist" %}</h1>
-  <p class="muted">{% translate "Maybe the address has a typo, or the page was deleted." %}</p>
-  <a class="btn btn-primary" href="{% url 'home' %}">{% translate "Back to home" %}</a>
+<style>
+  .e404 {
+    max-width: 640px;
+    margin: 2rem auto 3rem;
+    text-align: center;
+  }
+
+  /* the tear-off calendar page */
+  .e404-page {
+    position: relative;
+    width: 220px;
+    margin: 0 auto 2rem;
+    background: var(--paper, #fffdf7);
+    color: var(--ink, #1f2a44);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(31, 42, 68, .18);
+    transform: rotate(-4deg);
+    transform-origin: top center;
+    animation: e404-swing 4s ease-in-out infinite;
+  }
+  .e404-page::before {            /* the two binder rings */
+    content: "";
+    position: absolute;
+    top: -10px; left: 50%;
+    width: 120px; height: 18px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(circle, var(--ink, #1f2a44) 5px, transparent 6px) left center / 18px 18px no-repeat,
+      radial-gradient(circle, var(--ink, #1f2a44) 5px, transparent 6px) right center / 18px 18px no-repeat;
+  }
+  .e404-month {
+    background: var(--red, #c0392b);
+    color: #fff;
+    font-family: "Caveat", cursive;
+    font-size: 1.6rem;
+    padding: .35rem 0;
+    border-radius: 6px 6px 0 0;
+    letter-spacing: .05em;
+  }
+  .e404-day {
+    font-family: "Caveat", cursive;
+    font-size: 6.5rem;
+    line-height: 1;
+    padding: 1rem 0 .25rem;
+  }
+  .e404-weekday {
+    font-size: .95rem;
+    padding-bottom: 1.25rem;
+    opacity: .75;
+  }
+  .e404-torn {                     /* ripped bottom edge */
+    height: 14px;
+    background:
+      linear-gradient(135deg, var(--paper, #fffdf7) 50%, transparent 50%) 0 0 / 14px 14px repeat-x,
+      linear-gradient(225deg, var(--paper, #fffdf7) 50%, transparent 50%) 0 0 / 14px 14px repeat-x;
+    margin-bottom: -14px;
+  }
+
+  /* the rubber stamp */
+  .e404-stamp {
+    position: absolute;
+    right: -38px; top: 92px;
+    padding: .25rem .7rem;
+    border: 3px solid var(--red, #c0392b);
+    border-radius: 6px;
+    color: var(--red, #c0392b);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transform: rotate(14deg);
+    background: rgba(255, 253, 247, .85);
+    animation: e404-stamp .5s cubic-bezier(.2, 1.6, .4, 1) .4s both;
+  }
+
+  .e404 h1 {
+    font-family: "Caveat", cursive;
+    font-size: 2.6rem;
+    margin: .5rem 0;
+    color: var(--ink, #1f2a44);
+  }
+  .e404 p { margin: .4rem auto; max-width: 30rem; }
+  .e404-fact {
+    display: inline-block;
+    margin: 1.25rem 0 1.5rem;
+    padding: .5rem .9rem;
+    background: rgba(31, 42, 68, .06);
+    border-left: 4px solid var(--amber, #e6a23c);
+    border-radius: 4px;
+    font-size: .95rem;
+    text-align: left;
+  }
+  .e404-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+
+  @keyframes e404-swing {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(3deg); }
+  }
+  @keyframes e404-stamp {
+    from { transform: rotate(14deg) scale(2.2); opacity: 0; }
+    to   { transform: rotate(14deg) scale(1);   opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .e404-page, .e404-stamp { animation: none; }
+  }
+</style>
+
+<section class="e404">
+  <div class="e404-page" aria-hidden="true">
+    <div class="e404-month">{% translate "ERR" %}</div>
+    <div class="e404-day">404</div>
+    <div class="e404-weekday">{% translate "Nonexistentday" %}</div>
+    <div class="e404-torn"></div>
+    <span class="e404-stamp">{% translate "Not found" %}</span>
+  </div>
+
+  <h1>{% translate "This page missed its deadline." %}</h1>
+
+  <p>{% translate "We looked everywhere: in the drawer, under the sofa, even in the folder labelled “Important (really important)”." %}</p>
+  <p>{% translate "It seems this page was cancelled on time. Unlike that gym membership." %}</p>
+
+  <div class="e404-fact">
+    <strong>{% translate "Fun fact:" %}</strong>
+    {% translate "In German, a missed deadline is a “Fristversäumnis”. This page has one." %}
+  </div>
+
+  <div class="e404-actions">
+    <a href="{% url 'home' %}" class="btn btn-primary">{% translate "Back to home" %}</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'contracts:contract-list' %}" class="btn">{% translate "My contracts" %}</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn">{% translate "Log in" %}</a>
+    {% endif %}
+  </div>
 </section>
 {% endblock %}

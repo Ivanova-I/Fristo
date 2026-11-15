@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My contracts" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>{% translate "My contracts" %}</h1>
+    <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
+  </section>
+
+  {% if contracts %}
+    <ul class="card-list">
+      {% for contract in contracts %}
+        <li class="card">
+          <h2 class="card-title"><a href="{{ contract.get_absolute_url }}">{{ contract.name }}</a></h2>
+          <p class="card-meta">
+            {{ contract.category }}
+            {% if contract.provider %} · {{ contract.provider }}{% endif %}
+          </p>
+          <p class="card-meta">
+            {% translate "Monthly cost" %}: {{ contract.monthly_cost }} €
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No contracts yet." %}</p>
+      <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add your first contract" %}</a>
+    </div>
+  {% endif %}
+{% endblock %}

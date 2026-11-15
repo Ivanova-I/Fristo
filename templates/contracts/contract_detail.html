@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ contract.name }}{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'contracts:contract-list' %}">← {% translate "All contracts" %}</a></p>
+
+  <section class="card">
+    <h1 class="card-title">{{ contract.name }}</h1>
+
+    <p class="card-meta category-{{ contract.category.color }}">
+      {{ contract.category }}
+      {% if not contract.is_active %} · {% translate "Inactive" %}{% endif %}
+    </p>
+
+    <dl class="details">
+      <dt>{% translate "Provider" %}</dt>
+      <dd>{{ contract.provider|default:_("Not set") }}</dd>
+
+      <dt>{% translate "Start date" %}</dt>
+      <dd>{{ contract.start_date|date:"d.m.Y" }}</dd>
+
+      <dt>{% translate "First term" %}</dt>
+      <dd>
+        {% blocktranslate count months=contract.first_term_months %}{{ months }} month{% plural %}{{ months }} months{% endblocktranslate %}
+      </dd>
+
+      <dt>{% translate "Renewal term" %}</dt>
+      <dd>
+        {% if contract.renewal_term_months %}
+          {% blocktranslate count months=contract.renewal_term_months %}{{ months }} month{% plural %}{{ months }} months{% endblocktranslate %}
+        {% else %}
+          {% translate "No auto-renewal" %}
+        {% endif %}
+      </dd>
+
+      <dt>{% translate "Notice period" %}</dt>
+      <dd>
+        {% blocktranslate count days=contract.notice_period_days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}
+      </dd>
+
+      <dt>{% translate "Monthly cost" %}</dt>
+      <dd>{{ contract.monthly_cost }} €</dd>
+
+      <dt>{% translate "Tags" %}</dt>
+      <dd>
+        {% for tag in contract.tags.all %}
+          <span class="tag">{{ tag }}</span>
+        {% empty %}
+          {% translate "No tags" %}
+        {% endfor %}
+      </dd>
+    </dl>
+
+        {% if contract.notes %}
+      <h2>{% translate "Notes" %}</h2>
+      <p>{{ contract.notes|linebreaksbr }}</p>
+    {% endif %}
+
+    <div class="form-actions">
+      <a href="{% url 'contracts:contract-update' contract.pk %}" class="btn">{% translate "Edit" %}</a>
+      <a href="{% url 'contracts:contract-delete' contract.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
+    </div>
+  </section>
+{% endblock %}
