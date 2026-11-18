@@ -5,8 +5,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from .models import Contract
-
+from .models import Contract, Category
 
 
 class ContractForm(forms.ModelForm):
@@ -70,3 +69,32 @@ class ContractForm(forms.ModelForm):
             if notice_days > first_term * 30:
                 self.add_error("notice_period_days", _("Notice period can't be longer than the first term."), )
         return cleaned_data
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ["name", "color", "icon"]
+        labels = {
+            "name": _("Name"),
+            "color": _("Color"),
+            "icon": _("Icon"),
+        }
+
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop("user")
+        super().__init__(*args, **kwargs)
+
+        self.fields["name"].widget.attrs["placeholder"] = _("e.g. Internet")
+        self.fields["icon"].help_text = _('Shown next to the category name.')
+
+    def clean_name(self):
+        name = self.cleaned_data.get("name")
+        if not name:
+            return name
+        qs = Category.objects.filter(user=self.user, name__iexact=name)
+        if self.instance.pk:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise forms.ValidationError(_('You already have a category with that name.'))
+        return name

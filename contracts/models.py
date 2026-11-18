@@ -91,7 +91,7 @@ class Contract(models.Model):
         _("First term (months)"),
         validators=[MinValueValidator(1)],
     )
-    renewal_term_months = models.PositiveSmallIntegerField(_("Renewal term (months)"), )
+    renewal_term_months = models.PositiveSmallIntegerField(_("Renewal term (months)"), null=True, blank=True )
     notice_period_days = models.PositiveSmallIntegerField(_("Notice period days"), )
     monthly_cost = models.DecimalField(_("Monthly cost"),
                                        max_digits=10,
