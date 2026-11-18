@@ -5,8 +5,8 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.contrib.messages.views import SuccessMessageMixin
 from fristo.mixins import OwnerMixin, UserFormMixin
-from .forms import ContractForm, CategoryForm
-from .models import Contract, Category
+from .forms import ContractForm, CategoryForm, TagForm
+from .models import Contract, Category, Tag
 from django.db.models import Count, ProtectedError
 
 
@@ -91,3 +91,25 @@ class CategoryDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
         return redirect(self.get_success_url())
 
 
+class TagListView(OwnerMixin, ListView):
+    model = Tag
+
+    def get_queryset(self):
+        return super().get_queryset().annotate(contract_count=Count("contracts"))
+
+class TagCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateView):
+    model = Tag
+    form_class = TagForm
+    success_message = _('Tag created successfully')
+    success_url = reverse_lazy('contracts:tag-list')
+
+class TagUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
+    model = Tag
+    form_class = TagForm
+    success_message = _('Tag updated successfully')
+    success_url = reverse_lazy('contracts:tag-list')
+
+class TagDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
+    model = Tag
+    success_message = _('Tag deleted successfully')
+    success_url = reverse_lazy('contracts:tag-list')

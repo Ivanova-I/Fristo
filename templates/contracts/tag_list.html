@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My tags" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>{% translate "My tags" %}</h1>
+    <a href="{% url 'contracts:tag-create' %}" class="btn btn-primary">{% translate "Add tag" %}</a>
+  </section>
+
+  {% if tag_list %}
+    <ul class="card-list">
+      {% for tag in tag_list %}
+        <li class="card">
+          <h2 class="card-title">
+            <span class="category-icon category-icon--tag" aria-hidden="true"></span>
+            {{ tag.name }}
+          </h2>
+          <p class="card-meta">
+            {% blocktranslate count counter=tag.contract_count %}{{ counter }} contract{% plural %}{{ counter }} contracts{% endblocktranslate %}
+          </p>
+          <div class="btn-row">
+            <a href="{% url 'contracts:tag-update' tag.pk %}" class="btn">{% translate "Edit" %}</a>
+            <a href="{% url 'contracts:tag-delete' tag.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No tags yet. Tags are short labels like \"Yearly\" or \"Shared with partner\"." %}</p>
+      <a href="{% url 'contracts:tag-create' %}" class="btn btn-primary">{% translate "Add your first tag" %}</a>
+    </div>
+  {% endif %}
+{% endblock %}

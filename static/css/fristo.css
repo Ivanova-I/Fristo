@@ -632,6 +632,7 @@ main { flex: 1; padding: var(--space-5) 0; }
 .category-icon--music::before { content: "🎵"; }
 .category-icon--sport::before { content: "🏋️"; }
 .category-icon--wifi::before { content: "📶"; }
+.category-icon--tag::before { content: "🏷️"; }
 
 /* Django renders errors as <ul class="errorlist"> */
 .errorlist {

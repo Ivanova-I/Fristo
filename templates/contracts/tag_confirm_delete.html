@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktranslate with name=object.name %}Delete tag: {{ name }}?{% endblocktranslate %}{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="card-title">{% blocktranslate with name=object.name %}Delete tag: {{ name }}?{% endblocktranslate %}</h1>
+
+    {% with count=object.contracts.count %}
+      {% if count %}
+        <p class="message message-info">
+          {% blocktranslate count counter=count %}This tag is used on {{ counter }} contract. The contract stays; only the tag is removed from it.{% plural %}This tag is used on {{ counter }} contracts. The contracts stay; only the tag is removed from them.{% endblocktranslate %}
+        </p>
+      {% else %}
+        <p>{% translate "This cannot be undone." %}</p>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">{% translate "Yes, delete" %}</button>
+      <a href="{% url 'contracts:tag-list' %}" class="btn">{% translate "Cancel" %}</a>
+    </form>
+  </section>
+{% endblock %}

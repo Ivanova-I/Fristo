@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from .models import Contract, Category
+from .models import Contract, Category, Tag
 
 
 class ContractForm(forms.ModelForm):
@@ -36,7 +36,7 @@ class ContractForm(forms.ModelForm):
         }
         help_texts = {
             "first_term_months": _("How long the initial contract lasts."),
-            "renewal_term_months": _("0 = no automatic renewal."),
+            "renewal_term_months": _("Leave empty if the contract does not renew automatically."),
             "notice_period_days": _("Days before the end you must cancel."),
         }
         error_messages = {
@@ -97,4 +97,26 @@ class CategoryForm(forms.ModelForm):
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
             raise forms.ValidationError(_('You already have a category with that name.'))
+        return name
+
+
+class TagForm(forms.ModelForm):
+    class Meta:
+        model = Tag
+        fields = ["name"]
+
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop("user")
+        super().__init__(*args, **kwargs)
+        self.fields["name"].widget.attrs["placeholder"] = _("e.g. Yearly")
+
+    def clean_name(self):
+        name = self.cleaned_data.get("name")
+        if not name:
+            return name
+        qs = Tag.objects.filter(user=self.user, name__iexact=name)
+        if self.instance.pk:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise forms.ValidationError(_('You already have a tag with that name.'))
         return name
