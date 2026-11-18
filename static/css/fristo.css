@@ -580,3 +580,136 @@ main { flex: 1; padding: var(--space-5) 0; }
 /* Profile head with avatar */
 .profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
 .avatar-lg.avatar-initial { font-size: 2.5rem; }
+/* 12. List pages, form actions, Django errors, categories -- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.page-header h1 { margin: 0; }
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.card-list .card-title { font-size: 1.8rem; margin-bottom: var(--space-2); }
+.card-title a { text-decoration: none; }
+.card-meta { color: var(--color-muted); margin-bottom: var(--space-2); }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.category-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-right: var(--space-2);
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  font-size: 1.3rem;
+  vertical-align: middle;
+}
+.category-icon--heart::before { content: "❤️"; }
+.category-icon--house::before { content: "🏠"; }
+.category-icon--food::before { content: "🍎"; }
+.category-icon--letter::before { content: "✉️"; }
+.category-icon--book::before { content: "📚"; }
+.category-icon--card::before { content: "💳"; }
+.category-icon--car::before { content: "🚗"; }
+.category-icon--phone::before { content: "📱"; }
+.category-icon--paper::before { content: "📄"; }
+.category-icon--music::before { content: "🎵"; }
+.category-icon--sport::before { content: "🏋️"; }
+.category-icon--wifi::before { content: "📶"; }
+
+/* Django renders errors as <ul class="errorlist"> */
+.errorlist {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  color: var(--color-danger);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.form-errors .errorlist {
+  background: var(--color-danger-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Category color dot (one class per color comes next) */
+.category-dot {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: var(--space-1);
+  background: var(--color-muted);
+}
+/* 13. Mascot: calendar that waves hello -------------------- */
+.mascot { overflow: visible; cursor: pointer; max-width: 100%; height: auto; }
+
+.mascot .m-line { fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round; }
+.mascot .m-smile { stroke-width: 3; }
+.mascot .m-ink { fill: var(--color-ink); }
+.mascot .m-hand { fill: var(--color-surface); stroke: var(--color-ink); stroke-width: 3; }
+.mascot .m-page { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 3; }
+.mascot .m-strip { fill: var(--color-danger-strip); stroke: var(--color-ink); stroke-width: 3; }
+.mascot .m-cheek { fill: var(--color-danger-soft); }
+.mascot .m-month { font-family: var(--font-body); font-size: 13px; font-weight: 800; letter-spacing: 2px; fill: #fff; }
+.mascot .m-day { font-family: var(--font-hand); font-size: 42px; font-weight: 700; fill: var(--color-ink); }
+.mascot .m-hi { font-family: var(--font-hand); font-size: 24px; font-weight: 700; fill: var(--color-danger); }
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.hero-side .hero-preview { width: 100%; }
+.hero-mascot .mascot { display: block; width: 170px; height: auto; }
+
+@media (max-width: 720px) {
+  .hero-mascot .mascot { width: 120px; }
+}
+/* Hello when the page opens */
+.mascot .m-all { transform-box: fill-box; transform-origin: 50% 100%; animation: m-hop .6s ease-out 1; }
+.mascot .m-arm-r { transform-box: view-box; transform-origin: 128px 92px; animation: m-wave .45s ease-in-out 4 alternate; }
+.mascot .m-arm-l { transform-box: view-box; transform-origin: 32px 92px; }
+.mascot .m-leg-l { transform-box: view-box; transform-origin: 66px 140px; }
+.mascot .m-leg-r { transform-box: view-box; transform-origin: 94px 140px; }
+.mascot .m-eyes { transform-box: fill-box; transform-origin: center; animation: m-blink 4s infinite; }
+.mascot .m-hi { opacity: 0; transform-box: fill-box; animation: m-hi 2.4s ease-out .2s 1; }
+
+/* Funny dance on hover */
+.mascot:hover .m-all { animation: m-wiggle .35s ease-in-out infinite alternate; }
+.mascot:hover .m-arm-r { animation: m-wave .3s ease-in-out infinite alternate; }
+.mascot:hover .m-arm-l { animation: m-wave-l .3s ease-in-out infinite alternate; }
+.mascot:hover .m-leg-l { animation: m-kick .3s ease-in-out infinite alternate; }
+.mascot:hover .m-leg-r { animation: m-kick .3s ease-in-out infinite alternate-reverse; }
+
+@keyframes m-wave { from { transform: rotate(-15deg); } to { transform: rotate(20deg); } }
+@keyframes m-wave-l { from { transform: rotate(15deg); } to { transform: rotate(-20deg); } }
+@keyframes m-kick { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes m-wiggle { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes m-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-12px); } 80% { transform: translateY(-4px); } }
+@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes m-hi { 0% { opacity: 0; transform: translateY(6px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Accessibility: no motion for people who turned it off */
+@media (prefers-reduced-motion: reduce) {
+  .mascot * { animation: none !important; }
+  .mascot .m-hi { opacity: 1; }
+}

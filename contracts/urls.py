@@ -1,6 +1,9 @@
 from django.urls import path
 
-from .views import ContractListView, ContractDetailView, ContractCreateView, ContractUpdateView, ContractDeleteView
+from .views import (ContractListView, ContractDetailView, ContractCreateView,
+                    ContractUpdateView, ContractDeleteView,
+                    CategoryCreateView, CategoryListView,
+                    CategoryUpdateView, CategoryDeleteView)
 
 app_name = 'contracts'
 
@@ -10,5 +13,8 @@ urlpatterns = [
     path('create/', ContractCreateView.as_view(), name='contract-create'),
     path("<int:pk>/edit/", ContractUpdateView.as_view(), name="contract-update"),
     path("<int:pk>/delete/", ContractDeleteView.as_view(), name="contract-delete"),
-
+    path('categories/', CategoryListView.as_view(), name='category-list'),
+    path('categories/add/', CategoryCreateView.as_view(), name='category-create'),
+    path('categories/<int:pk>/edit/', CategoryUpdateView.as_view(), name='category-update'),
+    path('categories/<int:pk>/delete/', CategoryDeleteView.as_view(), name='category-delete'),
 ]

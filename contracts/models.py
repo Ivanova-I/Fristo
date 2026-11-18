@@ -29,6 +29,8 @@ class Category(models.Model):
         PHONE = 'phone', _('Phone')
         PAPER = 'paper', _('Paper')
         MUSIC = 'music', _('Music')
+        SPORT = 'sport', _('Sport')
+        WIFI = 'wifi', _('WiFi')
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                              related_name='categories',

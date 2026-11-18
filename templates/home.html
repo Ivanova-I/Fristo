@@ -19,25 +19,29 @@
       {% endif %}
     </div>
   </div>
-
-  <div class="hero-preview" aria-label="{% translate 'Example of upcoming deadlines' %}">
-    <div class="cal-page is-red">
-      <div class="cal-month">{% translate "Nov" %}</div>
-      <span class="cal-day">14</span>
-      <span class="cal-title">{% translate "Gym" %}</span>
-      <span class="stamp stamp-red">{% translate "5 days left" %}</span>
+     <div class="hero-side">
+    <div class="hero-mascot">
+      {% include "partials/mascot.html" %}
     </div>
-    <div class="cal-page is-amber">
-      <div class="cal-month">{% translate "Dec" %}</div>
-      <span class="cal-day">2</span>
-      <span class="cal-title">{% translate "Tax letter" %}</span>
-      <span class="stamp stamp-amber">{% translate "23 days left" %}</span>
-    </div>
-    <div class="cal-page">
-      <div class="cal-month">{% translate "Mar" %}</div>
-      <span class="cal-day">31</span>
-      <span class="cal-title">{% translate "Electricity" %}</span>
-      <span class="stamp stamp-green">{% translate "142 days left" %}</span>
+    <div class="hero-preview" aria-label="{% translate 'Example of upcoming deadlines' %}">
+      <div class="cal-page is-red">
+        <div class="cal-month">{% translate "Nov" %}</div>
+        <span class="cal-day">14</span>
+        <span class="cal-title">{% translate "Gym" %}</span>
+        <span class="stamp stamp-red">{% translate "5 days left" %}</span>
+      </div>
+      <div class="cal-page is-amber">
+        <div class="cal-month">{% translate "Dec" %}</div>
+        <span class="cal-day">2</span>
+        <span class="cal-title">{% translate "Tax letter" %}</span>
+        <span class="stamp stamp-amber">{% translate "23 days left" %}</span>
+      </div>
+      <div class="cal-page">
+        <div class="cal-month">{% translate "Mar" %}</div>
+        <span class="cal-day">31</span>
+        <span class="cal-title">{% translate "Electricity" %}</span>
+        <span class="stamp stamp-green">{% translate "142 days left" %}</span>
+      </div>
     </div>
   </div>
 </section>

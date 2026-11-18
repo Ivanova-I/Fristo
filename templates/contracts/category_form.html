@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% if object %}{% blocktranslate with name=object.name %}Edit category: {{ name }}{% endblocktranslate %}{% else %}{% translate "New category" %}{% endif %}
+{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="card-title">
+      {% if object %}{% blocktranslate with name=object.name %}Edit category: {{ name }}{% endblocktranslate %}{% else %}{% translate "New category" %}{% endif %}
+    </h1>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="form-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+          {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
+        <a href="{% url 'contracts:category-list' %}" class="btn">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My categories" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>{% translate "My categories" %}</h1>
+    <a href="{% url 'contracts:category-create' %}" class="btn btn-primary">{% translate "Add category" %}</a>
+  </section>
+
+  {% if category_list %}
+    <ul class="card-list">
+      {% for category in category_list %}
+        <li class="card">
+          <h2 class="card-title">
+  <span class="category-icon category-icon--{{ category.icon }}" aria-hidden="true"></span>
+  {{ category.name }}
+</h2>
+<p class="card-meta">
+  {% blocktranslate count counter=category.contract_count %}{{ counter }} contract{% plural %}{{ counter }} contracts{% endblocktranslate %}
+</p>
+          <div class="btn-row">
+            <a href="{% url 'contracts:category-update' category.pk %}" class="btn">{% translate "Edit" %}</a>
+            <a href="{% url 'contracts:category-delete' category.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No categories yet." %}</p>
+      <a href="{% url 'contracts:category-create' %}" class="btn btn-primary">{% translate "Add your first category" %}</a>
+    </div>
+  {% endif %}
+{% endblock %}

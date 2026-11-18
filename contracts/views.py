@@ -1,10 +1,13 @@
+from django.contrib import messages
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.contrib.messages.views import SuccessMessageMixin
 from fristo.mixins import OwnerMixin, UserFormMixin
-from .forms import ContractForm
-from .models import Contract
+from .forms import ContractForm, CategoryForm
+from .models import Contract, Category
+from django.db.models import Count, ProtectedError
 
 
 class ContractListView(OwnerMixin, ListView):
@@ -37,7 +40,7 @@ class ContractCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateV
     success_message = _('Contract created successfully')
 
 
-class ContractUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin,  UpdateView):
+class ContractUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
     model = Contract
     form_class = ContractForm
     template_name = "contracts/contract_form.html"
@@ -49,3 +52,42 @@ class ContractDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
     template_name = "contracts/contract_confirm_delete.html"
     success_message = _('Contract deleted successfully')
     success_url = reverse_lazy('contracts:contract-list')
+
+
+class CategoryListView(OwnerMixin, ListView):
+    model = Category
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        return qs.annotate(contract_count=Count("contracts"))
+
+
+class CategoryCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateView):
+    model = Category
+    form_class = CategoryForm
+    success_message = _('Category created successfully')
+    success_url = reverse_lazy('contracts:category-list')
+
+
+class CategoryUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
+    model = Category
+    form_class = CategoryForm
+    success_message = _('Category updated successfully')
+    success_url = reverse_lazy('contracts:category-list')
+
+
+class CategoryDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
+    model = Category
+    template_name = "contracts/category_confirm_delete.html"
+    success_message = _('Category deleted successfully')
+    success_url = reverse_lazy('contracts:category-list')
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, _('This category still has contracts. Move or delete them first.'))
+
+        return redirect(self.get_success_url())
+
+
