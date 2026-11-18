@@ -12,11 +12,11 @@ from django.db.models import Count, ProtectedError
 
 class ContractListView(OwnerMixin, ListView):
     model = Contract
-    template_name = 'contracts/contract_list.html'
-    context_object_name = 'contracts'
+    template_name = "contracts/contract_list.html"
+    context_object_name = "contracts"
 
     def get_queryset(self):
-        return super().get_queryset().select_related('category', 'provider')
+        return super().get_queryset().select_related("category", "provider")
 
 
 class ContractDetailView(OwnerMixin, DetailView):
@@ -37,21 +37,21 @@ class ContractCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateV
     model = Contract
     form_class = ContractForm
     template_name = "contracts/contract_form.html"
-    success_message = _('Contract created successfully')
+    success_message = _("Contract created successfully")
 
 
 class ContractUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
     model = Contract
     form_class = ContractForm
     template_name = "contracts/contract_form.html"
-    success_message = _('Contract updated successfully')
+    success_message = _("Contract updated successfully")
 
 
 class ContractDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
     model = Contract
     template_name = "contracts/contract_confirm_delete.html"
-    success_message = _('Contract deleted successfully')
-    success_url = reverse_lazy('contracts:contract-list')
+    success_message = _("Contract deleted successfully")
+    success_url = reverse_lazy("contracts:contract-list")
 
 
 class CategoryListView(OwnerMixin, ListView):
@@ -65,28 +65,28 @@ class CategoryListView(OwnerMixin, ListView):
 class CategoryCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateView):
     model = Category
     form_class = CategoryForm
-    success_message = _('Category created successfully')
-    success_url = reverse_lazy('contracts:category-list')
+    success_message = _("Category created successfully")
+    success_url = reverse_lazy("contracts:category-list")
 
 
 class CategoryUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
     model = Category
     form_class = CategoryForm
-    success_message = _('Category updated successfully')
-    success_url = reverse_lazy('contracts:category-list')
+    success_message = _("Category updated successfully")
+    success_url = reverse_lazy("contracts:category-list")
 
 
 class CategoryDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
     model = Category
     template_name = "contracts/category_confirm_delete.html"
-    success_message = _('Category deleted successfully')
-    success_url = reverse_lazy('contracts:category-list')
+    success_message = _("Category deleted successfully")
+    success_url = reverse_lazy("contracts:category-list")
 
     def form_valid(self, form):
         try:
             return super().form_valid(form)
         except ProtectedError:
-            messages.error(self.request, _('This category still has contracts. Move or delete them first.'))
+            messages.error(self.request, _("This category still has contracts. Move or delete them first."))
 
         return redirect(self.get_success_url())
 
@@ -97,19 +97,22 @@ class TagListView(OwnerMixin, ListView):
     def get_queryset(self):
         return super().get_queryset().annotate(contract_count=Count("contracts"))
 
+
 class TagCreateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, CreateView):
     model = Tag
     form_class = TagForm
-    success_message = _('Tag created successfully')
-    success_url = reverse_lazy('contracts:tag-list')
+    success_message = _("Tag created successfully")
+    success_url = reverse_lazy("contracts:tag-list")
+
 
 class TagUpdateView(OwnerMixin, UserFormMixin, SuccessMessageMixin, UpdateView):
     model = Tag
     form_class = TagForm
-    success_message = _('Tag updated successfully')
-    success_url = reverse_lazy('contracts:tag-list')
+    success_message = _("Tag updated successfully")
+    success_url = reverse_lazy("contracts:tag-list")
+
 
 class TagDeleteView(OwnerMixin, SuccessMessageMixin, DeleteView):
     model = Tag
-    success_message = _('Tag deleted successfully')
-    success_url = reverse_lazy('contracts:tag-list')
+    success_message = _("Tag deleted successfully")
+    success_url = reverse_lazy("contracts:tag-list")

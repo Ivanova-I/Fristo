@@ -86,7 +86,7 @@ class CategoryForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields["name"].widget.attrs["placeholder"] = _("e.g. Internet")
-        self.fields["icon"].help_text = _('Shown next to the category name.')
+        self.fields["icon"].help_text = _("Shown next to the category name.")
 
     def clean_name(self):
         name = self.cleaned_data.get("name")
@@ -96,7 +96,7 @@ class CategoryForm(forms.ModelForm):
         if self.instance.pk:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise forms.ValidationError(_('You already have a category with that name.'))
+            raise forms.ValidationError(_("You already have a category with that name."))
         return name
 
 
@@ -118,5 +118,5 @@ class TagForm(forms.ModelForm):
         if self.instance.pk:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise forms.ValidationError(_('You already have a tag with that name.'))
+            raise forms.ValidationError(_("You already have a tag with that name."))
         return name
