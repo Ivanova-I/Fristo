@@ -714,3 +714,16 @@ main { flex: 1; padding: var(--space-5) 0; }
   .mascot * { animation: none !important; }
   .mascot .m-hi { opacity: 1; }
 }
+
+.deadline-box {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 4px solid var(--color-ink);
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+.deadline-label { margin: 0; font-weight: 700; }
+.deadline-date { margin: 0.2rem 0; font-family: "Caveat", cursive; font-size: 2rem; }
+.deadline-days { margin: 0; }
+.hint { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.75; }
+.card-deadline { margin: 0.25rem 0; font-weight: 600; }

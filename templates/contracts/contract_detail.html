@@ -14,6 +14,26 @@
       {% if not contract.is_active %} · {% translate "Inactive" %}{% endif %}
     </p>
 
+    {% with deadline=contract.last_day_to_cancel days=contract.days_left %}
+      <div class="deadline-box">
+        {% if deadline %}
+          <p class="deadline-label">{% translate "Last day to cancel" %}</p>
+          <p class="deadline-date">{{ deadline|date:"d.m.Y" }}</p>
+          <p class="deadline-days">
+            {% if days == 0 %}
+              {% translate "Today!" %}
+            {% else %}
+              {% blocktranslate count days=days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
+            {% endif %}
+          </p>
+          <p class="hint">{% translate "This is a calculation, not legal advice. Please check your contract." %}</p>
+        {% else %}
+          <p class="deadline-label">{% translate "Expired" %}</p>
+          <p class="hint">{% translate "This contract has no auto-renewal and its term has ended." %}</p>
+        {% endif %}
+      </div>
+    {% endwith %}
+
     <dl class="details">
       <dt>{% translate "Provider" %}</dt>
       <dd>{{ contract.provider|default:_("Not set") }}</dd>
@@ -53,7 +73,7 @@
       </dd>
     </dl>
 
-        {% if contract.notes %}
+    {% if contract.notes %}
       <h2>{% translate "Notes" %}</h2>
       <p>{{ contract.notes|linebreaksbr }}</p>
     {% endif %}

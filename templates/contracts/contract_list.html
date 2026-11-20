@@ -18,6 +18,20 @@
             {{ contract.category }}
             {% if contract.provider %} · {{ contract.provider }}{% endif %}
           </p>
+          {% with deadline=contract.last_day_to_cancel days=contract.days_left %}
+            <p class="card-deadline">
+              {% if deadline %}
+                {% translate "Cancel by" %} {{ deadline|date:"d.m.Y" }} ·
+                {% if days == 0 %}
+                  {% translate "Today!" %}
+                {% else %}
+                  {% blocktranslate count days=days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
+                {% endif %}
+              {% else %}
+                {% translate "Expired" %}
+              {% endif %}
+            </p>
+          {% endwith %}
           <p class="card-meta">
             {% translate "Monthly cost" %}: {{ contract.monthly_cost }} €
           </p>
