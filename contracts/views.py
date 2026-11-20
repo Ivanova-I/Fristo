@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.contrib import messages
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -16,7 +18,15 @@ class ContractListView(OwnerMixin, ListView):
     context_object_name = "contracts"
 
     def get_queryset(self):
-        return super().get_queryset().select_related("category", "provider")
+        contracts = super().get_queryset().select_related("category", "provider")
+        today = date.today()
+        return sorted(contracts, key=lambda c: self._sort_key(c, today))
+
+    def _sort_key(self, contract, today):
+        deadline = contract.last_day_to_cancel(today=today)
+        if deadline is None:
+            return (True, today)
+        return (False, deadline)
 
 
 class ContractDetailView(OwnerMixin, DetailView):
