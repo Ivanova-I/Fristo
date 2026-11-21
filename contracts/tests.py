@@ -91,3 +91,9 @@ class ContractPrivacyTest(TestCase):
         response = self.client.post(url)
         self.assertEqual(response.status_code, 404)
         self.assertTrue(Category.objects.filter(pk=unprotected_category.pk).exists())
+
+    def test_visitor_redirect_login(self):
+        url = reverse("contracts:contract-list")
+        response = self.client.get(url)
+        expected_url = f"{reverse('login')}?next={url}"
+        self.assertRedirects(response, expected_url)
