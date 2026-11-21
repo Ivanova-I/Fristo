@@ -1,6 +1,8 @@
 from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.urls import reverse
+
 from .forms import UserRegisterForm
 
 User = get_user_model()
@@ -31,3 +33,22 @@ class GroupPermissionsTests(TestCase):
         support_group = Group.objects.get(name='Support')
         codenames = set(support_group.permissions.values_list('codename', flat=True))
         self.assertEqual(codenames, {'view_appuser', 'change_appuser'})
+
+
+class LoginTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='testuser',
+                                             password='test123',
+                                             email='testuser@example.de')
+        self.private_url = reverse('contracts:category-list')
+        self.login_url = reverse('login')
+
+    def test_login_redirect_to_next(self):
+        url = f'{self.login_url}?next={self.private_url}'
+        response = self.client.post(url, {'username': 'testuser', 'password': 'test123'})
+        self.assertRedirects(response, self.private_url)
+
+    def test_wrong_password(self):
+        response = self.client.post(self.login_url, {'username': 'testuser', 'password': 'nnn'})
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('_auth_user_id', self.client.session)
