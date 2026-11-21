@@ -57,24 +57,24 @@ class ContractRenewalTest(SimpleTestCase):
 
 class ContractPrivacyTest(TestCase):
     def setUp(self):
-        self.user_a = User.objects.create_user('user_test_a',
-                                               'user_test_a@example.com',
-                                               'user_test_a_123')
-        self.user_b = User.objects.create_user(username='user_test_b',
-                                               email='user_test_b@example.com',
-                                               password='user_test_b123'
+        self.user_a = User.objects.create_user(username="user_test_a",
+                                               email="user_test_a@example.com",
+                                               password="user_test_a_123")
+        self.user_b = User.objects.create_user(username="user_test_b",
+                                               email="user_test_b@example.com",
+                                               password="user_test_b123"
                                                )
-        self.category = Category.objects.create(user=self.user_a, name='test_category')
+        self.category = Category.objects.create(user=self.user_a, name="test_category")
         self.contract = Contract.objects.create(user=self.user_a,
                                                 category=self.category,
-                                                name='test_contract',
+                                                name="test_contract",
                                                 start_date=date(2026, 1, 1),
                                                 first_term_months=12,
                                                 notice_period_days=30,
-                                                monthly_cost=Decimal('40'))
+                                                monthly_cost=Decimal("40"))
 
     def test_other_user_gets_404_on_contract(self):
         self.client.force_login(self.user_b)
-        url = reverse('contracts:contract-detail', kwargs={'pk': self.contract.pk})
+        url = reverse("contracts:contract-detail", kwargs={"pk": self.contract.pk})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
