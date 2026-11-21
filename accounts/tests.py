@@ -2,6 +2,7 @@ from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.core import mail
 
 from .forms import UserRegisterForm
 
@@ -52,3 +53,8 @@ class LoginTests(TestCase):
         response = self.client.post(self.login_url, {'username': 'testuser', 'password': 'nnn'})
         self.assertEqual(response.status_code, 200)
         self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_reset_email_sent(self):
+        response = self.client.post(reverse('password_reset'), {'email': 'testuser@example.de'})
+        self.assertRedirects(response, reverse("password_reset_done"))
+        self.assertEqual(len(mail.outbox), 1)
