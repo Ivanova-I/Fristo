@@ -17,6 +17,7 @@ db.sqlite3
 # Uploads and collected static files
 media/
 staticfiles/
+venv/
 
 # Celery beat
 celerybeat-schedule*
