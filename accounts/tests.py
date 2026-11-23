@@ -12,49 +12,49 @@ User = get_user_model()
 class DuplicateEmail(TestCase):
     def setUp(self):
         User.objects.create_user(
-            username='anna',
-            email='anna@example.com',
-            password='aNna!23@')
+            username="anna",
+            email="anna@example.com",
+            password="aNna!23@")
 
     def test_duplicate_email_rejected_case_insensitive(self):
         form = UserRegisterForm(
             data={
-                'username': 'anna1',
-                'email': 'ANNA@Example.com',
-                'password1': 'aNna!23@',
-                'password2': 'aNna!23@',
+                "username": "anna1",
+                "email": "ANNA@Example.com",
+                "password1": "aNna!23@",
+                "password2": "aNna!23@",
             }
         )
         self.assertFalse(form.is_valid())
-        self.assertIn('email', form.errors)
+        self.assertIn("email", form.errors)
 
 
 class GroupPermissionsTests(TestCase):
     def test_support_group_permission(self):
-        support_group = Group.objects.get(name='Support')
-        codenames = set(support_group.permissions.values_list('codename', flat=True))
-        self.assertEqual(codenames, {'view_appuser', 'change_appuser'})
+        support_group = Group.objects.get(name="Support")
+        codenames = set(support_group.permissions.values_list("codename", flat=True))
+        self.assertEqual(codenames, {"view_appuser", "change_appuser"})
 
 
 class LoginTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='testuser',
-                                             password='test123',
-                                             email='testuser@example.de')
-        self.private_url = reverse('contracts:category-list')
-        self.login_url = reverse('login')
+        self.user = User.objects.create_user(username="testuser",
+                                             password="test123",
+                                             email="testuser@example.de")
+        self.private_url = reverse("contracts:category-list")
+        self.login_url = reverse("login")
 
     def test_login_redirect_to_next(self):
-        url = f'{self.login_url}?next={self.private_url}'
-        response = self.client.post(url, {'username': 'testuser', 'password': 'test123'})
+        url = f"{self.login_url}?next={self.private_url}"
+        response = self.client.post(url, {"username": "testuser", "password": "test123"})
         self.assertRedirects(response, self.private_url)
 
     def test_wrong_password(self):
-        response = self.client.post(self.login_url, {'username': 'testuser', 'password': 'nnn'})
+        response = self.client.post(self.login_url, {"username": "testuser", "password": "nnn"})
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn('_auth_user_id', self.client.session)
+        self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_reset_email_sent(self):
-        response = self.client.post(reverse('password_reset'), {'email': 'testuser@example.de'})
+        response = self.client.post(reverse("password_reset"), {"email": "testuser@example.de"})
         self.assertRedirects(response, reverse("password_reset_done"))
         self.assertEqual(len(mail.outbox), 1)
