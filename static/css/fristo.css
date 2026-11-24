@@ -727,3 +727,54 @@ main { flex: 1; padding: var(--space-5) 0; }
 .deadline-days { margin: 0; }
 .hint { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.75; }
 .card-deadline { margin: 0.25rem 0; font-weight: 600; }
+
+/* 14. Letters: status filter, overdue highlight, checkboxes -- */
+
+/* Status filter tabs above the letter list */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.filter-tabs a {
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.filter-tabs a:hover { background: var(--color-primary-soft); }
+.filter-tabs a[aria-current="page"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fffaf1;
+}
+
+/* Overdue letter: red strip on the left (the "Overdue" stamp carries the text) */
+.card.is-overdue {
+  border-left: 6px solid var(--color-danger-strip);
+  background: linear-gradient(90deg, var(--color-danger-soft), var(--color-card) 45%);
+}
+
+/* Checkbox list for related contracts (CheckboxSelectMultiple) */
+.checkbox-field > div { display: grid; gap: var(--space-2); }
+.checkbox-field > div label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  margin: 0;
+  cursor: pointer;
+}
+.form-field input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-ink);
+}
+
+/* Linked contracts on the letter detail page */
+.related-list { padding-left: 1.25rem; margin: 0 0 var(--space-4); }
+.related-list li { margin-bottom: var(--space-1); }

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My letters" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>{% translate "My letters" %}</h1>
+    <a href="{% url 'letters:letter-create' %}" class="btn btn-primary">{% translate "Add letter" %}</a>
+  </section>
+
+  <nav class="filter-tabs" aria-label="{% translate 'Filter by status' %}">
+    <a href="{% url 'letters:letter-list' %}"{% if not current_status %} aria-current="page"{% endif %}>{% translate "All" %}</a>
+    <a href="?status=open"{% if current_status == "open" %} aria-current="page"{% endif %}>{% translate "Open" %}</a>
+    <a href="?status=answered"{% if current_status == "answered" %} aria-current="page"{% endif %}>{% translate "Answered" %}</a>
+    <a href="?status=done"{% if current_status == "done" %} aria-current="page"{% endif %}>{% translate "Done" %}</a>
+  </nav>
+
+  {% if letter_list %}
+    <ul class="card-list">
+      {% for letter in letter_list %}
+        <li class="card{% if letter.is_overdue %} is-overdue{% endif %}">
+          <h2 class="card-title">
+            <a href="{% url 'letters:letter-detail' letter.pk %}">{{ letter.title }}</a>
+          </h2>
+          <p class="card-meta">
+            {% blocktranslate with sender=letter.sender %}From {{ sender }}{% endblocktranslate %}
+            · {{ letter.received_on|date:"d.m.Y" }}
+          </p>
+
+          <p class="card-deadline">
+            {% if letter.respond_by %}
+              {% translate "Respond by" %} {{ letter.respond_by|date:"d.m.Y" }}
+            {% else %}
+              <span class="muted">{% translate "No reply deadline" %}</span>
+            {% endif %}
+          </p>
+
+          <p>
+            {% if letter.is_overdue %}
+              <span class="stamp stamp-red">{% translate "Overdue" %}</span>
+            {% elif letter.status == "done" %}
+              <span class="badge badge-green">{{ letter.get_status_display }}</span>
+            {% elif letter.status == "answered" %}
+              <span class="badge badge-amber">{{ letter.get_status_display }}</span>
+            {% else %}
+              <span class="badge badge-neutral">{{ letter.get_status_display }}</span>
+            {% endif %}
+          </p>
+
+          <div class="btn-row">
+            <a href="{% url 'letters:letter-update' letter.pk %}" class="btn">{% translate "Edit" %}</a>
+            <a href="{% url 'letters:letter-delete' letter.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elif current_status %}
+    <div class="empty-state">
+      <p>{% translate "No letters with this status." %}</p>
+      <a href="{% url 'letters:letter-list' %}" class="btn btn-secondary">{% translate "Show all letters" %}</a>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No letters yet." %}</p>
+      <a href="{% url 'letters:letter-create' %}" class="btn btn-primary">{% translate "Add your first letter" %}</a>
+    </div>
+  {% endif %}
+{% endblock %}

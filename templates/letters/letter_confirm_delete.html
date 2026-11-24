@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktranslate with title=object.title %}Delete letter: {{ title }}?{% endblocktranslate %}{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="card-title">{% blocktranslate with title=object.title %}Delete letter: {{ title }}?{% endblocktranslate %}</h1>
+    <p>{% translate "This cannot be undone. The linked contracts are not deleted." %}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="btn-row">
+        <button type="submit" class="btn btn-danger">{% translate "Yes, delete" %}</button>
+        <a href="{% url 'letters:letter-detail' object.pk %}" class="btn">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ letter.title }}{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'letters:letter-list' %}">← {% translate "All letters" %}</a></p>
+
+  <section class="card{% if letter.is_overdue %} is-overdue{% endif %}">
+    <h1 class="card-title">{{ letter.title }}</h1>
+
+    <p class="card-meta">
+      {% blocktranslate with sender=letter.sender %}From {{ sender }}{% endblocktranslate %}
+    </p>
+
+    <div class="deadline-box">
+      {% if letter.respond_by %}
+        <p class="deadline-label">{% translate "Respond by" %}</p>
+        <p class="deadline-date">{{ letter.respond_by|date:"d.m.Y" }}</p>
+        {% if letter.is_overdue %}
+          <span class="stamp stamp-red">{% translate "Overdue" %}</span>
+        {% endif %}
+      {% else %}
+        <p class="deadline-label">{% translate "No reply deadline" %}</p>
+      {% endif %}
+    </div>
+
+    <dl class="detail-list">
+      <div>
+        <dt>{% translate "Status" %}</dt>
+        <dd>{{ letter.get_status_display }}</dd>
+      </div>
+      <div>
+        <dt>{% translate "Received on" %}</dt>
+        <dd>{{ letter.received_on|date:"d.m.Y" }}</dd>
+      </div>
+      <div>
+        <dt>{% translate "Responded on" %}</dt>
+        <dd>{{ letter.responded_on|date:"d.m.Y"|default:_("Not yet") }}</dd>
+      </div>
+    </dl>
+
+    <h2>{% translate "Related contracts" %}</h2>
+    {% with contracts=letter.contracts.all %}
+      {% if contracts %}
+        <ul class="related-list">
+          {% for contract in contracts %}
+            <li><a href="{% url 'contracts:contract-detail' contract.pk %}">{{ contract.name }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">{% translate "This letter is not linked to a contract." %}</p>
+      {% endif %}
+    {% endwith %}
+
+    {% if letter.notes %}
+      <h2>{% translate "Notes" %}</h2>
+      <p>{{ letter.notes|linebreaksbr }}</p>
+    {% endif %}
+
+    <div class="form-actions">
+      <a href="{% url 'letters:letter-update' letter.pk %}" class="btn">{% translate "Edit" %}</a>
+      <a href="{% url 'letters:letter-delete' letter.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
+    </div>
+  </section>
+{% endblock %}
