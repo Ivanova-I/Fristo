@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ provider.name }}{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'providers:provider-list' %}">← {% translate "All providers" %}</a></p>
+
+  <section class="card">
+    <h1 class="card-title">{{ provider.name }}</h1>
+    <p><span class="badge badge-neutral">{{ provider.get_kind_display }}</span></p>
+
+    <dl class="detail-list">
+      <div>
+        <dt>{% translate "Website" %}</dt>
+        <dd>
+          {% if provider.website %}
+            <a href="{{ provider.website }}" target="_blank" rel="noopener noreferrer">{{ provider.website }}</a>
+          {% else %}
+            {% translate "Not set" %}
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+
+    <h2>{% translate "Cancellation address" %}</h2>
+    {% if provider.cancellation_address %}
+      <p class="paper">{{ provider.cancellation_address|linebreaksbr }}</p>
+    {% else %}
+      <p class="muted">{% translate "No cancellation address yet." %}</p>
+    {% endif %}
+
+    <p class="hint">{% translate "Please check the address on the provider's website before you send a letter." %}</p>
+
+    {% if perms.providers.change_provider or perms.providers.delete_provider %}
+      <div class="form-actions">
+        {% if perms.providers.change_provider %}
+          <a href="{% url 'providers:provider-update' provider.slug %}" class="btn">{% translate "Edit" %}</a>
+        {% endif %}
+        {% if perms.providers.delete_provider %}
+          <a href="{% url 'providers:provider-delete' provider.slug %}" class="btn btn-danger">{% translate "Delete" %}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

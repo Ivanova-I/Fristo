@@ -15,6 +15,12 @@
                         {% translate "Home" %}
                     </a>
                 </li>
+                <li>
+                    <a href="{% url 'providers:provider-list' %}"
+                       {% if 'provider-' in current %}aria-current="page"{% endif %}>
+                        {% translate "Providers" %}
+                    </a>
+                </li>
                 {% if user.is_authenticated %}
                     {# Later: Dashboard (M5), Letters (M5) #}
                     <li>

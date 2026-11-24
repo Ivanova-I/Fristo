@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Providers" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <div>
+      <h1>{% translate "Providers" %}</h1>
+      <p class="muted">{% translate "Companies you may have contracts with, and where to send a cancellation." %}</p>
+    </div>
+    {% if perms.providers.add_provider %}
+      <a href="{% url 'providers:provider-create' %}" class="btn btn-primary">{% translate "Add provider" %}</a>
+    {% endif %}
+  </section>
+
+  {% if provider_list %}
+    <ul class="card-list">
+      {% for provider in provider_list %}
+        <li class="card">
+          <h2 class="card-title">
+            <a href="{{ provider.get_absolute_url }}">{{ provider.name }}</a>
+          </h2>
+          <p><span class="badge badge-neutral">{{ provider.get_kind_display }}</span></p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No providers yet." %}</p>
+      {% if perms.providers.add_provider %}
+        <a href="{% url 'providers:provider-create' %}" class="btn btn-primary">{% translate "Add the first provider" %}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

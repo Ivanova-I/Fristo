@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktranslate with name=object.name %}Delete provider: {{ name }}?{% endblocktranslate %}{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1 class="card-title">{% blocktranslate with name=object.name %}Delete provider: {{ name }}?{% endblocktranslate %}</h1>
+    <p>{% translate "This cannot be undone. Contracts with this provider are kept, but their provider field will be empty." %}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="btn-row">
+        <button type="submit" class="btn btn-danger">{% translate "Yes, delete" %}</button>
+        <a href="{{ object.get_absolute_url }}" class="btn">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

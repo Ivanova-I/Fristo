@@ -12,6 +12,7 @@ urlpatterns = [
     path('privacy/', TemplateView.as_view(template_name='pages/privacy.html'), name='privacy'),
     path('contracts/',include('contracts.urls')),
     path("letters/", include("letters.urls")),
+    path("providers/", include("providers.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
