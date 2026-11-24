@@ -9,9 +9,9 @@ class LetterForm(forms.ModelForm):
         fields = ["title", "sender", "received_on", "respond_by",
                   "responded_on", "status", "notes", "contracts"]
         widgets = {
-            "received_on": forms.DateInput(attrs={"type": "date"}),
-            "respond_by": forms.DateInput(attrs={"type": "date"}),
-            "responded_on": forms.DateInput(attrs={"type": "date"}),
+            "received_on": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "respond_by": forms.DateInput(attrs={"type": "date"},format="%Y-%m-%d"),
+            "responded_on": forms.DateInput(attrs={"type": "date"},format="%Y-%m-%d"),
             "contracts": forms.CheckboxSelectMultiple(),
         }
 
