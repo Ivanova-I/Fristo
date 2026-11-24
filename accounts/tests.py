@@ -1,10 +1,13 @@
+import time
+from django.conf import settings
 from django.contrib.auth.models import Group
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.contrib.auth import get_user_model
 from django.urls import reverse
 from django.core import mail
 
 from .forms import UserRegisterForm
+from .models import AppUser
 
 User = get_user_model()
 
@@ -58,3 +61,30 @@ class LoginTests(TestCase):
         response = self.client.post(reverse("password_reset"), {"email": "testuser@example.de"})
         self.assertRedirects(response, reverse("password_reset_done"))
         self.assertEqual(len(mail.outbox), 1)
+
+
+@override_settings(IDLE_TIMEOUT=300)
+class IdleLogoutTests(TestCase):
+    def setUp(self):
+        self.user = AppUser.objects.create_user(username="testuser",
+                                             password="test123",
+                                             email="testuser@example.de")
+        self.client.force_login(self.user)
+
+    def set_last_activity(self, value):
+        session = self.client.session
+        session["last_activity"] = value
+        session.save()
+
+    def test_idle_logout(self):
+        self.set_last_activity(time.time() - settings.IDLE_TIMEOUT - 10)
+
+        response = self.client.get(reverse("contracts:category-list"))
+        self.assertRedirects(response, reverse("login"))
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_active_user_logged_in(self):
+        self.set_last_activity(time.time())
+        response = self.client.get(reverse("contracts:category-list"))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("_auth_user_id", self.client.session)
