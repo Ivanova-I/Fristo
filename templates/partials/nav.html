@@ -1,66 +1,77 @@
 {% load i18n %}
 <header class="site-header">
-  <nav class="container nav" aria-label="{% translate 'Main navigation' %}">
-    <a class="brand" href="{% url 'home' %}">
-      Fristo
-    </a>
-
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="nav-toggle-label">{% translate "Menu" %}</label>
-
-    {% with current=request.resolver_match.url_name %}
-    <ul class="nav-links">
-      <li>
-        <a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>
-          {% translate "Home" %}
+    <nav class="container nav" aria-label="{% translate 'Main navigation' %}">
+        <a class="brand" href="{% url 'home' %}">
+            Fristo
         </a>
-      </li>
-      {% if user.is_authenticated %}
-        {# Later: Dashboard (M5), Letters (M4) #}
-        <li>
-          <a href="{% url 'contracts:contract-list' %}" {% if 'contract-' in current %}aria-current="page"{% endif %}>
-            {% translate "My contracts" %}
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'contracts:category-list' %}" {% if 'category-' in current %}aria-current="page"{% endif %}>
-            {% translate "Categories" %}
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'contracts:tag-list' %}" {% if 'tag-' in current %}aria-current="page"{% endif %}>
-            {% translate "Tags" %}
-          </a>
-        </li>
-        <li>
-          <a class="nav-profile" href="{% url 'profile' %}" {% if current == 'profile' %}aria-current="page"{% endif %}>
-            {% if user.avatar %}
-              <img src="{{ user.avatar.url }}" alt="" class="avatar avatar-sm">
-            {% else %}
-              <span class="avatar avatar-sm avatar-initial" aria-hidden="true">{{ user.username|first|upper }}</span>
-            {% endif %}
-            {% translate "Profile" %}
-          </a>
-        </li>
-        <li>
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="link-button">{% translate "Log out" %}</button>
-          </form>
-        </li>
-      {% else %}
-        <li>
-          <a href="{% url 'login' %}" {% if current == 'login' %}aria-current="page"{% endif %}>
-            {% translate "Log in" %}
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'register' %}" {% if current == 'register' %}aria-current="page"{% endif %}>
-            {% translate "Sign up" %}
-          </a>
-        </li>
-      {% endif %}
-    </ul>
-    {% endwith %}
-  </nav>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">{% translate "Menu" %}</label>
+
+        {% with current=request.resolver_match.url_name %}
+            <ul class="nav-links">
+                <li>
+                    <a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>
+                        {% translate "Home" %}
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                    {# Later: Dashboard (M5), Letters (M5) #}
+                    <li>
+                        <a href="{% url 'contracts:contract-list' %}"
+                           {% if 'contract-' in current %}aria-current="page"{% endif %}>
+                            {% translate "My contracts" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'letters:letter-list' %}"
+                           {% if 'letter-' in current %}aria-current="page"{% endif %}>
+                            {% translate "Letters" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'contracts:category-list' %}"
+                           {% if 'category-' in current %}aria-current="page"{% endif %}>
+                            {% translate "Categories" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'contracts:tag-list' %}"
+                           {% if 'tag-' in current %}aria-current="page"{% endif %}>
+                            {% translate "Tags" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-profile" href="{% url 'profile' %}"
+                           {% if current == 'profile' %}aria-current="page"{% endif %}>
+                            {% if user.avatar %}
+                                <img src="{{ user.avatar.url }}" alt="" class="avatar avatar-sm">
+                            {% else %}
+                                <span class="avatar avatar-sm avatar-initial"
+                                      aria-hidden="true">{{ user.username|first|upper }}</span>
+                            {% endif %}
+                            {% translate "Profile" %}
+                        </a>
+                    </li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="link-button">{% translate "Log out" %}</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'login' %}" {% if current == 'login' %}aria-current="page"{% endif %}>
+                            {% translate "Log in" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'register' %}" {% if current == 'register' %}aria-current="page"{% endif %}>
+                            {% translate "Sign up" %}
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        {% endwith %}
+    </nav>
 </header>
