@@ -1,0 +1,79 @@
+[
+{
+  "model": "providers.provider",
+  "pk": 2,
+  "fields": {
+    "name": "McFit",
+    "slug": "mcfit",
+    "website": "",
+    "cancellation_address": "",
+    "kind": "other"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 3,
+  "fields": {
+    "name": "Telekom",
+    "slug": "telekom",
+    "website": "https://www.telekom.de",
+    "cancellation_address": "",
+    "kind": "telephone"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 4,
+  "fields": {
+    "name": "Vodafone",
+    "slug": "vodafone",
+    "website": "https://www.vodafone.de",
+    "cancellation_address": "",
+    "kind": "internet"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 5,
+  "fields": {
+    "name": "O2",
+    "slug": "o2",
+    "website": "https://www.o2online.de",
+    "cancellation_address": "",
+    "kind": "telephone"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 6,
+  "fields": {
+    "name": "Allianz",
+    "slug": "allianz",
+    "website": "https://www.allianz.de",
+    "cancellation_address": "",
+    "kind": "insurance"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 7,
+  "fields": {
+    "name": "HUK-Coburg",
+    "slug": "huk-coburg",
+    "website": "https://www.huk.de",
+    "cancellation_address": "",
+    "kind": "insurance"
+  }
+},
+{
+  "model": "providers.provider",
+  "pk": 8,
+  "fields": {
+    "name": "ING",
+    "slug": "ing",
+    "website": "https://www.ing.de",
+    "cancellation_address": "",
+    "kind": "bank"
+  }
+}
+]
