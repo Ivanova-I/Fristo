@@ -1,6 +1,8 @@
+from datetime import date
 from django.db import models
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 
@@ -40,4 +42,13 @@ class Letter(models.Model):
         if self.respond_by and self.received_on and self.respond_by < self.received_on:
             raise ValidationError({"respond_by": _("Must not be before the received date.")})
 
+    def get_absolute_url(self):
+        return reverse("letters:letter-detail", kwargs={"pk": self.pk})
 
+    @property
+    def is_overdue(self):
+        return (
+                self.respond_by is not None
+                and self.respond_by < date.today()
+                and self.status == self.Status.OPEN
+        )
