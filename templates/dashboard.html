@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>{% translate "Next 30 days" %}</h1>
+    <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
+  </section>
+
+  <h2>{% translate "Cancellation deadlines" %}</h2>
+  {% if upcoming_contracts %}
+    <div class="cal-grid">
+      {% for contract in upcoming_contracts %}
+        {% with deadline=contract.last_day_to_cancel %}
+          {# Task 2: replace the colour logic below with the deadline_badge filter #}
+          <a href="{{ contract.get_absolute_url }}"
+             class="cal-page {% if contract.days <= 7 %}is-red{% else %}is-amber{% endif %}">
+            <div class="cal-month">{{ deadline|date:"M" }}</div>
+            <span class="cal-day">{{ deadline|date:"j" }}</span>
+            <span class="cal-title">{{ contract.name }}</span>
+            <span class="stamp {% if contract.days <= 7 %}stamp-red{% else %}stamp-amber{% endif %}">
+              {% if contract.days == 0 %}
+                {% translate "Today!" %}
+              {% else %}
+                {% blocktranslate count days=contract.days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
+              {% endif %}
+            </span>
+          </a>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No cancellation deadlines in the next 30 days." %}</p>
+      <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Show all contracts" %}</a>
+    </div>
+  {% endif %}
+
+  <h2>{% translate "Letters to answer" %}</h2>
+  {% if upcoming_letters %}
+    <ul class="card-list">
+      {% for letter in upcoming_letters %}
+        <li class="card{% if letter.is_overdue %} is-overdue{% endif %}">
+          <h3 class="card-title">
+            <a href="{{ letter.get_absolute_url }}">{{ letter.title }}</a>
+          </h3>
+          <p class="card-meta">
+            {% blocktranslate with sender=letter.sender %}From {{ sender }}{% endblocktranslate %}
+          </p>
+          <p class="card-deadline">
+            {% translate "Respond by" %} {{ letter.respond_by|date:"d.m.Y" }}
+            {% if letter.is_overdue %}
+              <span class="stamp stamp-red">{% translate "Overdue" %}</span>
+            {% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "No letters to answer in the next 30 days." %}</p>
+      <a href="{% url 'letters:letter-list' %}" class="btn btn-secondary">{% translate "Show all letters" %}</a>
+    </div>
+  {% endif %}
+{% endblock %}

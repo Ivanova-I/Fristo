@@ -10,23 +10,16 @@
 
         {% with current=request.resolver_match.url_name %}
             <ul class="nav-links">
-                <li>
-                    <a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>
-                        {% translate "Home" %}
-                    </a>
-                </li>
-                <li>
-                    <a href="{% url 'providers:provider-list' %}"
-                       {% if 'provider-' in current %}aria-current="page"{% endif %}>
-                        {% translate "Providers" %}
-                    </a>
-                </li>
                 {% if user.is_authenticated %}
-                    {# Later: Dashboard (M5), Letters (M5) #}
+                    <li>
+                        <a href="{% url 'dashboard' %}" {% if current == 'dashboard' %}aria-current="page"{% endif %}>
+                            {% translate "Dashboard" %}
+                        </a>
+                    </li>
                     <li>
                         <a href="{% url 'contracts:contract-list' %}"
                            {% if 'contract-' in current %}aria-current="page"{% endif %}>
-                            {% translate "My contracts" %}
+                            {% translate "Contracts" %}
                         </a>
                     </li>
                     <li>
@@ -36,36 +29,62 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{% url 'contracts:category-list' %}"
-                           {% if 'category-' in current %}aria-current="page"{% endif %}>
-                            {% translate "Categories" %}
+                        <a href="{% url 'providers:provider-list' %}"
+                           {% if 'provider-' in current %}aria-current="page"{% endif %}>
+                            {% translate "Providers" %}
                         </a>
                     </li>
                     <li>
-                        <a href="{% url 'contracts:tag-list' %}"
-                           {% if 'tag-' in current %}aria-current="page"{% endif %}>
-                            {% translate "Tags" %}
-                        </a>
-                    </li>
-                    <li>
-                        <a class="nav-profile" href="{% url 'profile' %}"
-                           {% if current == 'profile' %}aria-current="page"{% endif %}>
-                            {% if user.avatar %}
-                                <img src="{{ user.avatar.url }}" alt="" class="avatar avatar-sm">
-                            {% else %}
-                                <span class="avatar avatar-sm avatar-initial"
-                                      aria-hidden="true">{{ user.username|first|upper }}</span>
-                            {% endif %}
-                            {% translate "Profile" %}
-                        </a>
-                    </li>
-                    <li>
-                        <form method="post" action="{% url 'logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="link-button">{% translate "Log out" %}</button>
-                        </form>
+                        <details class="nav-menu">
+                            <summary class="nav-profile">
+                                {% if user.avatar %}
+                                    <img src="{{ user.avatar.url }}" alt="" class="avatar avatar-sm">
+                                {% else %}
+                                    <span class="avatar avatar-sm avatar-initial"
+                                          aria-hidden="true">{{ user.username|first|upper }}</span>
+                                {% endif %}
+                                {{ user.username }}
+                            </summary>
+                            <ul class="nav-menu-list">
+                                <li>
+                                    <a href="{% url 'profile' %}"
+                                       {% if current == 'profile' %}aria-current="page"{% endif %}>
+                                        {% translate "Profile" %}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'contracts:category-list' %}"
+                                       {% if 'category-' in current %}aria-current="page"{% endif %}>
+                                        {% translate "Categories" %}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'contracts:tag-list' %}"
+                                       {% if 'tag-' in current %}aria-current="page"{% endif %}>
+                                        {% translate "Tags" %}
+                                    </a>
+                                </li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="link-button">{% translate "Log out" %}</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </details>
                     </li>
                 {% else %}
+                    <li>
+                        <a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>
+                            {% translate "Home" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'providers:provider-list' %}"
+                           {% if 'provider-' in current %}aria-current="page"{% endif %}>
+                            {% translate "Providers" %}
+                        </a>
+                    </li>
                     <li>
                         <a href="{% url 'login' %}" {% if current == 'login' %}aria-current="page"{% endif %}>
                             {% translate "Log in" %}

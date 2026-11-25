@@ -1,14 +1,17 @@
-from datetime import date
+from datetime import date, timedelta
+from django.utils import timezone
 
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, TemplateView
 from django.contrib.messages.views import SuccessMessageMixin
 from fristo.mixins import OwnerMixin, UserFormMixin
 from .forms import ContractForm, CategoryForm, TagForm
 from .models import Contract, Category, Tag
+from letters.models import Letter
 from django.db.models import Count, ProtectedError
 
 
@@ -27,6 +30,38 @@ class ContractListView(OwnerMixin, ListView):
         if deadline is None:
             return (True, today)
         return (False, deadline)
+
+
+class DashboardView(LoginRequiredMixin, TemplateView):
+    template_name = "dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        today = date.today()
+
+        contracts = Contract.objects.filter(user=self.request.user, is_active=True).select_related(
+            "category", "provider"
+        )
+        due = []
+        for c in contracts:
+            days = c.days_left(today=today)
+            if days is not None and 0 <= days <= 30:
+                c.days = days
+                due.append(c)
+
+        due.sort(key=lambda c: c.days)
+        data["upcoming_contracts"] = due
+
+        data["upcoming_letters"] = (
+            Letter.objects.filter(
+                user=self.request.user,
+                respond_by__isnull=False,
+                respond_by__lte=today + timedelta(days=30),
+                status=Letter.Status.OPEN,
+            )
+        )
+
+        return data
 
 
 class ContractDetailView(OwnerMixin, DetailView):

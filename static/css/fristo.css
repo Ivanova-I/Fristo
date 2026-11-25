@@ -199,7 +199,49 @@ main { flex: 1; padding: var(--space-5) 0; }
   .nav-toggle:checked ~ .nav-links { display: flex; }
   .nav-toggle:focus-visible + .nav-toggle-label { outline: 3px solid var(--color-accent); }
 }
+/* Profile dropdown in the nav (no JavaScript: <details>/<summary>) */
+.nav-menu { position: relative; }
 
+.nav-menu summary {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary::after { content: "▾"; font-size: .8em; }
+.nav-menu summary:hover,
+.nav-menu[open] summary { background: var(--color-primary-soft); }
+.nav-menu summary:focus-visible { outline: 3px solid var(--color-accent); }
+
+.nav-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-1));
+  min-width: 180px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+.nav-menu-list .link-button {
+  width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .nav-menu-list {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    padding: 0 0 0 var(--space-3);
+  }
+}
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--color-border);
