@@ -120,3 +120,43 @@ class TagForm(forms.ModelForm):
         if qs.exists():
             raise forms.ValidationError(_("You already have a tag with that name."))
         return name
+
+
+class ContractSearchForm(forms.Form):
+    SORT_CHOICES = [
+        ("deadline", _("Deadline")),
+        ("name", _("Name")),
+        ("cost", _("Cost")),
+    ]
+
+    q = forms.CharField(
+        required=False,
+        max_length=100,
+        label=_("Search"),
+        widget=forms.TextInput(attrs={"placeholder": _("Name or notes")}),
+    )
+    category = forms.ModelChoiceField(
+        queryset=Category.objects.none(),
+        required=False,
+        empty_label=_("All categories"),
+        label=_("Category"),
+    )
+    tag = forms.ModelChoiceField(
+        queryset=Tag.objects.none(),
+        required=False,
+        empty_label=_("All tags"),
+        label=_("Tag"),
+    )
+    sort = forms.ChoiceField(
+        choices=SORT_CHOICES,
+        required=False,
+        initial="deadline",
+        label=_("Sort by"),
+    )
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop("user")
+        super().__init__(*args, **kwargs)
+
+        self.fields["category"].queryset = user.categories.all()
+        self.fields["tag"].queryset = user.tags.all()

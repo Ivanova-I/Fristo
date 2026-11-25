@@ -9,6 +9,21 @@
     <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
   </section>
 
+  <form method="get" class="search-bar" role="search" aria-label="{% translate 'Search and filter contracts' %}">
+    {% for field in search_form %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      </div>
+    {% endfor %}
+    <div class="search-actions">
+      <button type="submit" class="btn btn-primary">{% translate "Apply" %}</button>
+      {% if request.GET %}
+        <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Reset filters" %}</a>
+      {% endif %}
+    </div>
+  </form>
+
   {% if contracts %}
     <ul class="card-list">
       {% for contract in contracts %}
@@ -38,6 +53,11 @@
         </li>
       {% endfor %}
     </ul>
+  {% elif request.GET %}
+    <div class="empty-state">
+      <p>{% translate "No contracts match your search." %}</p>
+      <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Reset filters" %}</a>
+    </div>
   {% else %}
     <div class="empty-state">
       <p>{% translate "No contracts yet." %}</p>

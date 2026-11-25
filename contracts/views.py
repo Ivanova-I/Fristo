@@ -1,6 +1,5 @@
 from datetime import date, timedelta
-from django.utils import timezone
-
+from django.db.models import Count, ProtectedError, Q
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
@@ -9,10 +8,10 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, TemplateView
 from django.contrib.messages.views import SuccessMessageMixin
 from fristo.mixins import OwnerMixin, UserFormMixin
-from .forms import ContractForm, CategoryForm, TagForm
+from .forms import ContractForm, CategoryForm, TagForm, ContractSearchForm
 from .models import Contract, Category, Tag
 from letters.models import Letter
-from django.db.models import Count, ProtectedError
+
 
 
 class ContractListView(OwnerMixin, ListView):
@@ -22,8 +21,33 @@ class ContractListView(OwnerMixin, ListView):
 
     def get_queryset(self):
         contracts = super().get_queryset().select_related("category", "provider")
+        self.search_form = ContractSearchForm(self.request.GET, user=self.request.user)
+        self.search_form.is_valid()
+        q = self.search_form.cleaned_data.get("q")
+        if q:
+            contracts = contracts.filter(
+                Q(name__icontains=q) | Q(notes__icontains=q)
+            )
+        category = self.search_form.cleaned_data.get("category")
+        if category:
+            contracts = contracts.filter(category=category)
+
+        tag = self.search_form.cleaned_data.get("tag")
+        if tag:
+            contracts = contracts.filter(tags=tag)
+
+        sort = self.search_form.cleaned_data.get("sort")
+        if sort == "name":
+            return contracts.order_by("name")
+        if sort == "cost":
+            return contracts.order_by("monthly_cost")
         today = date.today()
         return sorted(contracts, key=lambda c: self._sort_key(c, today))
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        data["search_form"] = self.search_form
+        return data
 
     def _sort_key(self, contract, today):
         deadline = contract.last_day_to_cancel(today=today)
