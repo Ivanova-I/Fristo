@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from letters.models import Letter
 from .models import Contract, Category
+from contracts.templatetags.fristo_tags import deadline_badge
 
 User = get_user_model()
 
@@ -192,3 +193,14 @@ class DashboardTest(TestCase):
         self.assertNotContains(response, "Inactive gym")
         self.assertNotContains(response, "Far gym")
         self.assertNotContains(response, "Answered letter")
+
+
+class DeadlineBadgeTest(SimpleTestCase):
+    def test_color(self):
+        self.assertEqual(deadline_badge(None), "green")
+        self.assertEqual(deadline_badge(0), "red")
+        self.assertEqual(deadline_badge(7), "red")
+        self.assertEqual(deadline_badge(8), "amber")
+        self.assertEqual(deadline_badge(30), "amber")
+        self.assertEqual(deadline_badge(31), "green")
+
