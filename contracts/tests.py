@@ -6,7 +6,8 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from letters.models import Letter
-from .models import Contract, Category
+from .models import Contract, Category, Tag
+
 from contracts.templatetags.fristo_tags import deadline_badge
 
 User = get_user_model()
@@ -204,3 +205,107 @@ class DeadlineBadgeTest(SimpleTestCase):
         self.assertEqual(deadline_badge(30), "amber")
         self.assertEqual(deadline_badge(31), "green")
 
+
+class ContractSearchTest(TestCase):
+    def setUp(self):
+        self.user_a = User.objects.create_user(
+            username="user_test_a",
+            email="user_test_a@example.com",
+            password="user_test_a_123",
+        )
+        self.user_b = User.objects.create_user(
+            username="user_test_b",
+            email="user_test_b@example.com",
+            password="user_test_b_123",
+        )
+
+        self.sport = Category.objects.create(user=self.user_a, name="Sport")
+        self.home = Category.objects.create(user=self.user_a, name="Home")
+        self.yearly = Tag.objects.create(user=self.user_a, name="Yearly")
+
+        today = date.today()
+        self.gym = Contract.objects.create(
+            name="Gym",
+            user=self.user_a,
+            category=self.sport,
+            start_date=today,
+            first_term_months=1,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=Decimal("30"),
+        )
+        self.gym.tags.add(self.yearly)
+
+        self.internet = Contract.objects.create(
+            name="Internet",
+            user=self.user_a,
+            category=self.home,
+            start_date=today,
+            first_term_months=1,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=Decimal("40"),
+            notes="fiber",
+        )
+
+        self.b_category = Category.objects.create(user=self.user_b, name="B category")
+        self.b_contract = Contract.objects.create(
+            name="B secret",
+            user=self.user_b,
+            category=self.b_category,
+            start_date=today,
+            first_term_months=1,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=Decimal("20"),
+        )
+
+        self.client.force_login(self.user_a)
+
+    def test_search_by_name(self):
+        response = self.client.get(reverse("contracts:contract-list") + "?q=gym")
+        self.assertContains(response, "Gym")
+        self.assertNotContains(response, "Internet")
+
+    def test_search_in_notes(self):
+        response = self.client.get(reverse("contracts:contract-list") + "?q=fiber")
+        self.assertContains(response, "Internet")
+        self.assertNotContains(response, "Gym")
+
+    def test_filter_by_category(self):
+        url = reverse("contracts:contract-list") + f"?category={self.sport.pk}"
+        response = self.client.get(url)
+        self.assertContains(response, "Gym")
+        self.assertNotContains(response, "Internet")
+
+    def test_filter_by_tag(self):
+        url = reverse("contracts:contract-list") + f"?tag={self.yearly.pk}"
+        response = self.client.get(url)
+        self.assertContains(response, "Gym")
+        self.assertNotContains(response, "Internet")
+
+    def test_sort_by_name(self):
+        response = self.client.get(reverse("contracts:contract-list") + "?sort=name")
+        names = [c.name for c in response.context["contracts"]]
+        self.assertEqual(names, ["Gym", "Internet"])
+
+    def test_sort_by_cost(self):
+        response = self.client.get(reverse("contracts:contract-list") + "?sort=cost")
+        costs = [c.monthly_cost for c in response.context["contracts"]]
+        self.assertEqual(costs, [Decimal("30"), Decimal("40")])
+
+    def test_bad_values_do_not_crash(self):
+        response = self.client.get(
+            reverse("contracts:contract-list") + "?category=abc&sort=hack"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Gym")
+        self.assertContains(response, "Internet")
+
+    def test_privacy_other_users_category(self):
+        url = reverse("contracts:contract-list") + f"?category={self.b_category.pk}"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "B secret")
+        self.assertContains(response, "Gym")
+        self.assertContains(response, "Internet")
