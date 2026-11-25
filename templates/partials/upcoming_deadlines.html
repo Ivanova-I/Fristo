@@ -1,0 +1,26 @@
+{% load i18n fristo_tags %}
+{% if contracts %}
+  <div class="cal-grid">
+    {% for contract in contracts %}
+      {% with deadline=contract.last_day_to_cancel color=contract.days|deadline_badge %}
+        <a href="{{ contract.get_absolute_url }}" class="cal-page is-{{ color }}">
+          <div class="cal-month">{{ deadline|date:"M" }}</div>
+          <span class="cal-day">{{ deadline|date:"j" }}</span>
+          <span class="cal-title">{{ contract.name }}</span>
+          <span class="stamp stamp-{{ color }}">
+            {% if contract.days == 0 %}
+              {% translate "Today!" %}
+            {% else %}
+              {% blocktranslate count days=contract.days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
+            {% endif %}
+          </span>
+        </a>
+      {% endwith %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <p>{% translate "No cancellation deadlines in the next 30 days." %}</p>
+    <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Show all contracts" %}</a>
+  </div>
+{% endif %}

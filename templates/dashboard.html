@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n fristo_tags %}
 
 {% block title %}{% translate "Dashboard" %}{% endblock %}
 
@@ -10,33 +10,7 @@
   </section>
 
   <h2>{% translate "Cancellation deadlines" %}</h2>
-  {% if upcoming_contracts %}
-    <div class="cal-grid">
-      {% for contract in upcoming_contracts %}
-        {% with deadline=contract.last_day_to_cancel %}
-          {# Task 2: replace the colour logic below with the deadline_badge filter #}
-          <a href="{{ contract.get_absolute_url }}"
-             class="cal-page {% if contract.days <= 7 %}is-red{% else %}is-amber{% endif %}">
-            <div class="cal-month">{{ deadline|date:"M" }}</div>
-            <span class="cal-day">{{ deadline|date:"j" }}</span>
-            <span class="cal-title">{{ contract.name }}</span>
-            <span class="stamp {% if contract.days <= 7 %}stamp-red{% else %}stamp-amber{% endif %}">
-              {% if contract.days == 0 %}
-                {% translate "Today!" %}
-              {% else %}
-                {% blocktranslate count days=contract.days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
-              {% endif %}
-            </span>
-          </a>
-        {% endwith %}
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="empty-state">
-      <p>{% translate "No cancellation deadlines in the next 30 days." %}</p>
-      <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Show all contracts" %}</a>
-    </div>
-  {% endif %}
+  {% upcoming_deadlines upcoming_contracts %}
 
   <h2>{% translate "Letters to answer" %}</h2>
   {% if upcoming_letters %}
