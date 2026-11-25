@@ -1,10 +1,11 @@
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from letters.models import Letter
 from .models import Contract, Category
 
 User = get_user_model()
@@ -97,3 +98,97 @@ class ContractPrivacyTest(TestCase):
         response = self.client.get(url)
         expected_url = f"{reverse('login')}?next={url}"
         self.assertRedirects(response, expected_url)
+
+
+class DashboardTest(TestCase):
+    def setUp(self):
+        self.user_a = User.objects.create_user(username="user_test_a",
+                                               email="user_test_a@example.com",
+                                               password="user_test_a_123")
+        self.user_b = User.objects.create_user(username="user_test_b",
+                                               email="user_test_b@example.com",
+                                               password="user_test_b123")
+        self.category = Category.objects.create(user=self.user_a, name="test_category")
+        today = date.today()
+
+        self.due_gym = Contract.objects.create(
+            name="Due gym",
+            user=self.user_a,
+            category=self.category,
+            start_date=today,
+            first_term_months=1,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=30,
+            is_active=True,
+        )
+
+        self.inactive_gym = Contract.objects.create(
+            name="Inactive gym",
+            user=self.user_a,
+            category=self.category,
+            start_date=today,
+            first_term_months=1,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=30,
+            is_active=False,
+        )
+
+        self.far_gym = Contract.objects.create(
+            name="Far gym",
+            user=self.user_a,
+            category=self.category,
+            start_date=today,
+            first_term_months=6,
+            renewal_term_months=None,
+            notice_period_days=10,
+            monthly_cost=30,
+            is_active=True,
+        )
+
+        self.tax_letter = Letter.objects.create(
+            user=self.user_a,
+            title="Tax letter",
+            sender="Finanzamt",
+            received_on=today - timedelta(days=5),
+            respond_by=today - timedelta(days=1),
+            status=Letter.Status.OPEN,
+        )
+
+        self.answered_letter = Letter.objects.create(
+            user=self.user_a,
+            title="Answered letter",
+            sender="Stadtwerke",
+            received_on=today - timedelta(days=10),
+            respond_by=today - timedelta(days=2),
+            status=Letter.Status.ANSWERED,
+        )
+
+    def test_visitor_redirects_to_login(self):
+        response = self.client.get(reverse("dashboard"))
+        self.assertRedirects(
+            response, reverse("login") + "?next=" + reverse("dashboard")
+        )
+
+    def test_user_a_sees_due_items(self):
+        self.client.force_login(self.user_a)
+        response = self.client.get(reverse("dashboard"))
+        self.assertContains(response, "Due gym")
+        self.assertContains(response, "Tax letter")
+
+    def test_user_a_does_not_see_filtered_items(self):
+        self.client.force_login(self.user_a)
+        response = self.client.get(reverse("dashboard"))
+        self.assertNotContains(response, "Inactive gym")
+        self.assertNotContains(response, "Far gym")
+        self.assertNotContains(response, "Answered letter")
+
+    def test_user_b_sees_nothing_from_a(self):
+        self.client.force_login(self.user_b)
+        response = self.client.get(reverse("dashboard"))
+        self.assertNotContains(response, "Due gym")
+        self.assertNotContains(response, "Tax letter")
+        self.assertNotContains(response, "Inactive gym")
+        self.assertNotContains(response, "Far gym")
+        self.assertNotContains(response, "Answered letter")
