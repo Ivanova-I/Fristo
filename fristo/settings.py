@@ -47,7 +47,8 @@ INSTALLED_APPS = [
     "contracts",
     "providers",
     "axes",
-    "letters"
+    "letters",
+    "reminders"
 ]
 AUTH_USER_MODEL = "accounts.AppUser"
 AUTHENTICATION_BACKENDS = [
