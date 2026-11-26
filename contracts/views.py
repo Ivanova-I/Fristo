@@ -3,6 +3,7 @@ from django.db.models import Count, ProtectedError, Q
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, TemplateView
@@ -18,10 +19,27 @@ class ContractListView(OwnerMixin, ListView):
     model = Contract
     template_name = "contracts/contract_list.html"
     context_object_name = "contracts"
+    FILTER_KEYS = ("q", "category", "tag", "sort")
+
+    def get(self, request, *args, **kwargs):
+        if "reset" in request.GET:
+            request.session.pop("contract_filters", None)
+            return redirect(reverse("contracts:contract-list"))
+        return super().get(request, *args, **kwargs)
 
     def get_queryset(self):
         contracts = super().get_queryset().select_related("category", "provider")
-        self.search_form = ContractSearchForm(self.request.GET, user=self.request.user)
+        get_data = {k: v for k, v in self.request.GET.dict().items()
+                    if k in self.FILTER_KEYS}
+
+        if get_data:
+            self.request.session["contract_filters"] = get_data
+            form_data = get_data
+        elif "contract_filters" in self.request.session:
+            form_data = self.request.session["contract_filters"]
+        else:
+            form_data = {}
+        self.search_form = ContractSearchForm(form_data, user=self.request.user)
         self.search_form.is_valid()
         q = self.search_form.cleaned_data.get("q")
         if q:

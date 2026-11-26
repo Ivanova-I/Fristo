@@ -309,3 +309,47 @@ class ContractSearchTest(TestCase):
         self.assertNotContains(response, "B secret")
         self.assertContains(response, "Gym")
         self.assertContains(response, "Internet")
+
+class ContractFilterPersistenceTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username="owner", password="pass123")
+        self.cat_a = Category.objects.create(name="Legal", user=self.user)
+        self.cat_b = Category.objects.create(name="Software", user=self.user)
+        self.contract_a = Contract.objects.create(
+            name="Legal Contract",
+            category=self.cat_a,
+            user=self.user,
+            start_date=date.today(),
+            first_term_months=12,
+            notice_period_days = 30,
+            monthly_cost = 10
+        )
+        self.contract_b = Contract.objects.create(
+            name="Software Contract",
+            category=self.cat_b,
+            user=self.user,
+            start_date=date.today(),
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=10
+        )
+        self.client.force_login(self.user)
+        self.list_url = reverse("contracts:contract-list")
+
+    def test_filters_are_remembered(self):
+        self.client.get(self.list_url, {"category": self.cat_a.pk})
+        response = self.client.get(self.list_url)
+        contracts = response.context["contracts"]
+        self.assertIn(self.contract_a, contracts)
+        self.assertNotIn(self.contract_b, contracts)
+
+    def test_reset_clears_filters(self):
+        self.client.get(self.list_url, {"category": self.cat_a.pk})
+        self.assertRedirects(
+            self.client.get(self.list_url, {"reset": "1"}),
+            self.list_url,
+        )
+        response = self.client.get(self.list_url)
+        contracts = response.context["contracts"]
+        self.assertIn(self.contract_a, contracts)
+        self.assertIn(self.contract_b, contracts)
