@@ -4,64 +4,68 @@
 {% block title %}{% translate "My contracts" %}{% endblock %}
 
 {% block content %}
-  <section class="page-header">
-    <h1>{% translate "My contracts" %}</h1>
-    <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
-  </section>
+    <section class="page-header">
+        <h1>{% translate "My contracts" %}</h1>
+        <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
+    </section>
 
-  <form method="get" class="search-bar" role="search" aria-label="{% translate 'Search and filter contracts' %}">
-    {% for field in search_form %}
-      <div class="form-field">
-        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
-      </div>
-    {% endfor %}
-    <div class="search-actions">
-      <button type="submit" class="btn btn-primary">{% translate "Apply" %}</button>
-      {% if request.GET %}
-        <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Reset filters" %}</a>
-      {% endif %}
-    </div>
-  </form>
+    <form method="get" class="search-bar" role="search" aria-label="{% translate 'Search and filter contracts' %}">
+        {% for field in search_form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+        <div class="search-actions">
+            <button type="submit" class="btn btn-primary">{% translate "Apply" %}</button>
+            {% if request.GET %}
+                <a href="{% url 'contracts:contract-list' %}?reset=1"
+                   class="btn btn-secondary">{% translate "Reset filters" %}</a>
+            {% endif %}
+        </div>
+    </form>
 
-  {% if contracts %}
-    <ul class="card-list">
-      {% for contract in contracts %}
-        <li class="card">
-          <h2 class="card-title"><a href="{{ contract.get_absolute_url }}">{{ contract.name }}</a></h2>
-          <p class="card-meta">
-            {{ contract.category }}
-            {% if contract.provider %} · {{ contract.provider }}{% endif %}
-          </p>
-          {% with deadline=contract.last_day_to_cancel days=contract.days_left %}
-            <p class="card-deadline">
-              {% if deadline %}
-                {% translate "Cancel by" %} {{ deadline|date:"d.m.Y" }} ·
-                {% if days == 0 %}
-                  {% translate "Today!" %}
-                {% else %}
-                  {% blocktranslate count days=days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}
-                {% endif %}
-              {% else %}
-                {% translate "Expired" %}
-              {% endif %}
-            </p>
-          {% endwith %}
-          <p class="card-meta">
-            {% translate "Monthly cost" %}: {{ contract.monthly_cost }} €
-          </p>
-        </li>
-      {% endfor %}
-    </ul>
-  {% elif request.GET %}
-    <div class="empty-state">
-      <p>{% translate "No contracts match your search." %}</p>
-      <a href="{% url 'contracts:contract-list' %}" class="btn btn-secondary">{% translate "Reset filters" %}</a>
-    </div>
-  {% else %}
-    <div class="empty-state">
-      <p>{% translate "No contracts yet." %}</p>
-      <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add your first contract" %}</a>
-    </div>
-  {% endif %}
+    {% if contracts %}
+        <ul class="card-list">
+            {% for contract in contracts %}
+                <li class="card">
+                    <h2 class="card-title"><a href="{{ contract.get_absolute_url }}">{{ contract.name }}</a></h2>
+                    <p class="card-meta">
+                        {{ contract.category }}
+                        {% if contract.provider %} · {{ contract.provider }}{% endif %}
+                    </p>
+                    {% with deadline=contract.last_day_to_cancel days=contract.days_left %}
+                        <p class="card-deadline">
+                            {% if deadline %}
+                                {% translate "Cancel by" %} {{ deadline|date:"d.m.Y" }} ·
+                                {% if days == 0 %}
+                                    {% translate "Today!" %}
+                                {% else %}
+                                    {% blocktranslate count days=days %}{{ days }} day left{% plural %}{{ days }} days
+                                        left{% endblocktranslate %}
+                                {% endif %}
+                            {% else %}
+                                {% translate "Expired" %}
+                            {% endif %}
+                        </p>
+                    {% endwith %}
+                    <p class="card-meta">
+                        {% translate "Monthly cost" %}: {{ contract.monthly_cost }} €
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif request.GET %}
+        <div class="empty-state">
+            <p>{% translate "No contracts match your search." %}</p>
+            <a href="{% url 'contracts:contract-list' %}?reset=1"
+               class="btn btn-secondary">{% translate "Reset filters" %}</a>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>{% translate "No contracts yet." %}</p>
+            <a href="{% url 'contracts:contract-create' %}"
+               class="btn btn-primary">{% translate "Add your first contract" %}</a>
+        </div>
+    {% endif %}
 {% endblock %}
