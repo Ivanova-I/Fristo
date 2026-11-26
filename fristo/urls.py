@@ -16,6 +16,7 @@ urlpatterns = [
     path("letters/", include("letters.urls")),
     path("providers/", include("providers.urls")),
     path("dashboard/", DashboardView.as_view(), name="dashboard"),
+    path("i18n/", include("django.conf.urls.i18n")),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
