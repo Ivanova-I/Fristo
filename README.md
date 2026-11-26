@@ -31,23 +31,25 @@ Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as a
 
 ### Public part (no account needed)
 - Home page, "How it works" page with a glossary of German terms, privacy page
-- Provider directory *(TODO M4)*
+- Provider directory
 - Register, log in, forgot password (reset link by email, valid for 1 hour)
 
 ### Private part (registered users)
+- **Dashboard:** start page after login. Shows active contracts whose last day to cancel is in the next 30 days, and open letters with a "respond by" date in the next 30 days (overdue letters included)
 - **Contracts:** create, view, edit, delete; category, provider and tags per contract
+- **Search, filter and sort:** search in name and notes, filter by category or tag, sort by deadline (default), name or monthly cost. Fristo remembers the last filters in the session; "Reset filters" clears them
+- **Deadline logic:** term end, last day to cancel and days left are calculated for every contract
+- **Deadline badges:** red for 7 days or less, amber for 30 days or less, green otherwise
 - **Categories:** own categories with a color and an icon; a category that still has contracts cannot be deleted (clear message instead of an error)
 - **Tags:** short labels such as "Yearly"; deleting a tag only removes it from the contracts
-- **Deadline logic:** term end, last day to cancel, days left *(TODO M3)*
-- **Letters:** official letters with a "respond by" date and status *(TODO M4)*
-- **Dashboard:** everything due in the next 30 days *(TODO M5)*
+- **Letters:** official letters with a "respond by" date and status
 - **Reminders by email** before each deadline *(TODO M6)*
 - Profile with avatar upload (max. 2 MB), change password, delete account with all data
 
 ### Quality and safety
 - Users see **only their own data**. Opening another user's object returns **404**.
 - Duplicate names are checked case-insensitively ("Gym" and "gym" are the same category).
-- Invalid input never causes a server error: forms show clear messages next to the field.
+- Invalid input never causes a server error: forms show clear messages next to the field. Invalid search or filter values are ignored.
 - All user-facing texts are marked for translation (`{% translate %}`, `gettext_lazy`), so a Bulgarian interface can be added.
 
 ---
@@ -58,12 +60,13 @@ Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as a
 | --- | --- |
 | Backend | Django 6.1, Python 3.14 |
 | Database | PostgreSQL 17 (Docker) |
-| Cache and message broker | Redis (Docker) |
-| Background tasks | Celery + Celery beat *(TODO M6)* |
+| Cache and message broker | Redis 7 (Docker) |
+| Background tasks | Celery 5.7 + Celery beat *(TODO M6)* |
 | API | Django REST Framework + Simple JWT *(TODO M7)* |
 | Settings | django-environ (`.env` file) |
+| Login protection | django-axes, idle logout after 30 minutes |
 | Frontend | Django templates, own CSS design system, no framework |
-| Hosting | AWS EC2, Nginx, Gunicorn *(TODO M8)* |
+| Hosting | AWS EC2 (Ubuntu 24.04), Gunicorn |
 
 ---
 
@@ -72,10 +75,11 @@ Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as a
 ```
 Fristo/
 ├── fristo/          # project settings, root urls, shared mixins (mixins.py)
-├── accounts/        # AppUser, register, login, profile, groups
-├── contracts/       # Category, Tag, Contract, deadline logic
+├── accounts/        # AppUser, register, login, profile, groups, idle logout
+├── contracts/       # Category, Tag, Contract, deadline logic, dashboard, search
+│   └── templatetags/fristo_tags.py   # deadline_badge filter, upcoming_deadlines tag
 ├── providers/       # Provider model, public provider directory
-├── letters/         # Letter CRUD (TODO M4)
+├── letters/         # Letter CRUD
 ├── reminders/       # Celery tasks, ReminderLog (TODO M6)
 ├── api/             # DRF serializers, API views, permissions (TODO M7)
 ├── templates/       # base.html, partials, page templates, 404 and 500
@@ -96,16 +100,17 @@ Fristo/
 | `Tag` | name (unique per user, case-insensitive) | FK user; M2M with contracts |
 | `Provider` | name, slug, website, cancellation address, kind | public; contracts use `SET_NULL` |
 | `Contract` | name, start date, first term (months), renewal term (months, empty = no auto-renewal), notice period (days), monthly cost (≥ 0, database check constraint), notes, active | FK user, FK category, FK provider (optional), M2M tags |
-| `Letter` *(TODO M4)* | title, sender, received on, respond by, status | FK user, M2M related contracts |
+| `Letter` | title, sender, received on, respond by, status | FK user, M2M related contracts |
 | `ReminderLog` *(TODO M6)* | kind, object id, days before, sent at | FK user; unique together, so nothing is sent twice |
 
-### Deadline rule *(TODO M3: confirm once implemented)*
+### Deadline rule
 
 1. **Term end** = start date + first term. If that date has passed and there is a renewal term, renewal terms are added until the end lies in the future.
-2. **Last day to cancel** = term end − notice period.
-3. **Days left** = last day to cancel − today.
+2. **Last day to cancel** = term end − notice period. If that day has already passed, Fristo moves on to the next renewal term.
+3. **No renewal term** and the term has ended: there is no deadline any more (shown as "no deadline").
+4. **Days left** = last day to cancel − today.
 
-Example: start 1 Jan 2026, first term 24 months, renewal 1 month, notice 30 days → first possible end 1 Jan 2028, then month by month.
+Example: start 1 Jan 2026, first term 24 months, renewal 1 month, notice 30 days → term end 1 Jan 2028, last day to cancel 2 Dec 2027. After that, the contract renews month by month.
 
 Fristo shows "check your contract" next to every calculated date: it is a calculation, not legal advice.
 
@@ -127,10 +132,10 @@ The groups and their permissions are created by **data migrations**, so a fresh 
 
 - **Category, Tag, Contract and Letter are deliberately not registered in the Django admin.** Not even the site owner can read users' contracts and letters there. This is a privacy feature, not a missing feature.
 - Every private view uses `LoginRequiredMixin` and an `OwnerMixin` whose `get_queryset()` filters by `request.user`. Changing an id in the URL returns 404.
-- Forms never contain the `user` field; the view sets it.
+- Forms never contain the `user` field; the view sets it. Category and tag choices in forms only list the user's own objects.
 - ORM only (no raw SQL), CSRF token in every POST form, no `|safe` on user input.
-- Secrets live in `.env`, which is never committed.
-- Strong password validators; idle logout after 30 minutes and django-axes for failed logins *(TODO M3)*.
+- Secrets live in `.env`, which is never committed. The server has its own `SECRET_KEY` and database password.
+- Strong password validators, idle logout after 30 minutes, django-axes blocks repeated failed logins.
 - Users can delete their account together with all their data (GDPR).
 
 ---
@@ -156,8 +161,8 @@ Requirements: Python 3.14, Docker Desktop, Git.
 
 ```bash
 # 1. Clone
-git clone https://github.com/Ivanova-I/fristo.git
-cd fristo
+git clone https://github.com/Ivanova-I/Fristo.git
+cd Fristo
 
 # 2. Virtual environment
 python -m venv .venv
@@ -171,7 +176,7 @@ pip install -r requirements.txt
 copy .env.example .env            # Windows
 # cp .env.example .env            # macOS / Linux
 
-# 5. PostgreSQL and Redis
+# 5. PostgreSQL and Redis (containers fristo_db and fristo_redis)
 docker compose up -d
 
 # 6. Database
@@ -186,6 +191,12 @@ Open http://127.0.0.1:8000/.
 
 The migrations also create the **Editors** and **Support** groups with their permissions.
 
+Note for Windows: if you update `requirements.txt`, write it as plain text, because PowerShell's `>` writes UTF-16:
+
+```powershell
+pip freeze | Set-Content -Encoding ascii requirements.txt
+```
+
 ---
 
 ## Environment variables
@@ -197,11 +208,11 @@ All settings are read from `.env` (see `.env.example`).
 | `SECRET_KEY` | `change-me` | Django secret key |
 | `DEBUG` | `True` | `False` in production |
 | `ALLOWED_HOSTS` | `127.0.0.1,localhost` | comma-separated host names |
-| `DATABASE_URL` | `postgres://fristo_user:password@localhost:5432/fristo_db` | PostgreSQL connection |
-| `REDIS_URL` | `redis://localhost:6379/0` | Redis for Celery *(M6)* |
+| `POSTGRES_DB` | `fristo_db` | database name |
+| `POSTGRES_USER` | `fristo_user` | database user |
+| `POSTGRES_PASSWORD` | `change-me` | database password |
+| `CELERY_BROKER_URL` | `redis://localhost:6379/0` | Redis for Celery (default if not set) |
 | `EMAIL_*` | see `.env.example` | email settings; console backend locally |
-
-> **TODO:** check that this table matches `.env.example` exactly.
 
 ---
 
@@ -211,16 +222,31 @@ All settings are read from `.env` (see `.env.example`).
 python manage.py test
 ```
 
-*(TODO M3–M7: list the test groups, e.g. deadline logic, privacy (404 for other users), forms, API, reminders, groups.)*
+36 tests, among them:
+
+- **Deadline logic:** term end, last day to cancel, days left, contracts without renewal
+- **Privacy:** another user's contract, category or letter returns 404; forms only offer the user's own categories and tags
+- **Dashboard:** only own contracts and open letters in the 30-day window, overdue letters included
+- **Search and filters:** search, category and tag filters, sorting, invalid values are ignored, filters are remembered in the session, "Reset filters" clears them
+- **Deadline badges:** colors for 7 and 30 days
+- **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes)
 
 ---
 
 ## Background tasks (Celery)
 
-*(TODO M6)*
+*(TODO M6: reminder task, beat schedule, ReminderLog.)*
+
+Celery uses Redis as message broker (`CELERY_BROKER_URL`). Celery uses the same time zone as Django (`TIME_ZONE`, UTC).
 
 ```bash
+# Windows needs the solo pool
+celery -A fristo worker --pool=solo -l info
+
+# macOS / Linux / server
 celery -A fristo worker -l info
+
+# Scheduler
 celery -A fristo beat -l info
 ```
 
@@ -234,7 +260,31 @@ celery -A fristo beat -l info
 
 ## Deployment
 
-*(TODO M8: AWS EC2, Gunicorn, Nginx, Celery services, HTTPS with Let's Encrypt, `check --deploy`.)*
+Fristo runs on an **AWS EC2** instance (t3.micro, region Stockholm, Ubuntu 24.04 LTS) with **Gunicorn** as a systemd service. The instance has 1 GB of RAM, so a **2 GB swap file** is set up for Celery.
+
+### Update the server
+
+```bash
+cd ~/fristo
+git pull
+source venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+sudo systemctl restart gunicorn
+sudo systemctl status gunicorn --no-pager
+```
+
+With `DEBUG=False`, Django caches templates, so restart Gunicorn after every template change too.
+
+### Security notes
+
+- The server `.env` has its own `SECRET_KEY` and database password, and `DEBUG=False`.
+- SSH is only open for the owner's IP address.
+- Never run `do-release-upgrade` on the server.
+
+*(TODO M6: Celery worker and beat as systemd services, Redis on the server.)*
+*(TODO M8: domain, Nginx, HTTPS with Let's Encrypt, `python manage.py check --deploy`.)*
 
 ---
 
