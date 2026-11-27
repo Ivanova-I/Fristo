@@ -1,0 +1,1591 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 20:15+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\forms.py:13
+msgid "We send your deadline reminders to this address."
+msgstr "На този адрес изпращаме напомнянията за сроковете."
+
+#: .\accounts\forms.py:14
+msgid "The name you log in with. Letters, numbers and @ . + - _ only"
+msgstr "Името, с което влизаш. Само букви, цифри и @ . + - _"
+
+#: .\accounts\forms.py:23 .\accounts\forms.py:41
+msgid "Email address already exists."
+msgstr "Този имейл адрес вече съществува."
+
+#: .\accounts\forms.py:47
+msgid "Avatar size must be 2 MB or smaller"
+msgstr "Аватарът трябва да е до 2 MB"
+
+#: .\accounts\middleware.py:18
+msgid "Warning! Your session expired. Please log in again."
+msgstr "Внимание! Сесията ти изтече. Моля, влез отново."
+
+#: .\accounts\models.py:9
+msgid "A user with that email already exists."
+msgstr "Вече има потребител с този имейл."
+
+#: .\accounts\models.py:12
+msgid "How many days before the deadline Fristo should send you a reminder."
+msgstr "Колко дни преди срока Fristo да ти изпрати напомняне."
+
+#: .\accounts\models.py:15 .\accounts\models.py:18
+msgid "Choose between 3 and 60 days"
+msgstr "Избери между 3 и 60 дни"
+
+#: .\accounts\models.py:20
+msgid "Optional. JPG or PNG"
+msgstr "По избор. JPG или PNG"
+
+#: .\accounts\views.py:24
+msgid "Your account has successfully been created! You are now able to log in"
+msgstr "Профилът ти е създаден! Вече можеш да влезеш"
+
+#: .\accounts\views.py:40
+msgid "Your profile has been updated!"
+msgstr "Профилът ти е обновен!"
+
+#: .\accounts\views.py:49
+msgid "Your account has been deleted!"
+msgstr "Профилът ти е изтрит!"
+
+#: .\contracts\forms.py:29
+msgid "e.g. VODAFONE 250 Mbit"
+msgstr "напр. VODAFONE 250 Mbit"
+
+#: .\contracts\forms.py:34
+msgid "0.00"
+msgstr "0.00"
+
+#: .\contracts\forms.py:38
+msgid "How long the initial contract lasts."
+msgstr "Колко дълго трае първоначалният договор."
+
+#: .\contracts\forms.py:39
+msgid "Leave empty if the contract does not renew automatically."
+msgstr "Остави празно, ако договорът не се подновява автоматично."
+
+#: .\contracts\forms.py:40
+msgid "Days before the end you must cancel."
+msgstr "Колко дни преди края трябва да прекратиш."
+
+#: .\contracts\forms.py:44
+msgid "Cost can't be negative."
+msgstr "Цената не може да е отрицателна."
+
+#: .\contracts\forms.py:60
+msgid "Start date can't be more than 50 years in the past."
+msgstr "Началната дата не може да е преди повече от 50 години."
+
+#: .\contracts\forms.py:70
+msgid "Notice period can't be longer than the first term."
+msgstr "Срокът за предизвестие не може да е по-дълъг от първия срок."
+
+#: .\contracts\forms.py:79 .\contracts\forms.py:128
+msgid "Name"
+msgstr "Име"
+
+#: .\contracts\forms.py:80
+msgid "Color"
+msgstr "Цвят"
+
+#: .\contracts\forms.py:81
+msgid "Icon"
+msgstr "Икона"
+
+#: .\contracts\forms.py:88
+msgid "e.g. Internet"
+msgstr "напр. Интернет"
+
+#: .\contracts\forms.py:89
+msgid "Shown next to the category name."
+msgstr "Показва се до името на категорията."
+
+#: .\contracts\forms.py:99
+msgid "You already have a category with that name."
+msgstr "Вече имаш категория с това име."
+
+#: .\contracts\forms.py:111
+msgid "e.g. Yearly"
+msgstr "напр. Годишно"
+
+#: .\contracts\forms.py:121
+msgid "You already have a tag with that name."
+msgstr "Вече имаш етикет с това име."
+
+#: .\contracts\forms.py:127
+msgid "Deadline"
+msgstr "Срок"
+
+#: .\contracts\forms.py:129
+msgid "Cost"
+msgstr "Цена"
+
+#: .\contracts\forms.py:135
+msgid "Search"
+msgstr "Търсене"
+
+#: .\contracts\forms.py:136
+msgid "Name or notes"
+msgstr "Име или бележки"
+
+#: .\contracts\forms.py:141
+msgid "All categories"
+msgstr "Всички категории"
+
+#: .\contracts\forms.py:142 .\contracts\models.py:87
+msgid "Category"
+msgstr "Категория"
+
+#: .\contracts\forms.py:147
+msgid "All tags"
+msgstr "Всички етикети"
+
+#: .\contracts\forms.py:148
+msgid "Tag"
+msgstr "Етикет"
+
+#: .\contracts\forms.py:154
+msgid "Sort by"
+msgstr "Сортирай по"
+
+#: .\contracts\models.py:14
+msgid "Red"
+msgstr "Червено"
+
+#: .\contracts\models.py:15
+msgid "Orange"
+msgstr "Оранжево"
+
+#: .\contracts\models.py:16
+msgid "Green"
+msgstr "Зелено"
+
+#: .\contracts\models.py:17
+msgid "Yellow"
+msgstr "Жълто"
+
+#: .\contracts\models.py:18
+msgid "Blue"
+msgstr "Синьо"
+
+#: .\contracts\models.py:19
+msgid "Magenta"
+msgstr "Пурпурно"
+
+#: .\contracts\models.py:20
+msgid "Purple"
+msgstr "Лилаво"
+
+#: .\contracts\models.py:21
+msgid "Gray"
+msgstr "Сиво"
+
+#: .\contracts\models.py:24
+msgid "Heart"
+msgstr "Сърце"
+
+#: .\contracts\models.py:25
+msgid "House"
+msgstr "Къща"
+
+#: .\contracts\models.py:26
+msgid "Food"
+msgstr "Храна"
+
+#: .\contracts\models.py:27 .\letters\models.py:35
+msgid "Letter"
+msgstr "Писмо"
+
+#: .\contracts\models.py:28
+msgid "Book"
+msgstr "Книга"
+
+#: .\contracts\models.py:29
+msgid "Card"
+msgstr "Карта"
+
+#: .\contracts\models.py:30
+msgid "Car"
+msgstr "Кола"
+
+#: .\contracts\models.py:31
+msgid "Phone"
+msgstr "Телефон"
+
+#: .\contracts\models.py:32
+msgid "Paper"
+msgstr "Хартия"
+
+#: .\contracts\models.py:33
+msgid "Music"
+msgstr "Музика"
+
+#: .\contracts\models.py:34
+msgid "Sport"
+msgstr "Спорт"
+
+#: .\contracts\models.py:35
+msgid "WiFi"
+msgstr "WiFi"
+
+#: .\contracts\models.py:39 .\contracts\models.py:59
+msgid "user"
+msgstr "потребител"
+
+#: .\contracts\models.py:41 .\contracts\models.py:61 .\contracts\models.py:74
+#: .\providers\models.py:21
+msgid "name"
+msgstr "име"
+
+#: .\contracts\models.py:42
+msgid "color"
+msgstr "цвят"
+
+#: .\contracts\models.py:44
+msgid "icon"
+msgstr "икона"
+
+#: .\contracts\models.py:48
+msgid "category"
+msgstr "категория"
+
+#: .\contracts\models.py:49
+msgid "categories"
+msgstr "категории"
+
+#: .\contracts\models.py:65
+msgid "tag"
+msgstr "етикет"
+
+#: .\contracts\models.py:66
+msgid "tags"
+msgstr "етикети"
+
+#: .\contracts\models.py:77 .\letters\models.py:24
+msgid "User"
+msgstr "Потребител"
+
+#: .\contracts\models.py:82 .\templates\contracts\contract_detail.html:38
+msgid "Provider"
+msgstr "Доставчик"
+
+#: .\contracts\models.py:91 .\templates\contracts\contract_detail.html:66
+#: .\templates\partials\nav.html:64
+msgid "Tags"
+msgstr "Етикети"
+
+#: .\contracts\models.py:93 .\templates\contracts\contract_detail.html:41
+msgid "Start date"
+msgstr "Начална дата"
+
+#: .\contracts\models.py:95
+msgid "First term (months)"
+msgstr "Първи срок (месеци)"
+
+#: .\contracts\models.py:98
+msgid "Renewal term (months)"
+msgstr "Подновяване (месеци)"
+
+#: .\contracts\models.py:100
+msgid "Notice period (days)"
+msgstr "Предизвестие (дни)"
+
+#: .\contracts\models.py:101 .\templates\contracts\contract_detail.html:63
+#: .\templates\contracts\contract_list.html:53
+msgid "Monthly cost"
+msgstr "Месечна цена"
+
+#: .\contracts\models.py:105
+msgid "Active"
+msgstr "Активен"
+
+#: .\contracts\models.py:106 .\letters\models.py:21
+#: .\templates\contracts\contract_detail.html:77
+#: .\templates\letters\letter_detail.html:57
+msgid "Notes"
+msgstr "Бележки"
+
+#: .\contracts\models.py:107
+msgid "Created at"
+msgstr "Създаден на"
+
+#: .\contracts\models.py:111
+msgid "Contract"
+msgstr "Договор"
+
+#: .\contracts\models.py:112 .\letters\models.py:28 .\templates\home.html:54
+#: .\templates\partials\nav.html:22
+msgid "Contracts"
+msgstr "Договори"
+
+#: .\contracts\views.py:127
+msgid "Contract created successfully"
+msgstr "Договорът е създаден"
+
+#: .\contracts\views.py:134
+msgid "Contract updated successfully"
+msgstr "Договорът е обновен"
+
+#: .\contracts\views.py:140
+msgid "Contract deleted successfully"
+msgstr "Договорът е изтрит"
+
+#: .\contracts\views.py:155
+msgid "Category created successfully"
+msgstr "Категорията е създадена"
+
+#: .\contracts\views.py:162
+msgid "Category updated successfully"
+msgstr "Категорията е обновена"
+
+#: .\contracts\views.py:169
+msgid "Category deleted successfully"
+msgstr "Категорията е изтрита"
+
+#: .\contracts\views.py:176
+msgid "This category still has contracts. Move or delete them first."
+msgstr "Тази категория все още има договори. Първо ги премести или изтрий."
+
+#: .\contracts\views.py:191
+msgid "Tag created successfully"
+msgstr "Етикетът е създаден"
+
+#: .\contracts\views.py:198
+msgid "Tag updated successfully"
+msgstr "Етикетът е обновен"
+
+#: .\contracts\views.py:204
+msgid "Tag deleted successfully"
+msgstr "Етикетът е изтрит"
+
+#: .\fristo\settings.py:126
+msgid "English"
+msgstr "Английски"
+
+#: .\fristo\settings.py:127
+msgid "German"
+msgstr "Немски"
+
+#: .\fristo\settings.py:128
+msgid "Bulgarian"
+msgstr "Български"
+
+#: .\fristo\settings.py:129
+msgid "Russian"
+msgstr "Руски"
+
+#: .\letters\models.py:11 .\templates\letters\letter_list.html:14
+msgid "Open"
+msgstr "Отворено"
+
+#: .\letters\models.py:12 .\templates\letters\letter_list.html:15
+msgid "Answered"
+msgstr "Отговорено"
+
+#: .\letters\models.py:13 .\templates\letters\letter_list.html:16
+msgid "Done"
+msgstr "Готово"
+
+#: .\letters\models.py:15
+msgid "Title"
+msgstr "Заглавие"
+
+#: .\letters\models.py:16
+msgid "Sender"
+msgstr "Подател"
+
+#: .\letters\models.py:17 .\templates\letters\letter_detail.html:34
+msgid "Received on"
+msgstr "Получено на"
+
+#: .\letters\models.py:18 .\templates\dashboard.html:27
+#: .\templates\letters\letter_detail.html:18
+#: .\templates\letters\letter_list.html:33
+msgid "Respond by"
+msgstr "Отговор до"
+
+#: .\letters\models.py:19 .\templates\letters\letter_detail.html:38
+msgid "Responded on"
+msgstr "Отговорено на"
+
+#: .\letters\models.py:20 .\templates\letters\letter_detail.html:30
+msgid "Status"
+msgstr "Статус"
+
+#: .\letters\models.py:36 .\templates\home.html:59
+#: .\templates\partials\nav.html:28
+msgid "Letters"
+msgstr "Писма"
+
+#: .\letters\models.py:43
+msgid "Must not be before the received date."
+msgstr "Не може да е преди датата на получаване."
+
+#: .\letters\views.py:42
+msgid "Letter created successfully"
+msgstr "Писмото е създадено"
+
+#: .\letters\views.py:49
+msgid "Letter updated successfully"
+msgstr "Писмото е обновено"
+
+#: .\letters\views.py:55
+msgid "Letter deleted successfully"
+msgstr "Писмото е изтрито"
+
+#: .\providers\forms.py:19
+msgid "Please use Latin letters or numbers in the name."
+msgstr "Моля, използвай латински букви или цифри в името."
+
+#: .\providers\forms.py:26
+msgid "A provider with this name already exists."
+msgstr "Вече има доставчик с това име."
+
+#: .\providers\models.py:10
+msgid "Insurance"
+msgstr "Застраховка"
+
+#: .\providers\models.py:11
+msgid "Internet"
+msgstr "Интернет"
+
+#: .\providers\models.py:12
+msgid "Telephone"
+msgstr "Телефон"
+
+#: .\providers\models.py:13 .\templates\home.html:42
+msgid "Electricity"
+msgstr "Ток"
+
+#: .\providers\models.py:14
+msgid "Lease Agreement"
+msgstr "Договор за наем"
+
+#: .\providers\models.py:15
+msgid "Garage"
+msgstr "Гараж"
+
+#: .\providers\models.py:16
+msgid "Sports"
+msgstr "Спорт"
+
+#: .\providers\models.py:17
+msgid "Bank"
+msgstr "Банка"
+
+#: .\providers\models.py:18
+msgid "Daycare"
+msgstr "Детска градина"
+
+#: .\providers\models.py:19
+msgid "Other"
+msgstr "Друго"
+
+#: .\providers\models.py:22
+msgid "slug"
+msgstr "slug"
+
+#: .\providers\models.py:23
+msgid "website"
+msgstr "уебсайт"
+
+#: .\providers\models.py:24
+msgid "cancellation address"
+msgstr "адрес за прекратяване"
+
+#: .\providers\models.py:25
+msgid "kind"
+msgstr "вид"
+
+#: .\providers\models.py:29
+msgid "provider"
+msgstr "доставчик"
+
+#: .\providers\models.py:30
+msgid "providers"
+msgstr "доставчици"
+
+#: .\providers\views.py:28
+msgid "Provider created successfully."
+msgstr "Доставчикът е създаден."
+
+#: .\providers\views.py:35
+msgid "Provider updated successfully"
+msgstr "Доставчикът е обновен"
+
+#: .\providers\views.py:41
+msgid "Provider deleted successfully"
+msgstr "Доставчикът е изтрит"
+
+#: .\templates\404.html:4
+msgid "Page not found"
+msgstr "Страницата не е намерена"
+
+#: .\templates\404.html:116
+msgid "ERR"
+msgstr "ERR"
+
+#: .\templates\404.html:118
+msgid "Nonexistentday"
+msgstr "Несъществуващден"
+
+#: .\templates\404.html:120
+msgid "Not found"
+msgstr "Не е намерено"
+
+#: .\templates\404.html:123
+msgid "This page missed its deadline."
+msgstr "Тази страница изпусна срока си."
+
+#: .\templates\404.html:125
+msgid ""
+"We looked everywhere: in the drawer, under the sofa, even in the folder "
+"labelled “Important (really important)”."
+msgstr "Търсихме навсякъде: в чекмеджето, под дивана, дори в папката „Важно (наистина важно)“."
+
+#: .\templates\404.html:126
+msgid "It seems this page was cancelled on time. Unlike that gym membership."
+msgstr "Явно тази страница е прекратена навреме. За разлика от картата за фитнес."
+
+#: .\templates\404.html:129
+msgid "Fun fact:"
+msgstr "Интересен факт:"
+
+#: .\templates\404.html:130
+msgid "In German, a missed deadline is a “Fristversäumnis”. This page has one."
+msgstr "На немски пропуснатият срок се казва „Fristversäumnis“. Тази страница има такъв."
+
+#: .\templates\404.html:134
+msgid "Back to home"
+msgstr "Към началото"
+
+#: .\templates\404.html:136 .\templates\contracts\contract_list.html:4
+#: .\templates\contracts\contract_list.html:8
+msgid "My contracts"
+msgstr "Моите договори"
+
+#: .\templates\404.html:138 .\templates\accounts\login.html:4
+#: .\templates\accounts\login.html:27
+#: .\templates\accounts\password_reset_complete.html:11
+#: .\templates\accounts\register.html:29 .\templates\partials\nav.html:90
+msgid "Log in"
+msgstr "Вход"
+
+#: .\templates\accounts\account_confirm_delete.html:4
+#: .\templates\accounts\profile.html:32
+msgid "Delete account"
+msgstr "Изтриване на профила"
+
+#: .\templates\accounts\account_confirm_delete.html:9
+msgid "Delete your account?"
+msgstr "Да изтрием ли профила ти?"
+
+#: .\templates\accounts\account_confirm_delete.html:11
+#, python-format
+msgid "You are about to delete the account <strong>%(name)s</strong>."
+msgstr "На път си да изтриеш профила <strong>%(name)s</strong>."
+
+#: .\templates\accounts\account_confirm_delete.html:14
+msgid ""
+"Your contracts, letters, categories and tags will be deleted too. This "
+"cannot be undone."
+msgstr "Договорите, писмата, категориите и етикетите ти също ще бъдат изтрити. Това не може да бъде отменено."
+
+#: .\templates\accounts\account_confirm_delete.html:20
+msgid "Yes, delete everything"
+msgstr "Да, изтрий всичко"
+
+#: .\templates\accounts\account_confirm_delete.html:21
+msgid "No, keep my account"
+msgstr "Не, запази профила ми"
+
+#: .\templates\accounts\login.html:9
+msgid "Welcome back"
+msgstr "Добре дошъл отново"
+
+#: .\templates\accounts\login.html:10
+msgid "Log in to see your contracts and deadlines."
+msgstr "Влез, за да видиш договорите и сроковете си."
+
+#: .\templates\accounts\login.html:31
+#: .\templates\accounts\password_reset.html:4
+#: .\templates\accounts\password_reset.html:9
+msgid "Forgot your password?"
+msgstr "Забравена парола?"
+
+#: .\templates\accounts\login.html:34
+msgid "No account yet?"
+msgstr "Нямаш профил?"
+
+#: .\templates\accounts\login.html:34 .\templates\accounts\register.html:4
+#: .\templates\accounts\register.html:25 .\templates\partials\nav.html:95
+msgid "Sign up"
+msgstr "Регистрация"
+
+#: .\templates\accounts\password_change.html:4
+#: .\templates\accounts\password_change.html:9
+#: .\templates\accounts\password_change.html:25
+#: .\templates\accounts\profile.html:28
+msgid "Change password"
+msgstr "Смяна на паролата"
+
+#: .\templates\accounts\password_change.html:10
+msgid "Enter your current password, then choose a new one."
+msgstr "Въведи текущата си парола, след това избери нова."
+
+#: .\templates\accounts\password_change_done.html:4
+#: .\templates\accounts\password_change_done.html:9
+msgid "Password changed"
+msgstr "Паролата е сменена"
+
+#: .\templates\accounts\password_change_done.html:10
+msgid "Your new password is active."
+msgstr "Новата ти парола е активна."
+
+#: .\templates\accounts\password_change_done.html:11
+msgid "Back to my profile"
+msgstr "Обратно към профила"
+
+#: .\templates\accounts\password_reset.html:10
+msgid ""
+"Enter your email. If an account exists, we send you a link to choose a new "
+"password."
+msgstr "Въведи имейла си. Ако има такъв профил, ще ти изпратим линк за нова парола."
+
+#: .\templates\accounts\password_reset.html:25
+msgid "Send reset link"
+msgstr "Изпрати линк"
+
+#: .\templates\accounts\password_reset_complete.html:4
+#: .\templates\accounts\password_reset_complete.html:9
+msgid "Password updated"
+msgstr "Паролата е обновена"
+
+#: .\templates\accounts\password_reset_complete.html:10
+msgid "You can log in with your new password now."
+msgstr "Вече можеш да влезеш с новата си парола."
+
+#: .\templates\accounts\password_reset_confirm.html:4
+#: .\templates\accounts\password_reset_confirm.html:10
+msgid "Choose a new password"
+msgstr "Избери нова парола"
+
+#: .\templates\accounts\password_reset_confirm.html:25
+msgid "Save new password"
+msgstr "Запази новата парола"
+
+#: .\templates\accounts\password_reset_confirm.html:28
+msgid "This link doesn't work"
+msgstr "Този линк не работи"
+
+#: .\templates\accounts\password_reset_confirm.html:29
+msgid "It may have expired or was already used. Request a new one."
+msgstr "Може да е изтекъл или вече да е използван. Поискай нов."
+
+#: .\templates\accounts\password_reset_confirm.html:30
+msgid "Request a new link"
+msgstr "Поискай нов линк"
+
+#: .\templates\accounts\password_reset_done.html:4
+#: .\templates\accounts\password_reset_done.html:9
+msgid "Check your email"
+msgstr "Провери имейла си"
+
+#: .\templates\accounts\password_reset_done.html:10
+msgid ""
+"If an account exists for that address, a link to choose a new password is on "
+"its way. It works for one hour."
+msgstr "Ако има профил с този адрес, линкът за нова парола е на път. Валиден е един час."
+
+#: .\templates\accounts\password_reset_done.html:11
+msgid "Back to log in"
+msgstr "Обратно към входа"
+
+#: .\templates\accounts\password_reset_email.txt:1
+msgid ""
+"Hello,\n"
+"\n"
+"Someone asked to reset the password for your Fristo account. If that was "
+"you, open this link and choose a new password:"
+msgstr "Здравей,\n\nнякой поиска нова парола за твоя профил във Fristo. Ако си бил ти, отвори този линк и избери нова парола:"
+
+#: .\templates\accounts\password_reset_email.txt:7
+msgid ""
+"The link works for one hour. If you did not ask for this, you can ignore "
+"this email. Your password stays the same."
+msgstr "Линкът е валиден един час. Ако не си го поискал, можеш да пренебрегнеш този имейл. Паролата ти остава същата."
+
+#: .\templates\accounts\password_reset_email.txt:9
+msgid "Your username is:"
+msgstr "Потребителското ти име е:"
+
+#: .\templates\accounts\password_reset_subject.txt:1
+msgid "Reset your Fristo password"
+msgstr "Нова парола за Fristo"
+
+#: .\templates\accounts\profile.html:4 .\templates\accounts\profile.html:15
+msgid "My profile"
+msgstr "Моят профил"
+
+#: .\templates\accounts\profile.html:11
+msgid "Your avatar"
+msgstr "Твоят аватар"
+
+#: .\templates\accounts\profile.html:16
+msgid "Only you can see this page."
+msgstr "Само ти виждаш тази страница."
+
+#: .\templates\accounts\profile.html:20
+msgid "Username"
+msgstr "Потребителско име"
+
+#: .\templates\accounts\profile.html:21
+msgid "Email"
+msgstr "Имейл"
+
+#: .\templates\accounts\profile.html:22
+msgid "Reminder"
+msgstr "Напомняне"
+
+#: .\templates\accounts\profile.html:22
+msgid "days before a deadline"
+msgstr "дни преди срока"
+
+#: .\templates\accounts\profile.html:23
+msgid "Member since"
+msgstr "Член от"
+
+#: .\templates\accounts\profile.html:27
+#: .\templates\accounts\profile_edit.html:4
+#: .\templates\accounts\profile_edit.html:9
+msgid "Edit profile"
+msgstr "Редактиране на профила"
+
+#: .\templates\accounts\profile.html:33
+msgid "This removes your account and everything in it. It cannot be undone."
+msgstr "Това изтрива профила ти и всичко в него. Не може да бъде отменено."
+
+#: .\templates\accounts\profile.html:34
+msgid "Delete my account"
+msgstr "Изтрий профила ми"
+
+#: .\templates\accounts\profile_edit.html:13
+msgid "Your current avatar"
+msgstr "Текущият ти аватар"
+
+#: .\templates\accounts\profile_edit.html:31
+msgid "Save changes"
+msgstr "Запази промените"
+
+#: .\templates\accounts\profile_edit.html:32
+#: .\templates\contracts\category_confirm_delete.html:23
+#: .\templates\contracts\category_form.html:32
+#: .\templates\contracts\contract_confirm_delete.html:14
+#: .\templates\contracts\contract_form.html:33
+#: .\templates\contracts\contract_form.html:35
+#: .\templates\contracts\tag_confirm_delete.html:23
+#: .\templates\contracts\tag_form.html:32
+#: .\templates\letters\letter_confirm_delete.html:15
+#: .\templates\letters\letter_form.html:44
+#: .\templates\letters\letter_form.html:46
+#: .\templates\providers\provider_confirm_delete.html:15
+#: .\templates\providers\provider_form.html:33
+#: .\templates\providers\provider_form.html:35
+msgid "Cancel"
+msgstr "Отказ"
+
+#: .\templates\accounts\register.html:9
+msgid "Create your account"
+msgstr "Създай профил"
+
+#: .\templates\accounts\register.html:10
+msgid "Free, private, and only yours."
+msgstr "Безплатно, лично и само твое."
+
+#: .\templates\accounts\register.html:29
+msgid "Already have an account?"
+msgstr "Вече имаш профил?"
+
+#: .\templates\base.html:7 .\templates\home.html:4
+msgid "Never miss a deadline"
+msgstr "Не пропускай нито един срок"
+
+#: .\templates\base.html:14
+msgid "Skip to content"
+msgstr "Към съдържанието"
+
+#: .\templates\contracts\category_confirm_delete.html:4
+#: .\templates\contracts\category_confirm_delete.html:8
+#, python-format
+msgid "Delete category: %(name)s?"
+msgstr "Изтриване на категория: %(name)s?"
+
+#: .\templates\contracts\category_confirm_delete.html:13
+#, python-format
+msgid "This category still has %(counter)s contract. Move or delete it first."
+msgid_plural ""
+"This category still has %(counter)s contracts. Move or delete them first."
+msgstr[0] "Тази категория все още има %(counter)s договор. Първо го премести или изтрий."
+msgstr[1] "Тази категория все още има %(counter)s договора. Първо ги премести или изтрий."
+
+#: .\templates\contracts\category_confirm_delete.html:16
+#: .\templates\contracts\contract_confirm_delete.html:9
+#: .\templates\contracts\tag_confirm_delete.html:16
+msgid "This cannot be undone."
+msgstr "Това не може да бъде отменено."
+
+#: .\templates\contracts\category_confirm_delete.html:22
+#: .\templates\contracts\contract_confirm_delete.html:13
+#: .\templates\contracts\tag_confirm_delete.html:22
+#: .\templates\letters\letter_confirm_delete.html:14
+#: .\templates\providers\provider_confirm_delete.html:14
+msgid "Yes, delete"
+msgstr "Да, изтрий"
+
+#: .\templates\contracts\category_form.html:5
+#: .\templates\contracts\category_form.html:11
+#, python-format
+msgid "Edit category: %(name)s"
+msgstr "Редактиране на категория: %(name)s"
+
+#: .\templates\contracts\category_form.html:5
+#: .\templates\contracts\category_form.html:11
+msgid "New category"
+msgstr "Нова категория"
+
+#: .\templates\contracts\category_form.html:31
+#: .\templates\contracts\contract_form.html:31
+#: .\templates\contracts\tag_form.html:31
+#: .\templates\letters\letter_form.html:42
+#: .\templates\providers\provider_form.html:31
+msgid "Save"
+msgstr "Запази"
+
+#: .\templates\contracts\category_list.html:4
+#: .\templates\contracts\category_list.html:8
+msgid "My categories"
+msgstr "Моите категории"
+
+#: .\templates\contracts\category_list.html:9
+msgid "Add category"
+msgstr "Добави категория"
+
+#: .\templates\contracts\category_list.html:21
+#: .\templates\contracts\tag_list.html:21
+#, python-format
+msgid "%(counter)s contract"
+msgid_plural "%(counter)s contracts"
+msgstr[0] "%(counter)s договор"
+msgstr[1] "%(counter)s договора"
+
+#: .\templates\contracts\category_list.html:24
+#: .\templates\contracts\contract_detail.html:82
+#: .\templates\contracts\tag_list.html:24
+#: .\templates\letters\letter_detail.html:62
+#: .\templates\letters\letter_list.html:52
+#: .\templates\providers\provider_detail.html:38
+msgid "Edit"
+msgstr "Редактирай"
+
+#: .\templates\contracts\category_list.html:25
+#: .\templates\contracts\contract_detail.html:83
+#: .\templates\contracts\tag_list.html:25
+#: .\templates\letters\letter_detail.html:63
+#: .\templates\letters\letter_list.html:53
+#: .\templates\providers\provider_detail.html:41
+msgid "Delete"
+msgstr "Изтрий"
+
+#: .\templates\contracts\category_list.html:32
+msgid "No categories yet."
+msgstr "Все още няма категории."
+
+#: .\templates\contracts\category_list.html:33
+msgid "Add your first category"
+msgstr "Добави първата си категория"
+
+#: .\templates\contracts\contract_confirm_delete.html:4
+#: .\templates\contracts\contract_confirm_delete.html:8
+#, python-format
+msgid "Delete contract: %(name)s?"
+msgstr "Изтриване на договор: %(name)s?"
+
+#: .\templates\contracts\contract_detail.html:7
+msgid "All contracts"
+msgstr "Всички договори"
+
+#: .\templates\contracts\contract_detail.html:14
+msgid "Inactive"
+msgstr "Неактивен"
+
+#: .\templates\contracts\contract_detail.html:20
+msgid "Last day to cancel"
+msgstr "Последен ден за прекратяване"
+
+#: .\templates\contracts\contract_detail.html:24
+#: .\templates\contracts\contract_list.html:42
+#: .\templates\partials\upcoming_deadlines.html:12
+msgid "Today!"
+msgstr "Днес!"
+
+#: .\templates\contracts\contract_detail.html:26
+#: .\templates\contracts\contract_list.html:44
+#: .\templates\partials\upcoming_deadlines.html:14
+#, python-format
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "остава %(days)s ден"
+msgstr[1] "остават %(days)s дни"
+
+#: .\templates\contracts\contract_detail.html:29
+msgid "This is a calculation, not legal advice. Please check your contract."
+msgstr "Това е изчисление, не правен съвет. Моля, провери договора си."
+
+#: .\templates\contracts\contract_detail.html:31
+#: .\templates\contracts\contract_list.html:48
+msgid "Expired"
+msgstr "Изтекъл"
+
+#: .\templates\contracts\contract_detail.html:32
+msgid "This contract has no auto-renewal and its term has ended."
+msgstr "Този договор няма автоматично подновяване и срокът му е изтекъл."
+
+#: .\templates\contracts\contract_detail.html:39
+#: .\templates\providers\provider_detail.html:20
+msgid "Not set"
+msgstr "Не е зададено"
+
+#: .\templates\contracts\contract_detail.html:44
+msgid "First term"
+msgstr "Първи срок"
+
+#: .\templates\contracts\contract_detail.html:46
+#: .\templates\contracts\contract_detail.html:52
+#, python-format
+msgid "%(months)s month"
+msgid_plural "%(months)s months"
+msgstr[0] "%(months)s месец"
+msgstr[1] "%(months)s месеца"
+
+#: .\templates\contracts\contract_detail.html:49
+msgid "Renewal term"
+msgstr "Подновяване"
+
+#: .\templates\contracts\contract_detail.html:54
+msgid "No auto-renewal"
+msgstr "Без автоматично подновяване"
+
+#: .\templates\contracts\contract_detail.html:58
+msgid "Notice period"
+msgstr "Предизвестие"
+
+#: .\templates\contracts\contract_detail.html:60
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s ден"
+msgstr[1] "%(days)s дни"
+
+#: .\templates\contracts\contract_detail.html:71
+msgid "No tags"
+msgstr "Няма етикети"
+
+#: .\templates\contracts\contract_form.html:5
+#: .\templates\contracts\contract_form.html:11
+#, python-format
+msgid "Edit contract: %(name)s"
+msgstr "Редактиране на договор: %(name)s"
+
+#: .\templates\contracts\contract_form.html:5
+#: .\templates\contracts\contract_form.html:11
+msgid "New contract"
+msgstr "Нов договор"
+
+#: .\templates\contracts\contract_list.html:9 .\templates\dashboard.html:9
+msgid "Add contract"
+msgstr "Добави договор"
+
+#: .\templates\contracts\contract_list.html:12
+msgid "Search and filter contracts"
+msgstr "Търсене и филтриране на договори"
+
+#: .\templates\contracts\contract_list.html:20
+msgid "Apply"
+msgstr "Приложи"
+
+#: .\templates\contracts\contract_list.html:23
+#: .\templates\contracts\contract_list.html:62
+msgid "Reset filters"
+msgstr "Изчисти филтрите"
+
+#: .\templates\contracts\contract_list.html:40
+msgid "Cancel by"
+msgstr "Прекрати до"
+
+#: .\templates\contracts\contract_list.html:60
+msgid "No contracts match your search."
+msgstr "Няма договори, отговарящи на търсенето."
+
+#: .\templates\contracts\contract_list.html:66
+msgid "No contracts yet."
+msgstr "Все още няма договори."
+
+#: .\templates\contracts\contract_list.html:68
+msgid "Add your first contract"
+msgstr "Добави първия си договор"
+
+#: .\templates\contracts\tag_confirm_delete.html:4
+#: .\templates\contracts\tag_confirm_delete.html:8
+#, python-format
+msgid "Delete tag: %(name)s?"
+msgstr "Изтриване на етикет: %(name)s?"
+
+#: .\templates\contracts\tag_confirm_delete.html:13
+#, python-format
+msgid ""
+"This tag is used on %(counter)s contract. The contract stays; only the tag "
+"is removed from it."
+msgid_plural ""
+"This tag is used on %(counter)s contracts. The contracts stay; only the tag "
+"is removed from them."
+msgstr[0] "Този етикет се използва в %(counter)s договор. Договорът остава, премахва се само етикетът."
+msgstr[1] "Този етикет се използва в %(counter)s договора. Договорите остават, премахва се само етикетът."
+
+#: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
+#, python-format
+msgid "Edit tag: %(name)s"
+msgstr "Редактиране на етикет: %(name)s"
+
+#: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
+msgid "New tag"
+msgstr "Нов етикет"
+
+#: .\templates\contracts\tag_list.html:4 .\templates\contracts\tag_list.html:8
+msgid "My tags"
+msgstr "Моите етикети"
+
+#: .\templates\contracts\tag_list.html:9
+msgid "Add tag"
+msgstr "Добави етикет"
+
+#: .\templates\contracts\tag_list.html:32
+msgid "No tags yet. Tags are short labels like \\"
+msgstr ""
+
+#: .\templates\contracts\tag_list.html:33
+msgid "Add your first tag"
+msgstr "Добави първия си етикет"
+
+#: .\templates\dashboard.html:4 .\templates\partials\nav.html:16
+msgid "Dashboard"
+msgstr "Табло"
+
+#: .\templates\dashboard.html:8
+msgid "Next 30 days"
+msgstr "Следващите 30 дни"
+
+#: .\templates\dashboard.html:12
+msgid "Cancellation deadlines"
+msgstr "Срокове за прекратяване"
+
+#: .\templates\dashboard.html:15
+msgid "Letters to answer"
+msgstr "Писма за отговор"
+
+#: .\templates\dashboard.html:24 .\templates\letters\letter_detail.html:13
+#: .\templates\letters\letter_list.html:27
+#, python-format
+msgid "From %(sender)s"
+msgstr "От %(sender)s"
+
+#: .\templates\dashboard.html:29 .\templates\letters\letter_detail.html:21
+#: .\templates\letters\letter_list.html:41
+msgid "Overdue"
+msgstr "Просрочено"
+
+#: .\templates\dashboard.html:37
+msgid "No letters to answer in the next 30 days."
+msgstr "Няма писма за отговор в следващите 30 дни."
+
+#: .\templates\dashboard.html:38 .\templates\letters\letter_list.html:61
+msgid "Show all letters"
+msgstr "Покажи всички писма"
+
+#: .\templates\home.html:9
+msgid "Frist = deadline"
+msgstr "Frist = срок"
+
+#: .\templates\home.html:10
+msgid "Every date that matters, in one place."
+msgstr "Всяка важна дата на едно място."
+
+#: .\templates\home.html:12
+msgid ""
+"Enter a contract once. Fristo works out the last day to cancel and reminds "
+"you before it passes."
+msgstr "Въведи договора веднъж. Fristo изчислява последния ден за прекратяване и ти напомня преди него."
+
+#: .\templates\home.html:16
+msgid "Go to my overview"
+msgstr "Към моя преглед"
+
+#: .\templates\home.html:18
+msgid "Get started"
+msgstr "Започни"
+
+#: .\templates\home.html:26
+msgid "Example of upcoming deadlines"
+msgstr "Пример за предстоящи срокове"
+
+#: .\templates\home.html:28
+msgid "Nov"
+msgstr "Ное"
+
+#: .\templates\home.html:30
+msgid "Gym"
+msgstr "Фитнес"
+
+#: .\templates\home.html:31
+msgid "5 days left"
+msgstr "остават 5 дни"
+
+#: .\templates\home.html:34
+msgid "Dec"
+msgstr "Дек"
+
+#: .\templates\home.html:36
+msgid "Tax letter"
+msgstr "Данъчно писмо"
+
+#: .\templates\home.html:37
+msgid "23 days left"
+msgstr "остават 23 дни"
+
+#: .\templates\home.html:40
+msgid "Mar"
+msgstr "Мар"
+
+#: .\templates\home.html:43
+msgid "142 days left"
+msgstr "остават 142 дни"
+
+#: .\templates\home.html:50
+msgid "How Fristo helps"
+msgstr "Как помага Fristo"
+
+#: .\templates\home.html:55
+msgid ""
+"Start date, minimum term (Mindestlaufzeit) and notice period "
+"(Kündigungsfrist). Fristo calculates the last day to cancel."
+msgstr "Начална дата, минимален срок (Mindestlaufzeit) и предизвестие (Kündigungsfrist). Fristo изчислява последния ден за прекратяване."
+
+#: .\templates\home.html:60
+msgid ""
+"Keep track of official letters and when you have to answer them, so nothing "
+"stays unanswered."
+msgstr "Следи официалните писма и кога трябва да им отговориш, за да не остане нищо без отговор."
+
+#: .\templates\home.html:64
+msgid "Reminders"
+msgstr "Напомняния"
+
+#: .\templates\home.html:65
+msgid "An email before each deadline, as many days ahead as you choose."
+msgstr "Имейл преди всеки срок, толкова дни по-рано, колкото избереш."
+
+#: .\templates\home.html:69
+msgid "Private by design"
+msgstr "Поверителност по замисъл"
+
+#: .\templates\home.html:70
+msgid ""
+"Only you can see your contracts and letters. Not other users, and not the "
+"admin panel."
+msgstr "Само ти виждаш договорите и писмата си. Нито други потребители, нито админ панелът."
+
+#: .\templates\letters\letter_confirm_delete.html:4
+#: .\templates\letters\letter_confirm_delete.html:8
+#, python-format
+msgid "Delete letter: %(title)s?"
+msgstr "Изтриване на писмо: %(title)s?"
+
+#: .\templates\letters\letter_confirm_delete.html:9
+msgid "This cannot be undone. The linked contracts are not deleted."
+msgstr "Това не може да бъде отменено. Свързаните договори няма да бъдат изтрити."
+
+#: .\templates\letters\letter_detail.html:7
+msgid "All letters"
+msgstr "Всички писма"
+
+#: .\templates\letters\letter_detail.html:24
+#: .\templates\letters\letter_list.html:35
+msgid "No reply deadline"
+msgstr "Без срок за отговор"
+
+#: .\templates\letters\letter_detail.html:39
+msgid "Not yet"
+msgstr "Все още не"
+
+#: .\templates\letters\letter_detail.html:43
+msgid "Related contracts"
+msgstr "Свързани договори"
+
+#: .\templates\letters\letter_detail.html:52
+msgid "This letter is not linked to a contract."
+msgstr "Това писмо не е свързано с договор."
+
+#: .\templates\letters\letter_form.html:5
+#: .\templates\letters\letter_form.html:11
+#, python-format
+msgid "Edit letter: %(title)s"
+msgstr "Редактиране на писмо: %(title)s"
+
+#: .\templates\letters\letter_form.html:5
+#: .\templates\letters\letter_form.html:11
+msgid "New letter"
+msgstr "Ново писмо"
+
+#: .\templates\letters\letter_form.html:28
+msgid "You have no contracts yet."
+msgstr "Все още нямаш договори."
+
+#: .\templates\letters\letter_form.html:29
+msgid "Add a contract"
+msgstr "Добави договор"
+
+#: .\templates\letters\letter_form.html:32
+msgid "This date cannot be changed after the letter is saved."
+msgstr "Тази дата не може да се промени след запазване на писмото."
+
+#: .\templates\letters\letter_list.html:4
+#: .\templates\letters\letter_list.html:8
+msgid "My letters"
+msgstr "Моите писма"
+
+#: .\templates\letters\letter_list.html:9
+msgid "Add letter"
+msgstr "Добави писмо"
+
+#: .\templates\letters\letter_list.html:12
+msgid "Filter by status"
+msgstr "Филтър по статус"
+
+#: .\templates\letters\letter_list.html:13
+msgid "All"
+msgstr "Всички"
+
+#: .\templates\letters\letter_list.html:60
+msgid "No letters with this status."
+msgstr "Няма писма с този статус."
+
+#: .\templates\letters\letter_list.html:65
+msgid "No letters yet."
+msgstr "Все още няма писма."
+
+#: .\templates\letters\letter_list.html:66
+msgid "Add your first letter"
+msgstr "Добави първото си писмо"
+
+#: .\templates\pages\how_it_works.html:4 .\templates\partials\footer.html:10
+msgid "How it works"
+msgstr "Как работи"
+
+#: .\templates\pages\how_it_works.html:9
+msgid "How Fristo works"
+msgstr "Как работи Fristo"
+
+#: .\templates\pages\how_it_works.html:10
+msgid "Three steps, then Fristo keeps watch for you."
+msgstr "Три стъпки и Fristo следи вместо теб."
+
+#: .\templates\pages\how_it_works.html:15
+msgid "Add your contracts"
+msgstr "Добави договорите си"
+
+#: .\templates\pages\how_it_works.html:16
+msgid ""
+"Enter the start date, the first term, the renewal term and the notice "
+"period. That is all Fristo needs."
+msgstr "Въведи началната дата, първия срок, срока на подновяване и предизвестието. Това е всичко, от което Fristo има нужда."
+
+#: .\templates\pages\how_it_works.html:19
+msgid "Fristo does the math"
+msgstr "Fristo смята"
+
+#: .\templates\pages\how_it_works.html:20
+msgid ""
+"It works out the last day you can cancel and shows how many days are left, "
+"with a red, amber or green stamp."
+msgstr "Изчислява последния ден, в който можеш да прекратиш, и показва колко дни остават с червен, жълт или зелен печат."
+
+#: .\templates\pages\how_it_works.html:23
+msgid "You get a reminder"
+msgstr "Получаваш напомняне"
+
+#: .\templates\pages\how_it_works.html:24
+msgid ""
+"An email arrives before the deadline, as many days ahead as you choose in "
+"your profile."
+msgstr "Преди срока получаваш имейл, толкова дни по-рано, колкото си избрал в профила."
+
+#: .\templates\pages\how_it_works.html:28
+msgid "German terms, explained"
+msgstr "Немските термини, обяснени"
+
+#: .\templates\pages\how_it_works.html:31
+msgid "A deadline. Hence the name Fristo."
+msgstr "Срок. Оттук и името Fristo."
+
+#: .\templates\pages\how_it_works.html:33
+msgid ""
+"Notice period: how many days or weeks before the term ends you must cancel."
+msgstr "Срок за предизвестие: колко дни или седмици преди края на срока трябва да прекратиш."
+
+#: .\templates\pages\how_it_works.html:35
+msgid ""
+"Minimum term: how long the contract runs before you can cancel it at all."
+msgstr "Минимален срок: колко дълго тече договорът, преди изобщо да можеш да го прекратиш."
+
+#: .\templates\pages\how_it_works.html:37
+msgid ""
+"Renewal: many contracts renew automatically for another term if you do not "
+"cancel in time."
+msgstr "Подновяване: много договори се подновяват автоматично, ако не ги прекратиш навреме."
+
+#: .\templates\pages\how_it_works.html:39
+msgid ""
+"Objection: a written answer to an official letter or a decision, usually "
+"with its own deadline."
+msgstr "Възражение: писмен отговор на официално писмо или решение, обикновено със собствен срок."
+
+#: .\templates\pages\how_it_works.html:42
+msgid ""
+"Fristo shows a calculated date, not legal advice. Contracts count notice "
+"periods in different ways, so always check your contract."
+msgstr "Fristo показва изчислена дата, не правен съвет. Договорите броят предизвестието по различен начин, затова винаги проверявай договора си."
+
+#: .\templates\pages\privacy.html:4 .\templates\partials\footer.html:11
+msgid "Privacy"
+msgstr "Поверителност"
+
+#: .\templates\pages\privacy.html:9
+msgid "Your data stays yours"
+msgstr "Данните ти остават твои"
+
+#: .\templates\pages\privacy.html:10
+msgid ""
+"In plain words: what Fristo stores, who can see it, and how to remove it."
+msgstr "С прости думи: какво пази Fristo, кой може да го вижда и как да го премахнеш."
+
+#: .\templates\pages\privacy.html:13
+msgid "What we store"
+msgstr "Какво пазим"
+
+#: .\templates\pages\privacy.html:15
+msgid ""
+"Your username, email address and the number of days you want to be reminded "
+"ahead."
+msgstr "Потребителското ти име, имейл адреса и колко дни по-рано искаш да ти напомняме."
+
+#: .\templates\pages\privacy.html:16
+msgid ""
+"The contracts, letters, categories and tags you add. Nothing else is "
+"required: no address, no bank details, no document scans."
+msgstr "Договорите, писмата, категориите и етикетите, които добавяш. Нищо друго не е нужно: без адрес, без банкови данни, без сканирани документи."
+
+#: .\templates\pages\privacy.html:19
+msgid "Who can see it"
+msgstr "Кой може да го вижда"
+
+#: .\templates\pages\privacy.html:21
+msgid ""
+"Only you. Other users cannot open your pages, even if they guess the address."
+msgstr "Само ти. Другите потребители не могат да отворят страниците ти, дори да познаят адреса."
+
+#: .\templates\pages\privacy.html:22
+msgid ""
+"Not the administrators either: contracts and letters are deliberately not "
+"available in the admin area."
+msgstr "Нито администраторите: договорите и писмата нарочно не са достъпни в админ панела."
+
+#: .\templates\pages\privacy.html:25
+msgid "What we do not do"
+msgstr "Какво не правим"
+
+#: .\templates\pages\privacy.html:27
+msgid "No advertising, no tracking, no selling or sharing of data."
+msgstr "Без реклами, без проследяване, без продажба или споделяне на данни."
+
+#: .\templates\pages\privacy.html:28
+msgid ""
+"The only cookies are the ones the site needs to keep you logged in and to "
+"protect forms."
+msgstr "Единствените бисквитки са тези, които сайтът използва, за да останеш влязъл и да защити формулярите."
+
+#: .\templates\pages\privacy.html:31
+msgid "Emails"
+msgstr "Имейли"
+
+#: .\templates\pages\privacy.html:32
+msgid ""
+"We send deadline reminders, a welcome message, and password reset links to "
+"the address you gave us."
+msgstr "Изпращаме напомняния за срокове, приветствено съобщение и линкове за нова парола на адреса, който си ни дал."
+
+#: .\templates\pages\privacy.html:34
+msgid "Take control"
+msgstr "Ти решаваш"
+
+#: .\templates\pages\privacy.html:36
+msgid "Change your details any time on your profile page."
+msgstr "Промени данните си по всяко време от страницата на профила."
+
+#: .\templates\pages\privacy.html:37
+msgid ""
+"Delete your account on your profile page. Everything you added is deleted "
+"with it."
+msgstr "Изтрий профила си от страницата на профила. Всичко, което си добавил, се изтрива с него."
+
+#: .\templates\pages\privacy.html:40
+msgid "Fristo is a student project by Iva Ivanova."
+msgstr "Fristo е студентски проект на Ива Иванова."
+
+#: .\templates\partials\footer.html:5
+msgid "Your deadlines, your data."
+msgstr "Твоите срокове, твоите данни."
+
+#: .\templates\partials\footer.html:6
+msgid "Created by"
+msgstr "Създадено от"
+
+#: .\templates\partials\footer.html:9 .\templates\partials\nav.html:79
+msgid "Home"
+msgstr "Начало"
+
+#: .\templates\partials\language_switch.html:5
+msgid "Language"
+msgstr "Език"
+
+#: .\templates\partials\language_switch.html:16
+msgid "Change"
+msgstr "Смени"
+
+#: .\templates\partials\mascot.html:3
+msgid "Fristo calendar waving hello"
+msgstr "Календарът Fristo маха за поздрав"
+
+#: .\templates\partials\mascot.html:22
+msgid "Hi!"
+msgstr "Здравей!"
+
+#: .\templates\partials\nav.html:3
+msgid "Main navigation"
+msgstr "Основна навигация"
+
+#: .\templates\partials\nav.html:9
+msgid "Menu"
+msgstr "Меню"
+
+#: .\templates\partials\nav.html:34 .\templates\partials\nav.html:85
+#: .\templates\providers\provider_list.html:4
+#: .\templates\providers\provider_list.html:9
+msgid "Providers"
+msgstr "Доставчици"
+
+#: .\templates\partials\nav.html:52
+msgid "Profile"
+msgstr "Профил"
+
+#: .\templates\partials\nav.html:58
+msgid "Categories"
+msgstr "Категории"
+
+#: .\templates\partials\nav.html:70
+msgid "Log out"
+msgstr "Изход"
+
+#: .\templates\partials\upcoming_deadlines.html:23
+msgid "No cancellation deadlines in the next 30 days."
+msgstr "Няма срокове за прекратяване в следващите 30 дни."
+
+#: .\templates\partials\upcoming_deadlines.html:24
+msgid "Show all contracts"
+msgstr "Покажи всички договори"
+
+#: .\templates\providers\provider_confirm_delete.html:4
+#: .\templates\providers\provider_confirm_delete.html:8
+#, python-format
+msgid "Delete provider: %(name)s?"
+msgstr "Изтриване на доставчик: %(name)s?"
+
+#: .\templates\providers\provider_confirm_delete.html:9
+msgid ""
+"This cannot be undone. Contracts with this provider are kept, but their "
+"provider field will be empty."
+msgstr "Това не може да бъде отменено. Договорите с този доставчик остават, но полето за доставчик ще е празно."
+
+#: .\templates\providers\provider_detail.html:7
+msgid "All providers"
+msgstr "Всички доставчици"
+
+#: .\templates\providers\provider_detail.html:15
+msgid "Website"
+msgstr "Уебсайт"
+
+#: .\templates\providers\provider_detail.html:26
+msgid "Cancellation address"
+msgstr "Адрес за прекратяване"
+
+#: .\templates\providers\provider_detail.html:30
+msgid "No cancellation address yet."
+msgstr "Все още няма адрес за прекратяване."
+
+#: .\templates\providers\provider_detail.html:33
+msgid ""
+"Please check the address on the provider's website before you send a letter."
+msgstr "Моля, провери адреса на сайта на доставчика, преди да изпратиш писмо."
+
+#: .\templates\providers\provider_form.html:5
+#: .\templates\providers\provider_form.html:11
+#, python-format
+msgid "Edit provider: %(name)s"
+msgstr "Редактиране на доставчик: %(name)s"
+
+#: .\templates\providers\provider_form.html:5
+#: .\templates\providers\provider_form.html:11
+msgid "New provider"
+msgstr "Нов доставчик"
+
+#: .\templates\providers\provider_list.html:10
+msgid ""
+"Companies you may have contracts with, and where to send a cancellation."
+msgstr "Фирми, с които може да имаш договори, и къде да изпратиш прекратяване."
+
+#: .\templates\providers\provider_list.html:13
+msgid "Add provider"
+msgstr "Добави доставчик"
+
+#: .\templates\providers\provider_list.html:30
+msgid "No providers yet."
+msgstr "Все още няма доставчици."
+
+#: .\templates\providers\provider_list.html:32
+msgid "Add the first provider"
+msgstr "Добави първия доставчик"

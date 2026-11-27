@@ -1,0 +1,1591 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 20:15+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\accounts\forms.py:13
+msgid "We send your deadline reminders to this address."
+msgstr "An diese Adresse senden wir deine Fristerinnerungen."
+
+#: .\accounts\forms.py:14
+msgid "The name you log in with. Letters, numbers and @ . + - _ only"
+msgstr "Der Name, mit dem du dich anmeldest. Nur Buchstaben, Zahlen und @ . + - _"
+
+#: .\accounts\forms.py:23 .\accounts\forms.py:41
+msgid "Email address already exists."
+msgstr "Diese E-Mail-Adresse wird bereits verwendet."
+
+#: .\accounts\forms.py:47
+msgid "Avatar size must be 2 MB or smaller"
+msgstr "Das Profilbild darf höchstens 2 MB groß sein"
+
+#: .\accounts\middleware.py:18
+msgid "Warning! Your session expired. Please log in again."
+msgstr "Achtung! Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."
+
+#: .\accounts\models.py:9
+msgid "A user with that email already exists."
+msgstr "Es gibt bereits einen Benutzer mit dieser E-Mail-Adresse."
+
+#: .\accounts\models.py:12
+msgid "How many days before the deadline Fristo should send you a reminder."
+msgstr "Wie viele Tage vor der Frist Fristo dich erinnern soll."
+
+#: .\accounts\models.py:15 .\accounts\models.py:18
+msgid "Choose between 3 and 60 days"
+msgstr "Wähle zwischen 3 und 60 Tagen"
+
+#: .\accounts\models.py:20
+msgid "Optional. JPG or PNG"
+msgstr "Optional. JPG oder PNG"
+
+#: .\accounts\views.py:24
+msgid "Your account has successfully been created! You are now able to log in"
+msgstr "Dein Konto wurde erstellt! Du kannst dich jetzt anmelden"
+
+#: .\accounts\views.py:40
+msgid "Your profile has been updated!"
+msgstr "Dein Profil wurde aktualisiert!"
+
+#: .\accounts\views.py:49
+msgid "Your account has been deleted!"
+msgstr "Dein Konto wurde gelöscht!"
+
+#: .\contracts\forms.py:29
+msgid "e.g. VODAFONE 250 Mbit"
+msgstr "z. B. VODAFONE 250 Mbit"
+
+#: .\contracts\forms.py:34
+msgid "0.00"
+msgstr "0.00"
+
+#: .\contracts\forms.py:38
+msgid "How long the initial contract lasts."
+msgstr "Wie lange der Vertrag zu Beginn läuft."
+
+#: .\contracts\forms.py:39
+msgid "Leave empty if the contract does not renew automatically."
+msgstr "Leer lassen, wenn sich der Vertrag nicht automatisch verlängert."
+
+#: .\contracts\forms.py:40
+msgid "Days before the end you must cancel."
+msgstr "So viele Tage vor dem Ende musst du kündigen."
+
+#: .\contracts\forms.py:44
+msgid "Cost can't be negative."
+msgstr "Die Kosten dürfen nicht negativ sein."
+
+#: .\contracts\forms.py:60
+msgid "Start date can't be more than 50 years in the past."
+msgstr "Das Startdatum darf nicht mehr als 50 Jahre zurückliegen."
+
+#: .\contracts\forms.py:70
+msgid "Notice period can't be longer than the first term."
+msgstr "Die Kündigungsfrist darf nicht länger als die Mindestlaufzeit sein."
+
+#: .\contracts\forms.py:79 .\contracts\forms.py:128
+msgid "Name"
+msgstr "Name"
+
+#: .\contracts\forms.py:80
+msgid "Color"
+msgstr "Farbe"
+
+#: .\contracts\forms.py:81
+msgid "Icon"
+msgstr "Symbol"
+
+#: .\contracts\forms.py:88
+msgid "e.g. Internet"
+msgstr "z. B. Internet"
+
+#: .\contracts\forms.py:89
+msgid "Shown next to the category name."
+msgstr "Wird neben dem Kategorienamen angezeigt."
+
+#: .\contracts\forms.py:99
+msgid "You already have a category with that name."
+msgstr "Du hast bereits eine Kategorie mit diesem Namen."
+
+#: .\contracts\forms.py:111
+msgid "e.g. Yearly"
+msgstr "z. B. Jährlich"
+
+#: .\contracts\forms.py:121
+msgid "You already have a tag with that name."
+msgstr "Du hast bereits einen Tag mit diesem Namen."
+
+#: .\contracts\forms.py:127
+msgid "Deadline"
+msgstr "Frist"
+
+#: .\contracts\forms.py:129
+msgid "Cost"
+msgstr "Kosten"
+
+#: .\contracts\forms.py:135
+msgid "Search"
+msgstr "Suche"
+
+#: .\contracts\forms.py:136
+msgid "Name or notes"
+msgstr "Name oder Notizen"
+
+#: .\contracts\forms.py:141
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+#: .\contracts\forms.py:142 .\contracts\models.py:87
+msgid "Category"
+msgstr "Kategorie"
+
+#: .\contracts\forms.py:147
+msgid "All tags"
+msgstr "Alle Tags"
+
+#: .\contracts\forms.py:148
+msgid "Tag"
+msgstr "Tag"
+
+#: .\contracts\forms.py:154
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+#: .\contracts\models.py:14
+msgid "Red"
+msgstr "Rot"
+
+#: .\contracts\models.py:15
+msgid "Orange"
+msgstr "Orange"
+
+#: .\contracts\models.py:16
+msgid "Green"
+msgstr "Grün"
+
+#: .\contracts\models.py:17
+msgid "Yellow"
+msgstr "Gelb"
+
+#: .\contracts\models.py:18
+msgid "Blue"
+msgstr "Blau"
+
+#: .\contracts\models.py:19
+msgid "Magenta"
+msgstr "Magenta"
+
+#: .\contracts\models.py:20
+msgid "Purple"
+msgstr "Lila"
+
+#: .\contracts\models.py:21
+msgid "Gray"
+msgstr "Grau"
+
+#: .\contracts\models.py:24
+msgid "Heart"
+msgstr "Herz"
+
+#: .\contracts\models.py:25
+msgid "House"
+msgstr "Haus"
+
+#: .\contracts\models.py:26
+msgid "Food"
+msgstr "Essen"
+
+#: .\contracts\models.py:27 .\letters\models.py:35
+msgid "Letter"
+msgstr "Brief"
+
+#: .\contracts\models.py:28
+msgid "Book"
+msgstr "Buch"
+
+#: .\contracts\models.py:29
+msgid "Card"
+msgstr "Karte"
+
+#: .\contracts\models.py:30
+msgid "Car"
+msgstr "Auto"
+
+#: .\contracts\models.py:31
+msgid "Phone"
+msgstr "Telefon"
+
+#: .\contracts\models.py:32
+msgid "Paper"
+msgstr "Papier"
+
+#: .\contracts\models.py:33
+msgid "Music"
+msgstr "Musik"
+
+#: .\contracts\models.py:34
+msgid "Sport"
+msgstr "Sport"
+
+#: .\contracts\models.py:35
+msgid "WiFi"
+msgstr "WLAN"
+
+#: .\contracts\models.py:39 .\contracts\models.py:59
+msgid "user"
+msgstr "Benutzer"
+
+#: .\contracts\models.py:41 .\contracts\models.py:61 .\contracts\models.py:74
+#: .\providers\models.py:21
+msgid "name"
+msgstr "Name"
+
+#: .\contracts\models.py:42
+msgid "color"
+msgstr "Farbe"
+
+#: .\contracts\models.py:44
+msgid "icon"
+msgstr "Symbol"
+
+#: .\contracts\models.py:48
+msgid "category"
+msgstr "Kategorie"
+
+#: .\contracts\models.py:49
+msgid "categories"
+msgstr "Kategorien"
+
+#: .\contracts\models.py:65
+msgid "tag"
+msgstr "Tag"
+
+#: .\contracts\models.py:66
+msgid "tags"
+msgstr "Tags"
+
+#: .\contracts\models.py:77 .\letters\models.py:24
+msgid "User"
+msgstr "Benutzer"
+
+#: .\contracts\models.py:82 .\templates\contracts\contract_detail.html:38
+msgid "Provider"
+msgstr "Anbieter"
+
+#: .\contracts\models.py:91 .\templates\contracts\contract_detail.html:66
+#: .\templates\partials\nav.html:64
+msgid "Tags"
+msgstr "Tags"
+
+#: .\contracts\models.py:93 .\templates\contracts\contract_detail.html:41
+msgid "Start date"
+msgstr "Startdatum"
+
+#: .\contracts\models.py:95
+msgid "First term (months)"
+msgstr "Mindestlaufzeit (Monate)"
+
+#: .\contracts\models.py:98
+msgid "Renewal term (months)"
+msgstr "Verlängerung (Monate)"
+
+#: .\contracts\models.py:100
+msgid "Notice period (days)"
+msgstr "Kündigungsfrist (Tage)"
+
+#: .\contracts\models.py:101 .\templates\contracts\contract_detail.html:63
+#: .\templates\contracts\contract_list.html:53
+msgid "Monthly cost"
+msgstr "Monatliche Kosten"
+
+#: .\contracts\models.py:105
+msgid "Active"
+msgstr "Aktiv"
+
+#: .\contracts\models.py:106 .\letters\models.py:21
+#: .\templates\contracts\contract_detail.html:77
+#: .\templates\letters\letter_detail.html:57
+msgid "Notes"
+msgstr "Notizen"
+
+#: .\contracts\models.py:107
+msgid "Created at"
+msgstr "Erstellt am"
+
+#: .\contracts\models.py:111
+msgid "Contract"
+msgstr "Vertrag"
+
+#: .\contracts\models.py:112 .\letters\models.py:28 .\templates\home.html:54
+#: .\templates\partials\nav.html:22
+msgid "Contracts"
+msgstr "Verträge"
+
+#: .\contracts\views.py:127
+msgid "Contract created successfully"
+msgstr "Vertrag erstellt"
+
+#: .\contracts\views.py:134
+msgid "Contract updated successfully"
+msgstr "Vertrag aktualisiert"
+
+#: .\contracts\views.py:140
+msgid "Contract deleted successfully"
+msgstr "Vertrag gelöscht"
+
+#: .\contracts\views.py:155
+msgid "Category created successfully"
+msgstr "Kategorie erstellt"
+
+#: .\contracts\views.py:162
+msgid "Category updated successfully"
+msgstr "Kategorie aktualisiert"
+
+#: .\contracts\views.py:169
+msgid "Category deleted successfully"
+msgstr "Kategorie gelöscht"
+
+#: .\contracts\views.py:176
+msgid "This category still has contracts. Move or delete them first."
+msgstr "Diese Kategorie hat noch Verträge. Verschiebe oder lösche sie zuerst."
+
+#: .\contracts\views.py:191
+msgid "Tag created successfully"
+msgstr "Tag erstellt"
+
+#: .\contracts\views.py:198
+msgid "Tag updated successfully"
+msgstr "Tag aktualisiert"
+
+#: .\contracts\views.py:204
+msgid "Tag deleted successfully"
+msgstr "Tag gelöscht"
+
+#: .\fristo\settings.py:126
+msgid "English"
+msgstr "Englisch"
+
+#: .\fristo\settings.py:127
+msgid "German"
+msgstr "Deutsch"
+
+#: .\fristo\settings.py:128
+msgid "Bulgarian"
+msgstr "Bulgarisch"
+
+#: .\fristo\settings.py:129
+msgid "Russian"
+msgstr "Russisch"
+
+#: .\letters\models.py:11 .\templates\letters\letter_list.html:14
+msgid "Open"
+msgstr "Offen"
+
+#: .\letters\models.py:12 .\templates\letters\letter_list.html:15
+msgid "Answered"
+msgstr "Beantwortet"
+
+#: .\letters\models.py:13 .\templates\letters\letter_list.html:16
+msgid "Done"
+msgstr "Erledigt"
+
+#: .\letters\models.py:15
+msgid "Title"
+msgstr "Titel"
+
+#: .\letters\models.py:16
+msgid "Sender"
+msgstr "Absender"
+
+#: .\letters\models.py:17 .\templates\letters\letter_detail.html:34
+msgid "Received on"
+msgstr "Erhalten am"
+
+#: .\letters\models.py:18 .\templates\dashboard.html:27
+#: .\templates\letters\letter_detail.html:18
+#: .\templates\letters\letter_list.html:33
+msgid "Respond by"
+msgstr "Antworten bis"
+
+#: .\letters\models.py:19 .\templates\letters\letter_detail.html:38
+msgid "Responded on"
+msgstr "Beantwortet am"
+
+#: .\letters\models.py:20 .\templates\letters\letter_detail.html:30
+msgid "Status"
+msgstr "Status"
+
+#: .\letters\models.py:36 .\templates\home.html:59
+#: .\templates\partials\nav.html:28
+msgid "Letters"
+msgstr "Briefe"
+
+#: .\letters\models.py:43
+msgid "Must not be before the received date."
+msgstr "Darf nicht vor dem Eingangsdatum liegen."
+
+#: .\letters\views.py:42
+msgid "Letter created successfully"
+msgstr "Brief erstellt"
+
+#: .\letters\views.py:49
+msgid "Letter updated successfully"
+msgstr "Brief aktualisiert"
+
+#: .\letters\views.py:55
+msgid "Letter deleted successfully"
+msgstr "Brief gelöscht"
+
+#: .\providers\forms.py:19
+msgid "Please use Latin letters or numbers in the name."
+msgstr "Bitte verwende im Namen lateinische Buchstaben oder Zahlen."
+
+#: .\providers\forms.py:26
+msgid "A provider with this name already exists."
+msgstr "Es gibt bereits einen Anbieter mit diesem Namen."
+
+#: .\providers\models.py:10
+msgid "Insurance"
+msgstr "Versicherung"
+
+#: .\providers\models.py:11
+msgid "Internet"
+msgstr "Internet"
+
+#: .\providers\models.py:12
+msgid "Telephone"
+msgstr "Telefon"
+
+#: .\providers\models.py:13 .\templates\home.html:42
+msgid "Electricity"
+msgstr "Strom"
+
+#: .\providers\models.py:14
+msgid "Lease Agreement"
+msgstr "Mietvertrag"
+
+#: .\providers\models.py:15
+msgid "Garage"
+msgstr "Garage"
+
+#: .\providers\models.py:16
+msgid "Sports"
+msgstr "Sport"
+
+#: .\providers\models.py:17
+msgid "Bank"
+msgstr "Bank"
+
+#: .\providers\models.py:18
+msgid "Daycare"
+msgstr "Kita"
+
+#: .\providers\models.py:19
+msgid "Other"
+msgstr "Sonstiges"
+
+#: .\providers\models.py:22
+msgid "slug"
+msgstr "Slug"
+
+#: .\providers\models.py:23
+msgid "website"
+msgstr "Webseite"
+
+#: .\providers\models.py:24
+msgid "cancellation address"
+msgstr "Kündigungsadresse"
+
+#: .\providers\models.py:25
+msgid "kind"
+msgstr "Art"
+
+#: .\providers\models.py:29
+msgid "provider"
+msgstr "Anbieter"
+
+#: .\providers\models.py:30
+msgid "providers"
+msgstr "Anbieter"
+
+#: .\providers\views.py:28
+msgid "Provider created successfully."
+msgstr "Anbieter erstellt."
+
+#: .\providers\views.py:35
+msgid "Provider updated successfully"
+msgstr "Anbieter aktualisiert"
+
+#: .\providers\views.py:41
+msgid "Provider deleted successfully"
+msgstr "Anbieter gelöscht"
+
+#: .\templates\404.html:4
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: .\templates\404.html:116
+msgid "ERR"
+msgstr "ERR"
+
+#: .\templates\404.html:118
+msgid "Nonexistentday"
+msgstr "Gibtsnichttag"
+
+#: .\templates\404.html:120
+msgid "Not found"
+msgstr "Nicht gefunden"
+
+#: .\templates\404.html:123
+msgid "This page missed its deadline."
+msgstr "Diese Seite hat ihre Frist verpasst."
+
+#: .\templates\404.html:125
+msgid ""
+"We looked everywhere: in the drawer, under the sofa, even in the folder "
+"labelled “Important (really important)”."
+msgstr "Wir haben überall gesucht: in der Schublade, unter dem Sofa, sogar im Ordner „Wichtig (wirklich wichtig)“."
+
+#: .\templates\404.html:126
+msgid "It seems this page was cancelled on time. Unlike that gym membership."
+msgstr "Diese Seite wurde wohl rechtzeitig gekündigt. Anders als die Mitgliedschaft im Fitnessstudio."
+
+#: .\templates\404.html:129
+msgid "Fun fact:"
+msgstr "Wusstest du?"
+
+#: .\templates\404.html:130
+msgid "In German, a missed deadline is a “Fristversäumnis”. This page has one."
+msgstr "Eine verpasste Frist heißt auf Deutsch „Fristversäumnis“. Diese Seite hat eins."
+
+#: .\templates\404.html:134
+msgid "Back to home"
+msgstr "Zur Startseite"
+
+#: .\templates\404.html:136 .\templates\contracts\contract_list.html:4
+#: .\templates\contracts\contract_list.html:8
+msgid "My contracts"
+msgstr "Meine Verträge"
+
+#: .\templates\404.html:138 .\templates\accounts\login.html:4
+#: .\templates\accounts\login.html:27
+#: .\templates\accounts\password_reset_complete.html:11
+#: .\templates\accounts\register.html:29 .\templates\partials\nav.html:90
+msgid "Log in"
+msgstr "Anmelden"
+
+#: .\templates\accounts\account_confirm_delete.html:4
+#: .\templates\accounts\profile.html:32
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: .\templates\accounts\account_confirm_delete.html:9
+msgid "Delete your account?"
+msgstr "Konto löschen?"
+
+#: .\templates\accounts\account_confirm_delete.html:11
+#, python-format
+msgid "You are about to delete the account <strong>%(name)s</strong>."
+msgstr "Du löschst gleich das Konto <strong>%(name)s</strong>."
+
+#: .\templates\accounts\account_confirm_delete.html:14
+msgid ""
+"Your contracts, letters, categories and tags will be deleted too. This "
+"cannot be undone."
+msgstr "Deine Verträge, Briefe, Kategorien und Tags werden ebenfalls gelöscht. Das kann nicht rückgängig gemacht werden."
+
+#: .\templates\accounts\account_confirm_delete.html:20
+msgid "Yes, delete everything"
+msgstr "Ja, alles löschen"
+
+#: .\templates\accounts\account_confirm_delete.html:21
+msgid "No, keep my account"
+msgstr "Nein, Konto behalten"
+
+#: .\templates\accounts\login.html:9
+msgid "Welcome back"
+msgstr "Willkommen zurück"
+
+#: .\templates\accounts\login.html:10
+msgid "Log in to see your contracts and deadlines."
+msgstr "Melde dich an, um deine Verträge und Fristen zu sehen."
+
+#: .\templates\accounts\login.html:31
+#: .\templates\accounts\password_reset.html:4
+#: .\templates\accounts\password_reset.html:9
+msgid "Forgot your password?"
+msgstr "Passwort vergessen?"
+
+#: .\templates\accounts\login.html:34
+msgid "No account yet?"
+msgstr "Noch kein Konto?"
+
+#: .\templates\accounts\login.html:34 .\templates\accounts\register.html:4
+#: .\templates\accounts\register.html:25 .\templates\partials\nav.html:95
+msgid "Sign up"
+msgstr "Registrieren"
+
+#: .\templates\accounts\password_change.html:4
+#: .\templates\accounts\password_change.html:9
+#: .\templates\accounts\password_change.html:25
+#: .\templates\accounts\profile.html:28
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#: .\templates\accounts\password_change.html:10
+msgid "Enter your current password, then choose a new one."
+msgstr "Gib dein aktuelles Passwort ein und wähle dann ein neues."
+
+#: .\templates\accounts\password_change_done.html:4
+#: .\templates\accounts\password_change_done.html:9
+msgid "Password changed"
+msgstr "Passwort geändert"
+
+#: .\templates\accounts\password_change_done.html:10
+msgid "Your new password is active."
+msgstr "Dein neues Passwort ist aktiv."
+
+#: .\templates\accounts\password_change_done.html:11
+msgid "Back to my profile"
+msgstr "Zurück zu meinem Profil"
+
+#: .\templates\accounts\password_reset.html:10
+msgid ""
+"Enter your email. If an account exists, we send you a link to choose a new "
+"password."
+msgstr "Gib deine E-Mail-Adresse ein. Wenn es ein Konto gibt, senden wir dir einen Link für ein neues Passwort."
+
+#: .\templates\accounts\password_reset.html:25
+msgid "Send reset link"
+msgstr "Link senden"
+
+#: .\templates\accounts\password_reset_complete.html:4
+#: .\templates\accounts\password_reset_complete.html:9
+msgid "Password updated"
+msgstr "Passwort aktualisiert"
+
+#: .\templates\accounts\password_reset_complete.html:10
+msgid "You can log in with your new password now."
+msgstr "Du kannst dich jetzt mit deinem neuen Passwort anmelden."
+
+#: .\templates\accounts\password_reset_confirm.html:4
+#: .\templates\accounts\password_reset_confirm.html:10
+msgid "Choose a new password"
+msgstr "Neues Passwort wählen"
+
+#: .\templates\accounts\password_reset_confirm.html:25
+msgid "Save new password"
+msgstr "Neues Passwort speichern"
+
+#: .\templates\accounts\password_reset_confirm.html:28
+msgid "This link doesn't work"
+msgstr "Dieser Link funktioniert nicht"
+
+#: .\templates\accounts\password_reset_confirm.html:29
+msgid "It may have expired or was already used. Request a new one."
+msgstr "Er ist vielleicht abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+
+#: .\templates\accounts\password_reset_confirm.html:30
+msgid "Request a new link"
+msgstr "Neuen Link anfordern"
+
+#: .\templates\accounts\password_reset_done.html:4
+#: .\templates\accounts\password_reset_done.html:9
+msgid "Check your email"
+msgstr "Schau in dein Postfach"
+
+#: .\templates\accounts\password_reset_done.html:10
+msgid ""
+"If an account exists for that address, a link to choose a new password is on "
+"its way. It works for one hour."
+msgstr "Wenn es ein Konto mit dieser Adresse gibt, ist ein Link für ein neues Passwort unterwegs. Er gilt eine Stunde."
+
+#: .\templates\accounts\password_reset_done.html:11
+msgid "Back to log in"
+msgstr "Zurück zur Anmeldung"
+
+#: .\templates\accounts\password_reset_email.txt:1
+msgid ""
+"Hello,\n"
+"\n"
+"Someone asked to reset the password for your Fristo account. If that was "
+"you, open this link and choose a new password:"
+msgstr "Hallo,\n\njemand möchte das Passwort für dein Fristo-Konto zurücksetzen. Wenn du das warst, öffne diesen Link und wähle ein neues Passwort:"
+
+#: .\templates\accounts\password_reset_email.txt:7
+msgid ""
+"The link works for one hour. If you did not ask for this, you can ignore "
+"this email. Your password stays the same."
+msgstr "Der Link gilt eine Stunde. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren. Dein Passwort bleibt gleich."
+
+#: .\templates\accounts\password_reset_email.txt:9
+msgid "Your username is:"
+msgstr "Dein Benutzername ist:"
+
+#: .\templates\accounts\password_reset_subject.txt:1
+msgid "Reset your Fristo password"
+msgstr "Fristo-Passwort zurücksetzen"
+
+#: .\templates\accounts\profile.html:4 .\templates\accounts\profile.html:15
+msgid "My profile"
+msgstr "Mein Profil"
+
+#: .\templates\accounts\profile.html:11
+msgid "Your avatar"
+msgstr "Dein Profilbild"
+
+#: .\templates\accounts\profile.html:16
+msgid "Only you can see this page."
+msgstr "Nur du kannst diese Seite sehen."
+
+#: .\templates\accounts\profile.html:20
+msgid "Username"
+msgstr "Benutzername"
+
+#: .\templates\accounts\profile.html:21
+msgid "Email"
+msgstr "E-Mail"
+
+#: .\templates\accounts\profile.html:22
+msgid "Reminder"
+msgstr "Erinnerung"
+
+#: .\templates\accounts\profile.html:22
+msgid "days before a deadline"
+msgstr "Tage vor einer Frist"
+
+#: .\templates\accounts\profile.html:23
+msgid "Member since"
+msgstr "Mitglied seit"
+
+#: .\templates\accounts\profile.html:27
+#: .\templates\accounts\profile_edit.html:4
+#: .\templates\accounts\profile_edit.html:9
+msgid "Edit profile"
+msgstr "Profil bearbeiten"
+
+#: .\templates\accounts\profile.html:33
+msgid "This removes your account and everything in it. It cannot be undone."
+msgstr "Damit löschst du dein Konto und alles darin. Das kann nicht rückgängig gemacht werden."
+
+#: .\templates\accounts\profile.html:34
+msgid "Delete my account"
+msgstr "Mein Konto löschen"
+
+#: .\templates\accounts\profile_edit.html:13
+msgid "Your current avatar"
+msgstr "Dein aktuelles Profilbild"
+
+#: .\templates\accounts\profile_edit.html:31
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+#: .\templates\accounts\profile_edit.html:32
+#: .\templates\contracts\category_confirm_delete.html:23
+#: .\templates\contracts\category_form.html:32
+#: .\templates\contracts\contract_confirm_delete.html:14
+#: .\templates\contracts\contract_form.html:33
+#: .\templates\contracts\contract_form.html:35
+#: .\templates\contracts\tag_confirm_delete.html:23
+#: .\templates\contracts\tag_form.html:32
+#: .\templates\letters\letter_confirm_delete.html:15
+#: .\templates\letters\letter_form.html:44
+#: .\templates\letters\letter_form.html:46
+#: .\templates\providers\provider_confirm_delete.html:15
+#: .\templates\providers\provider_form.html:33
+#: .\templates\providers\provider_form.html:35
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: .\templates\accounts\register.html:9
+msgid "Create your account"
+msgstr "Konto erstellen"
+
+#: .\templates\accounts\register.html:10
+msgid "Free, private, and only yours."
+msgstr "Kostenlos, privat und nur für dich."
+
+#: .\templates\accounts\register.html:29
+msgid "Already have an account?"
+msgstr "Schon ein Konto?"
+
+#: .\templates\base.html:7 .\templates\home.html:4
+msgid "Never miss a deadline"
+msgstr "Keine Frist mehr verpassen"
+
+#: .\templates\base.html:14
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+#: .\templates\contracts\category_confirm_delete.html:4
+#: .\templates\contracts\category_confirm_delete.html:8
+#, python-format
+msgid "Delete category: %(name)s?"
+msgstr "Kategorie löschen: %(name)s?"
+
+#: .\templates\contracts\category_confirm_delete.html:13
+#, python-format
+msgid "This category still has %(counter)s contract. Move or delete it first."
+msgid_plural ""
+"This category still has %(counter)s contracts. Move or delete them first."
+msgstr[0] "Diese Kategorie hat noch %(counter)s Vertrag. Verschiebe oder lösche ihn zuerst."
+msgstr[1] "Diese Kategorie hat noch %(counter)s Verträge. Verschiebe oder lösche sie zuerst."
+
+#: .\templates\contracts\category_confirm_delete.html:16
+#: .\templates\contracts\contract_confirm_delete.html:9
+#: .\templates\contracts\tag_confirm_delete.html:16
+msgid "This cannot be undone."
+msgstr "Das kann nicht rückgängig gemacht werden."
+
+#: .\templates\contracts\category_confirm_delete.html:22
+#: .\templates\contracts\contract_confirm_delete.html:13
+#: .\templates\contracts\tag_confirm_delete.html:22
+#: .\templates\letters\letter_confirm_delete.html:14
+#: .\templates\providers\provider_confirm_delete.html:14
+msgid "Yes, delete"
+msgstr "Ja, löschen"
+
+#: .\templates\contracts\category_form.html:5
+#: .\templates\contracts\category_form.html:11
+#, python-format
+msgid "Edit category: %(name)s"
+msgstr "Kategorie bearbeiten: %(name)s"
+
+#: .\templates\contracts\category_form.html:5
+#: .\templates\contracts\category_form.html:11
+msgid "New category"
+msgstr "Neue Kategorie"
+
+#: .\templates\contracts\category_form.html:31
+#: .\templates\contracts\contract_form.html:31
+#: .\templates\contracts\tag_form.html:31
+#: .\templates\letters\letter_form.html:42
+#: .\templates\providers\provider_form.html:31
+msgid "Save"
+msgstr "Speichern"
+
+#: .\templates\contracts\category_list.html:4
+#: .\templates\contracts\category_list.html:8
+msgid "My categories"
+msgstr "Meine Kategorien"
+
+#: .\templates\contracts\category_list.html:9
+msgid "Add category"
+msgstr "Kategorie hinzufügen"
+
+#: .\templates\contracts\category_list.html:21
+#: .\templates\contracts\tag_list.html:21
+#, python-format
+msgid "%(counter)s contract"
+msgid_plural "%(counter)s contracts"
+msgstr[0] "%(counter)s Vertrag"
+msgstr[1] "%(counter)s Verträge"
+
+#: .\templates\contracts\category_list.html:24
+#: .\templates\contracts\contract_detail.html:82
+#: .\templates\contracts\tag_list.html:24
+#: .\templates\letters\letter_detail.html:62
+#: .\templates\letters\letter_list.html:52
+#: .\templates\providers\provider_detail.html:38
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: .\templates\contracts\category_list.html:25
+#: .\templates\contracts\contract_detail.html:83
+#: .\templates\contracts\tag_list.html:25
+#: .\templates\letters\letter_detail.html:63
+#: .\templates\letters\letter_list.html:53
+#: .\templates\providers\provider_detail.html:41
+msgid "Delete"
+msgstr "Löschen"
+
+#: .\templates\contracts\category_list.html:32
+msgid "No categories yet."
+msgstr "Noch keine Kategorien."
+
+#: .\templates\contracts\category_list.html:33
+msgid "Add your first category"
+msgstr "Erste Kategorie hinzufügen"
+
+#: .\templates\contracts\contract_confirm_delete.html:4
+#: .\templates\contracts\contract_confirm_delete.html:8
+#, python-format
+msgid "Delete contract: %(name)s?"
+msgstr "Vertrag löschen: %(name)s?"
+
+#: .\templates\contracts\contract_detail.html:7
+msgid "All contracts"
+msgstr "Alle Verträge"
+
+#: .\templates\contracts\contract_detail.html:14
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: .\templates\contracts\contract_detail.html:20
+msgid "Last day to cancel"
+msgstr "Letzter Kündigungstag"
+
+#: .\templates\contracts\contract_detail.html:24
+#: .\templates\contracts\contract_list.html:42
+#: .\templates\partials\upcoming_deadlines.html:12
+msgid "Today!"
+msgstr "Heute!"
+
+#: .\templates\contracts\contract_detail.html:26
+#: .\templates\contracts\contract_list.html:44
+#: .\templates\partials\upcoming_deadlines.html:14
+#, python-format
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "noch %(days)s Tag"
+msgstr[1] "noch %(days)s Tage"
+
+#: .\templates\contracts\contract_detail.html:29
+msgid "This is a calculation, not legal advice. Please check your contract."
+msgstr "Das ist eine Berechnung, keine Rechtsberatung. Bitte prüfe deinen Vertrag."
+
+#: .\templates\contracts\contract_detail.html:31
+#: .\templates\contracts\contract_list.html:48
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#: .\templates\contracts\contract_detail.html:32
+msgid "This contract has no auto-renewal and its term has ended."
+msgstr "Dieser Vertrag verlängert sich nicht automatisch und seine Laufzeit ist vorbei."
+
+#: .\templates\contracts\contract_detail.html:39
+#: .\templates\providers\provider_detail.html:20
+msgid "Not set"
+msgstr "Nicht angegeben"
+
+#: .\templates\contracts\contract_detail.html:44
+msgid "First term"
+msgstr "Mindestlaufzeit"
+
+#: .\templates\contracts\contract_detail.html:46
+#: .\templates\contracts\contract_detail.html:52
+#, python-format
+msgid "%(months)s month"
+msgid_plural "%(months)s months"
+msgstr[0] "%(months)s Monat"
+msgstr[1] "%(months)s Monate"
+
+#: .\templates\contracts\contract_detail.html:49
+msgid "Renewal term"
+msgstr "Verlängerung"
+
+#: .\templates\contracts\contract_detail.html:54
+msgid "No auto-renewal"
+msgstr "Keine automatische Verlängerung"
+
+#: .\templates\contracts\contract_detail.html:58
+msgid "Notice period"
+msgstr "Kündigungsfrist"
+
+#: .\templates\contracts\contract_detail.html:60
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s Tag"
+msgstr[1] "%(days)s Tage"
+
+#: .\templates\contracts\contract_detail.html:71
+msgid "No tags"
+msgstr "Keine Tags"
+
+#: .\templates\contracts\contract_form.html:5
+#: .\templates\contracts\contract_form.html:11
+#, python-format
+msgid "Edit contract: %(name)s"
+msgstr "Vertrag bearbeiten: %(name)s"
+
+#: .\templates\contracts\contract_form.html:5
+#: .\templates\contracts\contract_form.html:11
+msgid "New contract"
+msgstr "Neuer Vertrag"
+
+#: .\templates\contracts\contract_list.html:9 .\templates\dashboard.html:9
+msgid "Add contract"
+msgstr "Vertrag hinzufügen"
+
+#: .\templates\contracts\contract_list.html:12
+msgid "Search and filter contracts"
+msgstr "Verträge suchen und filtern"
+
+#: .\templates\contracts\contract_list.html:20
+msgid "Apply"
+msgstr "Anwenden"
+
+#: .\templates\contracts\contract_list.html:23
+#: .\templates\contracts\contract_list.html:62
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#: .\templates\contracts\contract_list.html:40
+msgid "Cancel by"
+msgstr "Kündigen bis"
+
+#: .\templates\contracts\contract_list.html:60
+msgid "No contracts match your search."
+msgstr "Keine Verträge passen zu deiner Suche."
+
+#: .\templates\contracts\contract_list.html:66
+msgid "No contracts yet."
+msgstr "Noch keine Verträge."
+
+#: .\templates\contracts\contract_list.html:68
+msgid "Add your first contract"
+msgstr "Ersten Vertrag hinzufügen"
+
+#: .\templates\contracts\tag_confirm_delete.html:4
+#: .\templates\contracts\tag_confirm_delete.html:8
+#, python-format
+msgid "Delete tag: %(name)s?"
+msgstr "Tag löschen: %(name)s?"
+
+#: .\templates\contracts\tag_confirm_delete.html:13
+#, python-format
+msgid ""
+"This tag is used on %(counter)s contract. The contract stays; only the tag "
+"is removed from it."
+msgid_plural ""
+"This tag is used on %(counter)s contracts. The contracts stay; only the tag "
+"is removed from them."
+msgstr[0] "Dieser Tag wird bei %(counter)s Vertrag verwendet. Der Vertrag bleibt, nur der Tag wird entfernt."
+msgstr[1] "Dieser Tag wird bei %(counter)s Verträgen verwendet. Die Verträge bleiben, nur der Tag wird entfernt."
+
+#: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
+#, python-format
+msgid "Edit tag: %(name)s"
+msgstr "Tag bearbeiten: %(name)s"
+
+#: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
+msgid "New tag"
+msgstr "Neuer Tag"
+
+#: .\templates\contracts\tag_list.html:4 .\templates\contracts\tag_list.html:8
+msgid "My tags"
+msgstr "Meine Tags"
+
+#: .\templates\contracts\tag_list.html:9
+msgid "Add tag"
+msgstr "Tag hinzufügen"
+
+#: .\templates\contracts\tag_list.html:32
+msgid "No tags yet. Tags are short labels like \\"
+msgstr ""
+
+#: .\templates\contracts\tag_list.html:33
+msgid "Add your first tag"
+msgstr "Ersten Tag hinzufügen"
+
+#: .\templates\dashboard.html:4 .\templates\partials\nav.html:16
+msgid "Dashboard"
+msgstr "Übersicht"
+
+#: .\templates\dashboard.html:8
+msgid "Next 30 days"
+msgstr "Nächste 30 Tage"
+
+#: .\templates\dashboard.html:12
+msgid "Cancellation deadlines"
+msgstr "Kündigungsfristen"
+
+#: .\templates\dashboard.html:15
+msgid "Letters to answer"
+msgstr "Briefe zu beantworten"
+
+#: .\templates\dashboard.html:24 .\templates\letters\letter_detail.html:13
+#: .\templates\letters\letter_list.html:27
+#, python-format
+msgid "From %(sender)s"
+msgstr "Von %(sender)s"
+
+#: .\templates\dashboard.html:29 .\templates\letters\letter_detail.html:21
+#: .\templates\letters\letter_list.html:41
+msgid "Overdue"
+msgstr "Überfällig"
+
+#: .\templates\dashboard.html:37
+msgid "No letters to answer in the next 30 days."
+msgstr "Keine Briefe zu beantworten in den nächsten 30 Tagen."
+
+#: .\templates\dashboard.html:38 .\templates\letters\letter_list.html:61
+msgid "Show all letters"
+msgstr "Alle Briefe anzeigen"
+
+#: .\templates\home.html:9
+msgid "Frist = deadline"
+msgstr "Frist = Deadline"
+
+#: .\templates\home.html:10
+msgid "Every date that matters, in one place."
+msgstr "Jedes wichtige Datum an einem Ort."
+
+#: .\templates\home.html:12
+msgid ""
+"Enter a contract once. Fristo works out the last day to cancel and reminds "
+"you before it passes."
+msgstr "Gib einen Vertrag einmal ein. Fristo berechnet den letzten Kündigungstag und erinnert dich rechtzeitig."
+
+#: .\templates\home.html:16
+msgid "Go to my overview"
+msgstr "Zu meiner Übersicht"
+
+#: .\templates\home.html:18
+msgid "Get started"
+msgstr "Loslegen"
+
+#: .\templates\home.html:26
+msgid "Example of upcoming deadlines"
+msgstr "Beispiel für anstehende Fristen"
+
+#: .\templates\home.html:28
+msgid "Nov"
+msgstr "Nov"
+
+#: .\templates\home.html:30
+msgid "Gym"
+msgstr "Fitnessstudio"
+
+#: .\templates\home.html:31
+msgid "5 days left"
+msgstr "noch 5 Tage"
+
+#: .\templates\home.html:34
+msgid "Dec"
+msgstr "Dez"
+
+#: .\templates\home.html:36
+msgid "Tax letter"
+msgstr "Steuerbrief"
+
+#: .\templates\home.html:37
+msgid "23 days left"
+msgstr "noch 23 Tage"
+
+#: .\templates\home.html:40
+msgid "Mar"
+msgstr "Mär"
+
+#: .\templates\home.html:43
+msgid "142 days left"
+msgstr "noch 142 Tage"
+
+#: .\templates\home.html:50
+msgid "How Fristo helps"
+msgstr "So hilft Fristo"
+
+#: .\templates\home.html:55
+msgid ""
+"Start date, minimum term (Mindestlaufzeit) and notice period "
+"(Kündigungsfrist). Fristo calculates the last day to cancel."
+msgstr "Startdatum, Mindestlaufzeit und Kündigungsfrist. Fristo berechnet den letzten Kündigungstag."
+
+#: .\templates\home.html:60
+msgid ""
+"Keep track of official letters and when you have to answer them, so nothing "
+"stays unanswered."
+msgstr "Behalte offizielle Briefe und ihre Antwortfristen im Blick, damit nichts unbeantwortet bleibt."
+
+#: .\templates\home.html:64
+msgid "Reminders"
+msgstr "Erinnerungen"
+
+#: .\templates\home.html:65
+msgid "An email before each deadline, as many days ahead as you choose."
+msgstr "Eine E-Mail vor jeder Frist, so viele Tage vorher, wie du möchtest."
+
+#: .\templates\home.html:69
+msgid "Private by design"
+msgstr "Von Grund auf privat"
+
+#: .\templates\home.html:70
+msgid ""
+"Only you can see your contracts and letters. Not other users, and not the "
+"admin panel."
+msgstr "Nur du siehst deine Verträge und Briefe. Keine anderen Benutzer und auch nicht der Adminbereich."
+
+#: .\templates\letters\letter_confirm_delete.html:4
+#: .\templates\letters\letter_confirm_delete.html:8
+#, python-format
+msgid "Delete letter: %(title)s?"
+msgstr "Brief löschen: %(title)s?"
+
+#: .\templates\letters\letter_confirm_delete.html:9
+msgid "This cannot be undone. The linked contracts are not deleted."
+msgstr "Das kann nicht rückgängig gemacht werden. Die verknüpften Verträge werden nicht gelöscht."
+
+#: .\templates\letters\letter_detail.html:7
+msgid "All letters"
+msgstr "Alle Briefe"
+
+#: .\templates\letters\letter_detail.html:24
+#: .\templates\letters\letter_list.html:35
+msgid "No reply deadline"
+msgstr "Keine Antwortfrist"
+
+#: .\templates\letters\letter_detail.html:39
+msgid "Not yet"
+msgstr "Noch nicht"
+
+#: .\templates\letters\letter_detail.html:43
+msgid "Related contracts"
+msgstr "Verknüpfte Verträge"
+
+#: .\templates\letters\letter_detail.html:52
+msgid "This letter is not linked to a contract."
+msgstr "Dieser Brief ist mit keinem Vertrag verknüpft."
+
+#: .\templates\letters\letter_form.html:5
+#: .\templates\letters\letter_form.html:11
+#, python-format
+msgid "Edit letter: %(title)s"
+msgstr "Brief bearbeiten: %(title)s"
+
+#: .\templates\letters\letter_form.html:5
+#: .\templates\letters\letter_form.html:11
+msgid "New letter"
+msgstr "Neuer Brief"
+
+#: .\templates\letters\letter_form.html:28
+msgid "You have no contracts yet."
+msgstr "Du hast noch keine Verträge."
+
+#: .\templates\letters\letter_form.html:29
+msgid "Add a contract"
+msgstr "Vertrag hinzufügen"
+
+#: .\templates\letters\letter_form.html:32
+msgid "This date cannot be changed after the letter is saved."
+msgstr "Dieses Datum kann nach dem Speichern nicht mehr geändert werden."
+
+#: .\templates\letters\letter_list.html:4
+#: .\templates\letters\letter_list.html:8
+msgid "My letters"
+msgstr "Meine Briefe"
+
+#: .\templates\letters\letter_list.html:9
+msgid "Add letter"
+msgstr "Brief hinzufügen"
+
+#: .\templates\letters\letter_list.html:12
+msgid "Filter by status"
+msgstr "Nach Status filtern"
+
+#: .\templates\letters\letter_list.html:13
+msgid "All"
+msgstr "Alle"
+
+#: .\templates\letters\letter_list.html:60
+msgid "No letters with this status."
+msgstr "Keine Briefe mit diesem Status."
+
+#: .\templates\letters\letter_list.html:65
+msgid "No letters yet."
+msgstr "Noch keine Briefe."
+
+#: .\templates\letters\letter_list.html:66
+msgid "Add your first letter"
+msgstr "Ersten Brief hinzufügen"
+
+#: .\templates\pages\how_it_works.html:4 .\templates\partials\footer.html:10
+msgid "How it works"
+msgstr "So funktioniert's"
+
+#: .\templates\pages\how_it_works.html:9
+msgid "How Fristo works"
+msgstr "So funktioniert Fristo"
+
+#: .\templates\pages\how_it_works.html:10
+msgid "Three steps, then Fristo keeps watch for you."
+msgstr "Drei Schritte, dann passt Fristo für dich auf."
+
+#: .\templates\pages\how_it_works.html:15
+msgid "Add your contracts"
+msgstr "Verträge eintragen"
+
+#: .\templates\pages\how_it_works.html:16
+msgid ""
+"Enter the start date, the first term, the renewal term and the notice "
+"period. That is all Fristo needs."
+msgstr "Gib Startdatum, Mindestlaufzeit, Verlängerung und Kündigungsfrist ein. Mehr braucht Fristo nicht."
+
+#: .\templates\pages\how_it_works.html:19
+msgid "Fristo does the math"
+msgstr "Fristo rechnet"
+
+#: .\templates\pages\how_it_works.html:20
+msgid ""
+"It works out the last day you can cancel and shows how many days are left, "
+"with a red, amber or green stamp."
+msgstr "Fristo berechnet den letzten Kündigungstag und zeigt mit einem roten, gelben oder grünen Stempel, wie viele Tage noch bleiben."
+
+#: .\templates\pages\how_it_works.html:23
+msgid "You get a reminder"
+msgstr "Du wirst erinnert"
+
+#: .\templates\pages\how_it_works.html:24
+msgid ""
+"An email arrives before the deadline, as many days ahead as you choose in "
+"your profile."
+msgstr "Vor der Frist kommt eine E-Mail, so viele Tage vorher, wie du es im Profil eingestellt hast."
+
+#: .\templates\pages\how_it_works.html:28
+msgid "German terms, explained"
+msgstr "Deutsche Begriffe, erklärt"
+
+#: .\templates\pages\how_it_works.html:31
+msgid "A deadline. Hence the name Fristo."
+msgstr "Ein Termin, bis zu dem etwas erledigt sein muss. Daher der Name Fristo."
+
+#: .\templates\pages\how_it_works.html:33
+msgid ""
+"Notice period: how many days or weeks before the term ends you must cancel."
+msgstr "Wie viele Tage oder Wochen vor Ende der Laufzeit du kündigen musst."
+
+#: .\templates\pages\how_it_works.html:35
+msgid ""
+"Minimum term: how long the contract runs before you can cancel it at all."
+msgstr "Wie lange der Vertrag mindestens läuft, bevor du überhaupt kündigen kannst."
+
+#: .\templates\pages\how_it_works.html:37
+msgid ""
+"Renewal: many contracts renew automatically for another term if you do not "
+"cancel in time."
+msgstr "Viele Verträge verlängern sich automatisch, wenn du nicht rechtzeitig kündigst."
+
+#: .\templates\pages\how_it_works.html:39
+msgid ""
+"Objection: a written answer to an official letter or a decision, usually "
+"with its own deadline."
+msgstr "Eine schriftliche Antwort auf einen Bescheid oder eine Entscheidung, meist mit eigener Frist."
+
+#: .\templates\pages\how_it_works.html:42
+msgid ""
+"Fristo shows a calculated date, not legal advice. Contracts count notice "
+"periods in different ways, so always check your contract."
+msgstr "Fristo zeigt ein berechnetes Datum, keine Rechtsberatung. Verträge zählen Kündigungsfristen unterschiedlich, prüfe also immer deinen Vertrag."
+
+#: .\templates\pages\privacy.html:4 .\templates\partials\footer.html:11
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: .\templates\pages\privacy.html:9
+msgid "Your data stays yours"
+msgstr "Deine Daten bleiben deine"
+
+#: .\templates\pages\privacy.html:10
+msgid ""
+"In plain words: what Fristo stores, who can see it, and how to remove it."
+msgstr "In einfachen Worten: was Fristo speichert, wer es sehen kann und wie du es löschst."
+
+#: .\templates\pages\privacy.html:13
+msgid "What we store"
+msgstr "Was wir speichern"
+
+#: .\templates\pages\privacy.html:15
+msgid ""
+"Your username, email address and the number of days you want to be reminded "
+"ahead."
+msgstr "Deinen Benutzernamen, deine E-Mail-Adresse und wie viele Tage vorher du erinnert werden möchtest."
+
+#: .\templates\pages\privacy.html:16
+msgid ""
+"The contracts, letters, categories and tags you add. Nothing else is "
+"required: no address, no bank details, no document scans."
+msgstr "Die Verträge, Briefe, Kategorien und Tags, die du anlegst. Mehr ist nicht nötig: keine Adresse, keine Bankdaten, keine Scans."
+
+#: .\templates\pages\privacy.html:19
+msgid "Who can see it"
+msgstr "Wer es sehen kann"
+
+#: .\templates\pages\privacy.html:21
+msgid ""
+"Only you. Other users cannot open your pages, even if they guess the address."
+msgstr "Nur du. Andere Benutzer können deine Seiten nicht öffnen, selbst wenn sie die Adresse erraten."
+
+#: .\templates\pages\privacy.html:22
+msgid ""
+"Not the administrators either: contracts and letters are deliberately not "
+"available in the admin area."
+msgstr "Auch die Administratoren nicht: Verträge und Briefe sind im Adminbereich bewusst nicht verfügbar."
+
+#: .\templates\pages\privacy.html:25
+msgid "What we do not do"
+msgstr "Was wir nicht tun"
+
+#: .\templates\pages\privacy.html:27
+msgid "No advertising, no tracking, no selling or sharing of data."
+msgstr "Keine Werbung, kein Tracking, kein Verkauf oder Weitergeben von Daten."
+
+#: .\templates\pages\privacy.html:28
+msgid ""
+"The only cookies are the ones the site needs to keep you logged in and to "
+"protect forms."
+msgstr "Es gibt nur die Cookies, die die Seite braucht, damit du angemeldet bleibst und Formulare geschützt sind."
+
+#: .\templates\pages\privacy.html:31
+msgid "Emails"
+msgstr "E-Mails"
+
+#: .\templates\pages\privacy.html:32
+msgid ""
+"We send deadline reminders, a welcome message, and password reset links to "
+"the address you gave us."
+msgstr "Wir senden Fristerinnerungen, eine Willkommensnachricht und Links zum Zurücksetzen des Passworts an die Adresse, die du angegeben hast."
+
+#: .\templates\pages\privacy.html:34
+msgid "Take control"
+msgstr "Du hast die Kontrolle"
+
+#: .\templates\pages\privacy.html:36
+msgid "Change your details any time on your profile page."
+msgstr "Ändere deine Angaben jederzeit auf deiner Profilseite."
+
+#: .\templates\pages\privacy.html:37
+msgid ""
+"Delete your account on your profile page. Everything you added is deleted "
+"with it."
+msgstr "Lösche dein Konto auf deiner Profilseite. Alles, was du angelegt hast, wird mitgelöscht."
+
+#: .\templates\pages\privacy.html:40
+msgid "Fristo is a student project by Iva Ivanova."
+msgstr "Fristo ist ein Studienprojekt von Iva Ivanova."
+
+#: .\templates\partials\footer.html:5
+msgid "Your deadlines, your data."
+msgstr "Deine Fristen, deine Daten."
+
+#: .\templates\partials\footer.html:6
+msgid "Created by"
+msgstr "Erstellt von"
+
+#: .\templates\partials\footer.html:9 .\templates\partials\nav.html:79
+msgid "Home"
+msgstr "Start"
+
+#: .\templates\partials\language_switch.html:5
+msgid "Language"
+msgstr "Sprache"
+
+#: .\templates\partials\language_switch.html:16
+msgid "Change"
+msgstr "Ändern"
+
+#: .\templates\partials\mascot.html:3
+msgid "Fristo calendar waving hello"
+msgstr "Fristo-Kalender winkt zur Begrüßung"
+
+#: .\templates\partials\mascot.html:22
+msgid "Hi!"
+msgstr "Hallo!"
+
+#: .\templates\partials\nav.html:3
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+#: .\templates\partials\nav.html:9
+msgid "Menu"
+msgstr "Menü"
+
+#: .\templates\partials\nav.html:34 .\templates\partials\nav.html:85
+#: .\templates\providers\provider_list.html:4
+#: .\templates\providers\provider_list.html:9
+msgid "Providers"
+msgstr "Anbieter"
+
+#: .\templates\partials\nav.html:52
+msgid "Profile"
+msgstr "Profil"
+
+#: .\templates\partials\nav.html:58
+msgid "Categories"
+msgstr "Kategorien"
+
+#: .\templates\partials\nav.html:70
+msgid "Log out"
+msgstr "Abmelden"
+
+#: .\templates\partials\upcoming_deadlines.html:23
+msgid "No cancellation deadlines in the next 30 days."
+msgstr "Keine Kündigungsfristen in den nächsten 30 Tagen."
+
+#: .\templates\partials\upcoming_deadlines.html:24
+msgid "Show all contracts"
+msgstr "Alle Verträge anzeigen"
+
+#: .\templates\providers\provider_confirm_delete.html:4
+#: .\templates\providers\provider_confirm_delete.html:8
+#, python-format
+msgid "Delete provider: %(name)s?"
+msgstr "Anbieter löschen: %(name)s?"
+
+#: .\templates\providers\provider_confirm_delete.html:9
+msgid ""
+"This cannot be undone. Contracts with this provider are kept, but their "
+"provider field will be empty."
+msgstr "Das kann nicht rückgängig gemacht werden. Verträge mit diesem Anbieter bleiben erhalten, aber ihr Anbieterfeld ist dann leer."
+
+#: .\templates\providers\provider_detail.html:7
+msgid "All providers"
+msgstr "Alle Anbieter"
+
+#: .\templates\providers\provider_detail.html:15
+msgid "Website"
+msgstr "Webseite"
+
+#: .\templates\providers\provider_detail.html:26
+msgid "Cancellation address"
+msgstr "Kündigungsadresse"
+
+#: .\templates\providers\provider_detail.html:30
+msgid "No cancellation address yet."
+msgstr "Noch keine Kündigungsadresse."
+
+#: .\templates\providers\provider_detail.html:33
+msgid ""
+"Please check the address on the provider's website before you send a letter."
+msgstr "Bitte prüfe die Adresse auf der Webseite des Anbieters, bevor du einen Brief schickst."
+
+#: .\templates\providers\provider_form.html:5
+#: .\templates\providers\provider_form.html:11
+#, python-format
+msgid "Edit provider: %(name)s"
+msgstr "Anbieter bearbeiten: %(name)s"
+
+#: .\templates\providers\provider_form.html:5
+#: .\templates\providers\provider_form.html:11
+msgid "New provider"
+msgstr "Neuer Anbieter"
+
+#: .\templates\providers\provider_list.html:10
+msgid ""
+"Companies you may have contracts with, and where to send a cancellation."
+msgstr "Firmen, mit denen du Verträge haben könntest, und wohin du eine Kündigung schickst."
+
+#: .\templates\providers\provider_list.html:13
+msgid "Add provider"
+msgstr "Anbieter hinzufügen"
+
+#: .\templates\providers\provider_list.html:30
+msgid "No providers yet."
+msgstr "Noch keine Anbieter."
+
+#: .\templates\providers\provider_list.html:32
+msgid "Add the first provider"
+msgstr "Ersten Anbieter hinzufügen"
