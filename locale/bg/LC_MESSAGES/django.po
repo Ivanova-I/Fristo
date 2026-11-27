@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 20:15+0100\n"
+"POT-Creation-Date: 2026-11-27 18:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -558,11 +558,14 @@ msgstr "Тази страница изпусна срока си."
 msgid ""
 "We looked everywhere: in the drawer, under the sofa, even in the folder "
 "labelled “Important (really important)”."
-msgstr "Търсихме навсякъде: в чекмеджето, под дивана, дори в папката „Важно (наистина важно)“."
+msgstr ""
+"Търсихме навсякъде: в чекмеджето, под дивана, дори в папката „Важно "
+"(наистина важно)“."
 
 #: .\templates\404.html:126
 msgid "It seems this page was cancelled on time. Unlike that gym membership."
-msgstr "Явно тази страница е прекратена навреме. За разлика от картата за фитнес."
+msgstr ""
+"Явно тази страница е прекратена навреме. За разлика от картата за фитнес."
 
 #: .\templates\404.html:129
 msgid "Fun fact:"
@@ -570,7 +573,9 @@ msgstr "Интересен факт:"
 
 #: .\templates\404.html:130
 msgid "In German, a missed deadline is a “Fristversäumnis”. This page has one."
-msgstr "На немски пропуснатият срок се казва „Fristversäumnis“. Тази страница има такъв."
+msgstr ""
+"На немски пропуснатият срок се казва „Fristversäumnis“. Тази страница има "
+"такъв."
 
 #: .\templates\404.html:134
 msgid "Back to home"
@@ -606,7 +611,9 @@ msgstr "На път си да изтриеш профила <strong>%(name)s</st
 msgid ""
 "Your contracts, letters, categories and tags will be deleted too. This "
 "cannot be undone."
-msgstr "Договорите, писмата, категориите и етикетите ти също ще бъдат изтрити. Това не може да бъде отменено."
+msgstr ""
+"Договорите, писмата, категориите и етикетите ти също ще бъдат изтрити. Това "
+"не може да бъде отменено."
 
 #: .\templates\accounts\account_confirm_delete.html:20
 msgid "Yes, delete everything"
@@ -667,7 +674,8 @@ msgstr "Обратно към профила"
 msgid ""
 "Enter your email. If an account exists, we send you a link to choose a new "
 "password."
-msgstr "Въведи имейла си. Ако има такъв профил, ще ти изпратим линк за нова парола."
+msgstr ""
+"Въведи имейла си. Ако има такъв профил, ще ти изпратим линк за нова парола."
 
 #: .\templates\accounts\password_reset.html:25
 msgid "Send reset link"
@@ -712,7 +720,9 @@ msgstr "Провери имейла си"
 msgid ""
 "If an account exists for that address, a link to choose a new password is on "
 "its way. It works for one hour."
-msgstr "Ако има профил с този адрес, линкът за нова парола е на път. Валиден е един час."
+msgstr ""
+"Ако има профил с този адрес, линкът за нова парола е на път. Валиден е един "
+"час."
 
 #: .\templates\accounts\password_reset_done.html:11
 msgid "Back to log in"
@@ -724,13 +734,19 @@ msgid ""
 "\n"
 "Someone asked to reset the password for your Fristo account. If that was "
 "you, open this link and choose a new password:"
-msgstr "Здравей,\n\nнякой поиска нова парола за твоя профил във Fristo. Ако си бил ти, отвори този линк и избери нова парола:"
+msgstr ""
+"Здравей,\n"
+"\n"
+"някой поиска нова парола за твоя профил във Fristo. Ако си бил ти, отвори "
+"този линк и избери нова парола:"
 
 #: .\templates\accounts\password_reset_email.txt:7
 msgid ""
 "The link works for one hour. If you did not ask for this, you can ignore "
 "this email. Your password stays the same."
-msgstr "Линкът е валиден един час. Ако не си го поискал, можеш да пренебрегнеш този имейл. Паролата ти остава същата."
+msgstr ""
+"Линкът е валиден един час. Ако не си го поискал, можеш да пренебрегнеш този "
+"имейл. Паролата ти остава същата."
 
 #: .\templates\accounts\password_reset_email.txt:9
 msgid "Your username is:"
@@ -842,8 +858,11 @@ msgstr "Изтриване на категория: %(name)s?"
 msgid "This category still has %(counter)s contract. Move or delete it first."
 msgid_plural ""
 "This category still has %(counter)s contracts. Move or delete them first."
-msgstr[0] "Тази категория все още има %(counter)s договор. Първо го премести или изтрий."
-msgstr[1] "Тази категория все още има %(counter)s договора. Първо ги премести или изтрий."
+msgstr[0] ""
+"Тази категория все още има %(counter)s договор. Първо го премести или изтрий."
+msgstr[1] ""
+"Тази категория все още има %(counter)s договора. Първо ги премести или "
+"изтрий."
 
 #: .\templates\contracts\category_confirm_delete.html:16
 #: .\templates\contracts\contract_confirm_delete.html:9
@@ -1065,8 +1084,12 @@ msgid ""
 msgid_plural ""
 "This tag is used on %(counter)s contracts. The contracts stay; only the tag "
 "is removed from them."
-msgstr[0] "Този етикет се използва в %(counter)s договор. Договорът остава, премахва се само етикетът."
-msgstr[1] "Този етикет се използва в %(counter)s договора. Договорите остават, премахва се само етикетът."
+msgstr[0] ""
+"Този етикет се използва в %(counter)s договор. Договорът остава, премахва се "
+"само етикетът."
+msgstr[1] ""
+"Този етикет се използва в %(counter)s договора. Договорите остават, премахва "
+"се само етикетът."
 
 #: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
 #, python-format
@@ -1086,8 +1109,10 @@ msgid "Add tag"
 msgstr "Добави етикет"
 
 #: .\templates\contracts\tag_list.html:32
-msgid "No tags yet. Tags are short labels like \\"
-msgstr ""
+msgid ""
+"No tags yet. Tags are short labels like \"Yearly\" or \"Shared with "
+"partner\"."
+msgstr "Все още няма етикети. Етикетите са кратки надписи като \"Годишно\" или \"Споделено с партньора\"."
 
 #: .\templates\contracts\tag_list.html:33
 msgid "Add your first tag"
@@ -1140,7 +1165,9 @@ msgstr "Всяка важна дата на едно място."
 msgid ""
 "Enter a contract once. Fristo works out the last day to cancel and reminds "
 "you before it passes."
-msgstr "Въведи договора веднъж. Fristo изчислява последния ден за прекратяване и ти напомня преди него."
+msgstr ""
+"Въведи договора веднъж. Fristo изчислява последния ден за прекратяване и ти "
+"напомня преди него."
 
 #: .\templates\home.html:16
 msgid "Go to my overview"
@@ -1194,13 +1221,17 @@ msgstr "Как помага Fristo"
 msgid ""
 "Start date, minimum term (Mindestlaufzeit) and notice period "
 "(Kündigungsfrist). Fristo calculates the last day to cancel."
-msgstr "Начална дата, минимален срок (Mindestlaufzeit) и предизвестие (Kündigungsfrist). Fristo изчислява последния ден за прекратяване."
+msgstr ""
+"Начална дата, минимален срок (Mindestlaufzeit) и предизвестие "
+"(Kündigungsfrist). Fristo изчислява последния ден за прекратяване."
 
 #: .\templates\home.html:60
 msgid ""
 "Keep track of official letters and when you have to answer them, so nothing "
 "stays unanswered."
-msgstr "Следи официалните писма и кога трябва да им отговориш, за да не остане нищо без отговор."
+msgstr ""
+"Следи официалните писма и кога трябва да им отговориш, за да не остане нищо "
+"без отговор."
 
 #: .\templates\home.html:64
 msgid "Reminders"
@@ -1218,7 +1249,9 @@ msgstr "Поверителност по замисъл"
 msgid ""
 "Only you can see your contracts and letters. Not other users, and not the "
 "admin panel."
-msgstr "Само ти виждаш договорите и писмата си. Нито други потребители, нито админ панелът."
+msgstr ""
+"Само ти виждаш договорите и писмата си. Нито други потребители, нито админ "
+"панелът."
 
 #: .\templates\letters\letter_confirm_delete.html:4
 #: .\templates\letters\letter_confirm_delete.html:8
@@ -1228,7 +1261,8 @@ msgstr "Изтриване на писмо: %(title)s?"
 
 #: .\templates\letters\letter_confirm_delete.html:9
 msgid "This cannot be undone. The linked contracts are not deleted."
-msgstr "Това не може да бъде отменено. Свързаните договори няма да бъдат изтрити."
+msgstr ""
+"Това не може да бъде отменено. Свързаните договори няма да бъдат изтрити."
 
 #: .\templates\letters\letter_detail.html:7
 msgid "All letters"
@@ -1323,7 +1357,9 @@ msgstr "Добави договорите си"
 msgid ""
 "Enter the start date, the first term, the renewal term and the notice "
 "period. That is all Fristo needs."
-msgstr "Въведи началната дата, първия срок, срока на подновяване и предизвестието. Това е всичко, от което Fristo има нужда."
+msgstr ""
+"Въведи началната дата, първия срок, срока на подновяване и предизвестието. "
+"Това е всичко, от което Fristo има нужда."
 
 #: .\templates\pages\how_it_works.html:19
 msgid "Fristo does the math"
@@ -1333,7 +1369,9 @@ msgstr "Fristo смята"
 msgid ""
 "It works out the last day you can cancel and shows how many days are left, "
 "with a red, amber or green stamp."
-msgstr "Изчислява последния ден, в който можеш да прекратиш, и показва колко дни остават с червен, жълт или зелен печат."
+msgstr ""
+"Изчислява последния ден, в който можеш да прекратиш, и показва колко дни "
+"остават с червен, жълт или зелен печат."
 
 #: .\templates\pages\how_it_works.html:23
 msgid "You get a reminder"
@@ -1343,7 +1381,9 @@ msgstr "Получаваш напомняне"
 msgid ""
 "An email arrives before the deadline, as many days ahead as you choose in "
 "your profile."
-msgstr "Преди срока получаваш имейл, толкова дни по-рано, колкото си избрал в профила."
+msgstr ""
+"Преди срока получаваш имейл, толкова дни по-рано, колкото си избрал в "
+"профила."
 
 #: .\templates\pages\how_it_works.html:28
 msgid "German terms, explained"
@@ -1356,30 +1396,40 @@ msgstr "Срок. Оттук и името Fristo."
 #: .\templates\pages\how_it_works.html:33
 msgid ""
 "Notice period: how many days or weeks before the term ends you must cancel."
-msgstr "Срок за предизвестие: колко дни или седмици преди края на срока трябва да прекратиш."
+msgstr ""
+"Срок за предизвестие: колко дни или седмици преди края на срока трябва да "
+"прекратиш."
 
 #: .\templates\pages\how_it_works.html:35
 msgid ""
 "Minimum term: how long the contract runs before you can cancel it at all."
-msgstr "Минимален срок: колко дълго тече договорът, преди изобщо да можеш да го прекратиш."
+msgstr ""
+"Минимален срок: колко дълго тече договорът, преди изобщо да можеш да го "
+"прекратиш."
 
 #: .\templates\pages\how_it_works.html:37
 msgid ""
 "Renewal: many contracts renew automatically for another term if you do not "
 "cancel in time."
-msgstr "Подновяване: много договори се подновяват автоматично, ако не ги прекратиш навреме."
+msgstr ""
+"Подновяване: много договори се подновяват автоматично, ако не ги прекратиш "
+"навреме."
 
 #: .\templates\pages\how_it_works.html:39
 msgid ""
 "Objection: a written answer to an official letter or a decision, usually "
 "with its own deadline."
-msgstr "Възражение: писмен отговор на официално писмо или решение, обикновено със собствен срок."
+msgstr ""
+"Възражение: писмен отговор на официално писмо или решение, обикновено със "
+"собствен срок."
 
 #: .\templates\pages\how_it_works.html:42
 msgid ""
 "Fristo shows a calculated date, not legal advice. Contracts count notice "
 "periods in different ways, so always check your contract."
-msgstr "Fristo показва изчислена дата, не правен съвет. Договорите броят предизвестието по различен начин, затова винаги проверявай договора си."
+msgstr ""
+"Fristo показва изчислена дата, не правен съвет. Договорите броят "
+"предизвестието по различен начин, затова винаги проверявай договора си."
 
 #: .\templates\pages\privacy.html:4 .\templates\partials\footer.html:11
 msgid "Privacy"
@@ -1392,7 +1442,8 @@ msgstr "Данните ти остават твои"
 #: .\templates\pages\privacy.html:10
 msgid ""
 "In plain words: what Fristo stores, who can see it, and how to remove it."
-msgstr "С прости думи: какво пази Fristo, кой може да го вижда и как да го премахнеш."
+msgstr ""
+"С прости думи: какво пази Fristo, кой може да го вижда и как да го премахнеш."
 
 #: .\templates\pages\privacy.html:13
 msgid "What we store"
@@ -1402,13 +1453,17 @@ msgstr "Какво пазим"
 msgid ""
 "Your username, email address and the number of days you want to be reminded "
 "ahead."
-msgstr "Потребителското ти име, имейл адреса и колко дни по-рано искаш да ти напомняме."
+msgstr ""
+"Потребителското ти име, имейл адреса и колко дни по-рано искаш да ти "
+"напомняме."
 
 #: .\templates\pages\privacy.html:16
 msgid ""
 "The contracts, letters, categories and tags you add. Nothing else is "
 "required: no address, no bank details, no document scans."
-msgstr "Договорите, писмата, категориите и етикетите, които добавяш. Нищо друго не е нужно: без адрес, без банкови данни, без сканирани документи."
+msgstr ""
+"Договорите, писмата, категориите и етикетите, които добавяш. Нищо друго не е "
+"нужно: без адрес, без банкови данни, без сканирани документи."
 
 #: .\templates\pages\privacy.html:19
 msgid "Who can see it"
@@ -1417,13 +1472,17 @@ msgstr "Кой може да го вижда"
 #: .\templates\pages\privacy.html:21
 msgid ""
 "Only you. Other users cannot open your pages, even if they guess the address."
-msgstr "Само ти. Другите потребители не могат да отворят страниците ти, дори да познаят адреса."
+msgstr ""
+"Само ти. Другите потребители не могат да отворят страниците ти, дори да "
+"познаят адреса."
 
 #: .\templates\pages\privacy.html:22
 msgid ""
 "Not the administrators either: contracts and letters are deliberately not "
 "available in the admin area."
-msgstr "Нито администраторите: договорите и писмата нарочно не са достъпни в админ панела."
+msgstr ""
+"Нито администраторите: договорите и писмата нарочно не са достъпни в админ "
+"панела."
 
 #: .\templates\pages\privacy.html:25
 msgid "What we do not do"
@@ -1437,7 +1496,9 @@ msgstr "Без реклами, без проследяване, без прод�
 msgid ""
 "The only cookies are the ones the site needs to keep you logged in and to "
 "protect forms."
-msgstr "Единствените бисквитки са тези, които сайтът използва, за да останеш влязъл и да защити формулярите."
+msgstr ""
+"Единствените бисквитки са тези, които сайтът използва, за да останеш влязъл "
+"и да защити формулярите."
 
 #: .\templates\pages\privacy.html:31
 msgid "Emails"
@@ -1447,7 +1508,9 @@ msgstr "Имейли"
 msgid ""
 "We send deadline reminders, a welcome message, and password reset links to "
 "the address you gave us."
-msgstr "Изпращаме напомняния за срокове, приветствено съобщение и линкове за нова парола на адреса, който си ни дал."
+msgstr ""
+"Изпращаме напомняния за срокове, приветствено съобщение и линкове за нова "
+"парола на адреса, който си ни дал."
 
 #: .\templates\pages\privacy.html:34
 msgid "Take control"
@@ -1461,7 +1524,9 @@ msgstr "Промени данните си по всяко време от ст�
 msgid ""
 "Delete your account on your profile page. Everything you added is deleted "
 "with it."
-msgstr "Изтрий профила си от страницата на профила. Всичко, което си добавил, се изтрива с него."
+msgstr ""
+"Изтрий профила си от страницата на профила. Всичко, което си добавил, се "
+"изтрива с него."
 
 #: .\templates\pages\privacy.html:40
 msgid "Fristo is a student project by Iva Ivanova."
@@ -1539,7 +1604,9 @@ msgstr "Изтриване на доставчик: %(name)s?"
 msgid ""
 "This cannot be undone. Contracts with this provider are kept, but their "
 "provider field will be empty."
-msgstr "Това не може да бъде отменено. Договорите с този доставчик остават, но полето за доставчик ще е празно."
+msgstr ""
+"Това не може да бъде отменено. Договорите с този доставчик остават, но "
+"полето за доставчик ще е празно."
 
 #: .\templates\providers\provider_detail.html:7
 msgid "All providers"

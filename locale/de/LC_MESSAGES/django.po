@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 20:15+0100\n"
+"POT-Creation-Date: 2026-11-27 18:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,8 @@ msgstr "An diese Adresse senden wir deine Fristerinnerungen."
 
 #: .\accounts\forms.py:14
 msgid "The name you log in with. Letters, numbers and @ . + - _ only"
-msgstr "Der Name, mit dem du dich anmeldest. Nur Buchstaben, Zahlen und @ . + - _"
+msgstr ""
+"Der Name, mit dem du dich anmeldest. Nur Buchstaben, Zahlen und @ . + - _"
 
 #: .\accounts\forms.py:23 .\accounts\forms.py:41
 msgid "Email address already exists."
@@ -558,11 +559,15 @@ msgstr "Diese Seite hat ihre Frist verpasst."
 msgid ""
 "We looked everywhere: in the drawer, under the sofa, even in the folder "
 "labelled “Important (really important)”."
-msgstr "Wir haben überall gesucht: in der Schublade, unter dem Sofa, sogar im Ordner „Wichtig (wirklich wichtig)“."
+msgstr ""
+"Wir haben überall gesucht: in der Schublade, unter dem Sofa, sogar im Ordner "
+"„Wichtig (wirklich wichtig)“."
 
 #: .\templates\404.html:126
 msgid "It seems this page was cancelled on time. Unlike that gym membership."
-msgstr "Diese Seite wurde wohl rechtzeitig gekündigt. Anders als die Mitgliedschaft im Fitnessstudio."
+msgstr ""
+"Diese Seite wurde wohl rechtzeitig gekündigt. Anders als die Mitgliedschaft "
+"im Fitnessstudio."
 
 #: .\templates\404.html:129
 msgid "Fun fact:"
@@ -570,7 +575,9 @@ msgstr "Wusstest du?"
 
 #: .\templates\404.html:130
 msgid "In German, a missed deadline is a “Fristversäumnis”. This page has one."
-msgstr "Eine verpasste Frist heißt auf Deutsch „Fristversäumnis“. Diese Seite hat eins."
+msgstr ""
+"Eine verpasste Frist heißt auf Deutsch „Fristversäumnis“. Diese Seite hat "
+"eins."
 
 #: .\templates\404.html:134
 msgid "Back to home"
@@ -606,7 +613,9 @@ msgstr "Du löschst gleich das Konto <strong>%(name)s</strong>."
 msgid ""
 "Your contracts, letters, categories and tags will be deleted too. This "
 "cannot be undone."
-msgstr "Deine Verträge, Briefe, Kategorien und Tags werden ebenfalls gelöscht. Das kann nicht rückgängig gemacht werden."
+msgstr ""
+"Deine Verträge, Briefe, Kategorien und Tags werden ebenfalls gelöscht. Das "
+"kann nicht rückgängig gemacht werden."
 
 #: .\templates\accounts\account_confirm_delete.html:20
 msgid "Yes, delete everything"
@@ -667,7 +676,9 @@ msgstr "Zurück zu meinem Profil"
 msgid ""
 "Enter your email. If an account exists, we send you a link to choose a new "
 "password."
-msgstr "Gib deine E-Mail-Adresse ein. Wenn es ein Konto gibt, senden wir dir einen Link für ein neues Passwort."
+msgstr ""
+"Gib deine E-Mail-Adresse ein. Wenn es ein Konto gibt, senden wir dir einen "
+"Link für ein neues Passwort."
 
 #: .\templates\accounts\password_reset.html:25
 msgid "Send reset link"
@@ -697,7 +708,9 @@ msgstr "Dieser Link funktioniert nicht"
 
 #: .\templates\accounts\password_reset_confirm.html:29
 msgid "It may have expired or was already used. Request a new one."
-msgstr "Er ist vielleicht abgelaufen oder wurde schon benutzt. Fordere einen neuen an."
+msgstr ""
+"Er ist vielleicht abgelaufen oder wurde schon benutzt. Fordere einen neuen "
+"an."
 
 #: .\templates\accounts\password_reset_confirm.html:30
 msgid "Request a new link"
@@ -712,7 +725,9 @@ msgstr "Schau in dein Postfach"
 msgid ""
 "If an account exists for that address, a link to choose a new password is on "
 "its way. It works for one hour."
-msgstr "Wenn es ein Konto mit dieser Adresse gibt, ist ein Link für ein neues Passwort unterwegs. Er gilt eine Stunde."
+msgstr ""
+"Wenn es ein Konto mit dieser Adresse gibt, ist ein Link für ein neues "
+"Passwort unterwegs. Er gilt eine Stunde."
 
 #: .\templates\accounts\password_reset_done.html:11
 msgid "Back to log in"
@@ -724,13 +739,19 @@ msgid ""
 "\n"
 "Someone asked to reset the password for your Fristo account. If that was "
 "you, open this link and choose a new password:"
-msgstr "Hallo,\n\njemand möchte das Passwort für dein Fristo-Konto zurücksetzen. Wenn du das warst, öffne diesen Link und wähle ein neues Passwort:"
+msgstr ""
+"Hallo,\n"
+"\n"
+"jemand möchte das Passwort für dein Fristo-Konto zurücksetzen. Wenn du das "
+"warst, öffne diesen Link und wähle ein neues Passwort:"
 
 #: .\templates\accounts\password_reset_email.txt:7
 msgid ""
 "The link works for one hour. If you did not ask for this, you can ignore "
 "this email. Your password stays the same."
-msgstr "Der Link gilt eine Stunde. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren. Dein Passwort bleibt gleich."
+msgstr ""
+"Der Link gilt eine Stunde. Wenn du das nicht angefordert hast, kannst du "
+"diese E-Mail ignorieren. Dein Passwort bleibt gleich."
 
 #: .\templates\accounts\password_reset_email.txt:9
 msgid "Your username is:"
@@ -780,7 +801,9 @@ msgstr "Profil bearbeiten"
 
 #: .\templates\accounts\profile.html:33
 msgid "This removes your account and everything in it. It cannot be undone."
-msgstr "Damit löschst du dein Konto und alles darin. Das kann nicht rückgängig gemacht werden."
+msgstr ""
+"Damit löschst du dein Konto und alles darin. Das kann nicht rückgängig "
+"gemacht werden."
 
 #: .\templates\accounts\profile.html:34
 msgid "Delete my account"
@@ -842,8 +865,12 @@ msgstr "Kategorie löschen: %(name)s?"
 msgid "This category still has %(counter)s contract. Move or delete it first."
 msgid_plural ""
 "This category still has %(counter)s contracts. Move or delete them first."
-msgstr[0] "Diese Kategorie hat noch %(counter)s Vertrag. Verschiebe oder lösche ihn zuerst."
-msgstr[1] "Diese Kategorie hat noch %(counter)s Verträge. Verschiebe oder lösche sie zuerst."
+msgstr[0] ""
+"Diese Kategorie hat noch %(counter)s Vertrag. Verschiebe oder lösche ihn "
+"zuerst."
+msgstr[1] ""
+"Diese Kategorie hat noch %(counter)s Verträge. Verschiebe oder lösche sie "
+"zuerst."
 
 #: .\templates\contracts\category_confirm_delete.html:16
 #: .\templates\contracts\contract_confirm_delete.html:9
@@ -956,7 +983,8 @@ msgstr[1] "noch %(days)s Tage"
 
 #: .\templates\contracts\contract_detail.html:29
 msgid "This is a calculation, not legal advice. Please check your contract."
-msgstr "Das ist eine Berechnung, keine Rechtsberatung. Bitte prüfe deinen Vertrag."
+msgstr ""
+"Das ist eine Berechnung, keine Rechtsberatung. Bitte prüfe deinen Vertrag."
 
 #: .\templates\contracts\contract_detail.html:31
 #: .\templates\contracts\contract_list.html:48
@@ -965,7 +993,9 @@ msgstr "Abgelaufen"
 
 #: .\templates\contracts\contract_detail.html:32
 msgid "This contract has no auto-renewal and its term has ended."
-msgstr "Dieser Vertrag verlängert sich nicht automatisch und seine Laufzeit ist vorbei."
+msgstr ""
+"Dieser Vertrag verlängert sich nicht automatisch und seine Laufzeit ist "
+"vorbei."
 
 #: .\templates\contracts\contract_detail.html:39
 #: .\templates\providers\provider_detail.html:20
@@ -1065,8 +1095,12 @@ msgid ""
 msgid_plural ""
 "This tag is used on %(counter)s contracts. The contracts stay; only the tag "
 "is removed from them."
-msgstr[0] "Dieser Tag wird bei %(counter)s Vertrag verwendet. Der Vertrag bleibt, nur der Tag wird entfernt."
-msgstr[1] "Dieser Tag wird bei %(counter)s Verträgen verwendet. Die Verträge bleiben, nur der Tag wird entfernt."
+msgstr[0] ""
+"Dieser Tag wird bei %(counter)s Vertrag verwendet. Der Vertrag bleibt, nur "
+"der Tag wird entfernt."
+msgstr[1] ""
+"Dieser Tag wird bei %(counter)s Verträgen verwendet. Die Verträge bleiben, "
+"nur der Tag wird entfernt."
 
 #: .\templates\contracts\tag_form.html:5 .\templates\contracts\tag_form.html:11
 #, python-format
@@ -1086,8 +1120,10 @@ msgid "Add tag"
 msgstr "Tag hinzufügen"
 
 #: .\templates\contracts\tag_list.html:32
-msgid "No tags yet. Tags are short labels like \\"
-msgstr ""
+msgid ""
+"No tags yet. Tags are short labels like \"Yearly\" or \"Shared with "
+"partner\"."
+msgstr "Noch keine Tags. Tags sind kurze Labels wie \"Jährlich\" oder \"Mit Partner geteilt\"."
 
 #: .\templates\contracts\tag_list.html:33
 msgid "Add your first tag"
@@ -1140,7 +1176,9 @@ msgstr "Jedes wichtige Datum an einem Ort."
 msgid ""
 "Enter a contract once. Fristo works out the last day to cancel and reminds "
 "you before it passes."
-msgstr "Gib einen Vertrag einmal ein. Fristo berechnet den letzten Kündigungstag und erinnert dich rechtzeitig."
+msgstr ""
+"Gib einen Vertrag einmal ein. Fristo berechnet den letzten Kündigungstag und "
+"erinnert dich rechtzeitig."
 
 #: .\templates\home.html:16
 msgid "Go to my overview"
@@ -1194,13 +1232,17 @@ msgstr "So hilft Fristo"
 msgid ""
 "Start date, minimum term (Mindestlaufzeit) and notice period "
 "(Kündigungsfrist). Fristo calculates the last day to cancel."
-msgstr "Startdatum, Mindestlaufzeit und Kündigungsfrist. Fristo berechnet den letzten Kündigungstag."
+msgstr ""
+"Startdatum, Mindestlaufzeit und Kündigungsfrist. Fristo berechnet den "
+"letzten Kündigungstag."
 
 #: .\templates\home.html:60
 msgid ""
 "Keep track of official letters and when you have to answer them, so nothing "
 "stays unanswered."
-msgstr "Behalte offizielle Briefe und ihre Antwortfristen im Blick, damit nichts unbeantwortet bleibt."
+msgstr ""
+"Behalte offizielle Briefe und ihre Antwortfristen im Blick, damit nichts "
+"unbeantwortet bleibt."
 
 #: .\templates\home.html:64
 msgid "Reminders"
@@ -1218,7 +1260,9 @@ msgstr "Von Grund auf privat"
 msgid ""
 "Only you can see your contracts and letters. Not other users, and not the "
 "admin panel."
-msgstr "Nur du siehst deine Verträge und Briefe. Keine anderen Benutzer und auch nicht der Adminbereich."
+msgstr ""
+"Nur du siehst deine Verträge und Briefe. Keine anderen Benutzer und auch "
+"nicht der Adminbereich."
 
 #: .\templates\letters\letter_confirm_delete.html:4
 #: .\templates\letters\letter_confirm_delete.html:8
@@ -1228,7 +1272,9 @@ msgstr "Brief löschen: %(title)s?"
 
 #: .\templates\letters\letter_confirm_delete.html:9
 msgid "This cannot be undone. The linked contracts are not deleted."
-msgstr "Das kann nicht rückgängig gemacht werden. Die verknüpften Verträge werden nicht gelöscht."
+msgstr ""
+"Das kann nicht rückgängig gemacht werden. Die verknüpften Verträge werden "
+"nicht gelöscht."
 
 #: .\templates\letters\letter_detail.html:7
 msgid "All letters"
@@ -1323,7 +1369,9 @@ msgstr "Verträge eintragen"
 msgid ""
 "Enter the start date, the first term, the renewal term and the notice "
 "period. That is all Fristo needs."
-msgstr "Gib Startdatum, Mindestlaufzeit, Verlängerung und Kündigungsfrist ein. Mehr braucht Fristo nicht."
+msgstr ""
+"Gib Startdatum, Mindestlaufzeit, Verlängerung und Kündigungsfrist ein. Mehr "
+"braucht Fristo nicht."
 
 #: .\templates\pages\how_it_works.html:19
 msgid "Fristo does the math"
@@ -1333,7 +1381,9 @@ msgstr "Fristo rechnet"
 msgid ""
 "It works out the last day you can cancel and shows how many days are left, "
 "with a red, amber or green stamp."
-msgstr "Fristo berechnet den letzten Kündigungstag und zeigt mit einem roten, gelben oder grünen Stempel, wie viele Tage noch bleiben."
+msgstr ""
+"Fristo berechnet den letzten Kündigungstag und zeigt mit einem roten, gelben "
+"oder grünen Stempel, wie viele Tage noch bleiben."
 
 #: .\templates\pages\how_it_works.html:23
 msgid "You get a reminder"
@@ -1343,7 +1393,9 @@ msgstr "Du wirst erinnert"
 msgid ""
 "An email arrives before the deadline, as many days ahead as you choose in "
 "your profile."
-msgstr "Vor der Frist kommt eine E-Mail, so viele Tage vorher, wie du es im Profil eingestellt hast."
+msgstr ""
+"Vor der Frist kommt eine E-Mail, so viele Tage vorher, wie du es im Profil "
+"eingestellt hast."
 
 #: .\templates\pages\how_it_works.html:28
 msgid "German terms, explained"
@@ -1351,7 +1403,8 @@ msgstr "Deutsche Begriffe, erklärt"
 
 #: .\templates\pages\how_it_works.html:31
 msgid "A deadline. Hence the name Fristo."
-msgstr "Ein Termin, bis zu dem etwas erledigt sein muss. Daher der Name Fristo."
+msgstr ""
+"Ein Termin, bis zu dem etwas erledigt sein muss. Daher der Name Fristo."
 
 #: .\templates\pages\how_it_works.html:33
 msgid ""
@@ -1361,25 +1414,32 @@ msgstr "Wie viele Tage oder Wochen vor Ende der Laufzeit du kündigen musst."
 #: .\templates\pages\how_it_works.html:35
 msgid ""
 "Minimum term: how long the contract runs before you can cancel it at all."
-msgstr "Wie lange der Vertrag mindestens läuft, bevor du überhaupt kündigen kannst."
+msgstr ""
+"Wie lange der Vertrag mindestens läuft, bevor du überhaupt kündigen kannst."
 
 #: .\templates\pages\how_it_works.html:37
 msgid ""
 "Renewal: many contracts renew automatically for another term if you do not "
 "cancel in time."
-msgstr "Viele Verträge verlängern sich automatisch, wenn du nicht rechtzeitig kündigst."
+msgstr ""
+"Viele Verträge verlängern sich automatisch, wenn du nicht rechtzeitig "
+"kündigst."
 
 #: .\templates\pages\how_it_works.html:39
 msgid ""
 "Objection: a written answer to an official letter or a decision, usually "
 "with its own deadline."
-msgstr "Eine schriftliche Antwort auf einen Bescheid oder eine Entscheidung, meist mit eigener Frist."
+msgstr ""
+"Eine schriftliche Antwort auf einen Bescheid oder eine Entscheidung, meist "
+"mit eigener Frist."
 
 #: .\templates\pages\how_it_works.html:42
 msgid ""
 "Fristo shows a calculated date, not legal advice. Contracts count notice "
 "periods in different ways, so always check your contract."
-msgstr "Fristo zeigt ein berechnetes Datum, keine Rechtsberatung. Verträge zählen Kündigungsfristen unterschiedlich, prüfe also immer deinen Vertrag."
+msgstr ""
+"Fristo zeigt ein berechnetes Datum, keine Rechtsberatung. Verträge zählen "
+"Kündigungsfristen unterschiedlich, prüfe also immer deinen Vertrag."
 
 #: .\templates\pages\privacy.html:4 .\templates\partials\footer.html:11
 msgid "Privacy"
@@ -1392,7 +1452,9 @@ msgstr "Deine Daten bleiben deine"
 #: .\templates\pages\privacy.html:10
 msgid ""
 "In plain words: what Fristo stores, who can see it, and how to remove it."
-msgstr "In einfachen Worten: was Fristo speichert, wer es sehen kann und wie du es löschst."
+msgstr ""
+"In einfachen Worten: was Fristo speichert, wer es sehen kann und wie du es "
+"löschst."
 
 #: .\templates\pages\privacy.html:13
 msgid "What we store"
@@ -1402,13 +1464,17 @@ msgstr "Was wir speichern"
 msgid ""
 "Your username, email address and the number of days you want to be reminded "
 "ahead."
-msgstr "Deinen Benutzernamen, deine E-Mail-Adresse und wie viele Tage vorher du erinnert werden möchtest."
+msgstr ""
+"Deinen Benutzernamen, deine E-Mail-Adresse und wie viele Tage vorher du "
+"erinnert werden möchtest."
 
 #: .\templates\pages\privacy.html:16
 msgid ""
 "The contracts, letters, categories and tags you add. Nothing else is "
 "required: no address, no bank details, no document scans."
-msgstr "Die Verträge, Briefe, Kategorien und Tags, die du anlegst. Mehr ist nicht nötig: keine Adresse, keine Bankdaten, keine Scans."
+msgstr ""
+"Die Verträge, Briefe, Kategorien und Tags, die du anlegst. Mehr ist nicht "
+"nötig: keine Adresse, keine Bankdaten, keine Scans."
 
 #: .\templates\pages\privacy.html:19
 msgid "Who can see it"
@@ -1417,13 +1483,17 @@ msgstr "Wer es sehen kann"
 #: .\templates\pages\privacy.html:21
 msgid ""
 "Only you. Other users cannot open your pages, even if they guess the address."
-msgstr "Nur du. Andere Benutzer können deine Seiten nicht öffnen, selbst wenn sie die Adresse erraten."
+msgstr ""
+"Nur du. Andere Benutzer können deine Seiten nicht öffnen, selbst wenn sie "
+"die Adresse erraten."
 
 #: .\templates\pages\privacy.html:22
 msgid ""
 "Not the administrators either: contracts and letters are deliberately not "
 "available in the admin area."
-msgstr "Auch die Administratoren nicht: Verträge und Briefe sind im Adminbereich bewusst nicht verfügbar."
+msgstr ""
+"Auch die Administratoren nicht: Verträge und Briefe sind im Adminbereich "
+"bewusst nicht verfügbar."
 
 #: .\templates\pages\privacy.html:25
 msgid "What we do not do"
@@ -1437,7 +1507,9 @@ msgstr "Keine Werbung, kein Tracking, kein Verkauf oder Weitergeben von Daten."
 msgid ""
 "The only cookies are the ones the site needs to keep you logged in and to "
 "protect forms."
-msgstr "Es gibt nur die Cookies, die die Seite braucht, damit du angemeldet bleibst und Formulare geschützt sind."
+msgstr ""
+"Es gibt nur die Cookies, die die Seite braucht, damit du angemeldet bleibst "
+"und Formulare geschützt sind."
 
 #: .\templates\pages\privacy.html:31
 msgid "Emails"
@@ -1447,7 +1519,9 @@ msgstr "E-Mails"
 msgid ""
 "We send deadline reminders, a welcome message, and password reset links to "
 "the address you gave us."
-msgstr "Wir senden Fristerinnerungen, eine Willkommensnachricht und Links zum Zurücksetzen des Passworts an die Adresse, die du angegeben hast."
+msgstr ""
+"Wir senden Fristerinnerungen, eine Willkommensnachricht und Links zum "
+"Zurücksetzen des Passworts an die Adresse, die du angegeben hast."
 
 #: .\templates\pages\privacy.html:34
 msgid "Take control"
@@ -1461,7 +1535,9 @@ msgstr "Ändere deine Angaben jederzeit auf deiner Profilseite."
 msgid ""
 "Delete your account on your profile page. Everything you added is deleted "
 "with it."
-msgstr "Lösche dein Konto auf deiner Profilseite. Alles, was du angelegt hast, wird mitgelöscht."
+msgstr ""
+"Lösche dein Konto auf deiner Profilseite. Alles, was du angelegt hast, wird "
+"mitgelöscht."
 
 #: .\templates\pages\privacy.html:40
 msgid "Fristo is a student project by Iva Ivanova."
@@ -1539,7 +1615,9 @@ msgstr "Anbieter löschen: %(name)s?"
 msgid ""
 "This cannot be undone. Contracts with this provider are kept, but their "
 "provider field will be empty."
-msgstr "Das kann nicht rückgängig gemacht werden. Verträge mit diesem Anbieter bleiben erhalten, aber ihr Anbieterfeld ist dann leer."
+msgstr ""
+"Das kann nicht rückgängig gemacht werden. Verträge mit diesem Anbieter "
+"bleiben erhalten, aber ihr Anbieterfeld ist dann leer."
 
 #: .\templates\providers\provider_detail.html:7
 msgid "All providers"
@@ -1560,7 +1638,9 @@ msgstr "Noch keine Kündigungsadresse."
 #: .\templates\providers\provider_detail.html:33
 msgid ""
 "Please check the address on the provider's website before you send a letter."
-msgstr "Bitte prüfe die Adresse auf der Webseite des Anbieters, bevor du einen Brief schickst."
+msgstr ""
+"Bitte prüfe die Adresse auf der Webseite des Anbieters, bevor du einen Brief "
+"schickst."
 
 #: .\templates\providers\provider_form.html:5
 #: .\templates\providers\provider_form.html:11
@@ -1576,7 +1656,9 @@ msgstr "Neuer Anbieter"
 #: .\templates\providers\provider_list.html:10
 msgid ""
 "Companies you may have contracts with, and where to send a cancellation."
-msgstr "Firmen, mit denen du Verträge haben könntest, und wohin du eine Kündigung schickst."
+msgstr ""
+"Firmen, mit denen du Verträge haben könntest, und wohin du eine Kündigung "
+"schickst."
 
 #: .\templates\providers\provider_list.html:13
 msgid "Add provider"
