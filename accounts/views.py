@@ -10,7 +10,7 @@ from django.contrib.auth.views import (LoginView, PasswordResetView, PasswordRes
                                        PasswordResetCompleteView)
 
 from .forms import UserRegisterForm, ProfileEditForm
-
+from .tasks import send_welcome_email
 
 class Login(LoginView):
     template_name = 'accounts/login.html'
@@ -27,6 +27,11 @@ class UserRegisterView(SuccessMessageMixin, CreateView):
         if request.user.is_authenticated:
             return redirect('home')
         return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        send_welcome_email.delay(self.object.pk)
+        return response
 
 
 class ProfileView(LoginRequiredMixin, TemplateView):
