@@ -1,4 +1,6 @@
 import time
+from unittest.mock import patch
+
 from django.conf import settings
 from django.contrib.auth.models import Group
 from django.test import TestCase, override_settings
@@ -8,6 +10,7 @@ from django.core import mail
 
 from .forms import UserRegisterForm
 from .models import AppUser
+from .tasks import send_welcome_email
 
 User = get_user_model()
 
@@ -88,3 +91,27 @@ class IdleLogoutTests(TestCase):
         response = self.client.get(reverse("contracts:category-list"))
         self.assertEqual(response.status_code, 200)
         self.assertIn("_auth_user_id", self.client.session)
+
+class SendWelcomeEmailTests(TestCase):
+    def setUp(self):
+        self.user = AppUser.objects.create_user(
+            username="newuser",
+            email="new@example.com",
+            password="testpass123",
+        )
+
+    def test_welcome_email_sent(self):
+        send_welcome_email(self.user.pk)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, [self.user.email])
+
+    @patch("accounts.views.send_welcome_email.delay")
+    def test_register_view_calls_delay(self, mock_delay):
+        self.client.post(reverse("register"), {
+            "username": "registered_user",
+            "email": "registered@example.com",
+            "password1": "Str0ngPass!2026",
+            "password2": "Str0ngPass!2026",
+        })
+        new_user = AppUser.objects.get(email="registered@example.com")
+        mock_delay.assert_called_once_with(new_user.pk)
