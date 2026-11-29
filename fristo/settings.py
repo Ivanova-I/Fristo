@@ -161,7 +161,7 @@ CELERY_TIMEZONE = TIME_ZONE
 CELERY_BEAT_SCHEDULE = {
     "send-deadline-reminders-daily": {
         "task": "reminders.tasks.send_deadline_reminders",
-        "schedule": crontab(),
+        "schedule": crontab(hour=7, minute=0),
     },
 }
 LOCALE_PATHS = [BASE_DIR / "locale"]
