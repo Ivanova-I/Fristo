@@ -60,11 +60,14 @@ body {
   flex-direction: column;
 }
 
-h1, h2, h3 { line-height: 1.15; margin: 0 0 var(--space-3); font-weight: 800; color: var(--color-ink); }
-h1, h2 { font-family: var(--font-hand); font-weight: 700; }
-h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
-h2 { font-size: 2.1rem; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-3); font-weight: 800; color: var(--color-ink); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+h2 { font-size: 1.5rem; }
 h3 { font-size: 1.15rem; }
+
+.script { font-family: var(--font-hand); font-weight: 700; }
+h1.script { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+h2.script { font-size: 2.1rem; }
 p { margin: 0 0 var(--space-3); }
 
 a { color: var(--color-primary); }
@@ -641,7 +644,7 @@ main { flex: 1; padding: var(--space-5) 0; }
   gap: var(--space-4);
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
-.card-list .card-title { font-size: 1.8rem; margin-bottom: var(--space-2); }
+.card-list .card-title { font-size: 1.25rem; margin-bottom: var(--space-2); }
 .card-title a { text-decoration: none; }
 .card-meta { color: var(--color-muted); margin-bottom: var(--space-2); }
 
@@ -765,7 +768,7 @@ main { flex: 1; padding: var(--space-5) 0; }
   border-radius: 8px;
 }
 .deadline-label { margin: 0; font-weight: 700; }
-.deadline-date { margin: 0.2rem 0; font-family: "Caveat", cursive; font-size: 2rem; }
+.deadline-date { margin: 0.2rem 0; font-weight: 800; font-size: 1.5rem; }
 .deadline-days { margin: 0; }
 .hint { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.75; }
 .card-deadline { margin: 0.25rem 0; font-weight: 600; }
