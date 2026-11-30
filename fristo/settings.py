@@ -49,7 +49,9 @@ INSTALLED_APPS = [
     "providers",
     "axes",
     "letters",
-    "reminders"
+    "reminders",
+    "rest_framework",
+    "api"
 ]
 AUTH_USER_MODEL = "accounts.AppUser"
 AUTHENTICATION_BACKENDS = [
@@ -165,3 +167,10 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 LOCALE_PATHS = [BASE_DIR / "locale"]
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 10,
+}

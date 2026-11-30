@@ -1,7 +1,8 @@
-amqp==5.4.2
+﻿amqp==5.4.2
 asgiref==3.12.1
 billiard==4.3.2
 celery==5.7.0
+celery-types==0.26.0
 click==8.5.1
 click-didyoumean==0.3.1
 click-plugins==1.1.1.2
@@ -10,6 +11,7 @@ colorama==0.4.6
 Django==6.1.2
 django-axes==9.0.0
 django-environ==0.14.0
+djangorestframework==3.18.3
 kombu==5.7.0
 packaging==26.3
 pillow==13.0.0
