@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from contracts.models import Contract
+from letters.models import Letter
 from providers.models import Provider
 
 
@@ -42,3 +43,9 @@ class ContractSerializer(serializers.ModelSerializer):
             "days_left",
             "last_day_to_cancel",
         ]
+
+class LetterStatusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Letter
+        fields = ["id", "title", "status"]
+        read_only_fields = ["id", "title"]
