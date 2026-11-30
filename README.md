@@ -43,7 +43,8 @@ Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as a
 - **Categories:** own categories with a color and an icon; a category that still has contracts cannot be deleted (clear message instead of an error)
 - **Tags:** short labels such as "Yearly"; deleting a tag only removes it from the contracts
 - **Letters:** official letters with a "respond by" date and status
-- **Reminders by email** before each deadline *(TODO M6)*
+- **Reminders by email:** every morning Fristo emails you when a contract's last day to cancel is exactly your chosen number of days away (3–60, default 14). Each reminder is sent only once
+- **Welcome email** after registration (sent in the background)
 - Profile with avatar upload (max. 2 MB), change password, delete account with all data
 
 ### Quality and safety
@@ -61,8 +62,8 @@ Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as a
 | Backend | Django 6.1, Python 3.14 |
 | Database | PostgreSQL 17 (Docker) |
 | Cache and message broker | Redis 7 (Docker) |
-| Background tasks | Celery 5.7 + Celery beat *(TODO M6)* |
-| API | Django REST Framework + Simple JWT *(TODO M7)* |
+| Background tasks | Celery 5.7 + Celery beat |
+| API | Django REST Framework |
 | Settings | django-environ (`.env` file) |
 | Login protection | django-axes, idle logout after 30 minutes |
 | Frontend | Django templates, own CSS design system, no framework |
@@ -80,8 +81,8 @@ Fristo/
 │   └── templatetags/fristo_tags.py   # deadline_badge filter, upcoming_deadlines tag
 ├── providers/       # Provider model, public provider directory
 ├── letters/         # Letter CRUD
-├── reminders/       # Celery tasks, ReminderLog (TODO M6)
-├── api/             # DRF serializers, API views, permissions (TODO M7)
+├── reminders/       # Celery reminder task, ReminderLog
+├── api/             # DRF serializers, API views, API tests
 ├── templates/       # base.html, partials, page templates, 404 and 500
 ├── static/          # css/ design system
 ├── docker-compose.yml
@@ -101,7 +102,7 @@ Fristo/
 | `Provider` | name, slug, website, cancellation address, kind | public; contracts use `SET_NULL` |
 | `Contract` | name, start date, first term (months), renewal term (months, empty = no auto-renewal), notice period (days), monthly cost (≥ 0, database check constraint), notes, active | FK user, FK category, FK provider (optional), M2M tags |
 | `Letter` | title, sender, received on, respond by, status | FK user, M2M related contracts |
-| `ReminderLog` *(TODO M6)* | kind, object id, days before, sent at | FK user; unique together, so nothing is sent twice |
+| `ReminderLog` | kind, object id, days before, deadline, sent at | FK user; unique constraint on kind + object id + deadline + days before, so a reminder is never sent twice, but a renewed contract still gets the next term's reminder |
 
 ### Deadline rule
 
@@ -212,7 +213,9 @@ All settings are read from `.env` (see `.env.example`).
 | `POSTGRES_USER` | `fristo_user` | database user |
 | `POSTGRES_PASSWORD` | `change-me` | database password |
 | `CELERY_BROKER_URL` | `redis://localhost:6379/0` | Redis for Celery (default if not set) |
-| `EMAIL_*` | see `.env.example` | email settings; console backend locally |
+| `IDLE_TIMEOUT` | `1800` | seconds without activity before automatic logout (default 1800 = 30 minutes) |
+
+Email: locally, emails are printed in the terminal (console backend). *(TODO M8: real SMTP settings.)*
 
 ---
 
@@ -222,22 +225,29 @@ All settings are read from `.env` (see `.env.example`).
 python manage.py test
 ```
 
-36 tests, among them:
+49 tests, among them:
 
 - **Deadline logic:** term end, last day to cancel, days left, contracts without renewal
 - **Privacy:** another user's contract, category or letter returns 404; forms only offer the user's own categories and tags
 - **Dashboard:** only own contracts and open letters in the 30-day window, overdue letters included
 - **Search and filters:** search, category and tag filters, sorting, invalid values are ignored, filters are remembered in the session, "Reset filters" clears them
 - **Deadline badges:** colors for 7 and 30 days
-- **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes)
+- **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes), welcome email (task and registration view)
+- **Reminders:** a reminder is sent once on the right day, and not on another day
+- **REST API:** providers are public, search and ordering work, an invalid ordering value is ignored; contracts need a login (403), list only the user's own contracts, another user's contract returns 404, and the owner field is never in the response
 
 ---
 
 ## Background tasks (Celery)
 
-*(TODO M6: reminder task, beat schedule, ReminderLog.)*
+Celery uses Redis as message broker (`CELERY_BROKER_URL`) and the same time zone as Django (`TIME_ZONE`, UTC).
 
-Celery uses Redis as message broker (`CELERY_BROKER_URL`). Celery uses the same time zone as Django (`TIME_ZONE`, UTC).
+| Task | When | What it does |
+| --- | --- | --- |
+| `reminders.tasks.send_deadline_reminders` | every day at 07:00 UTC (08:00 Berlin), Celery beat | goes through all active contracts and emails the owner when the days left equal the user's reminder days. Before sending, it checks `ReminderLog`; after sending, it writes a log row. Running it twice on the same day sends nothing new |
+| `accounts.tasks.send_welcome_email` | after registration (`.delay()`) | sends a welcome email, so registration does not wait for the mail server |
+
+The worker and beat need Redis. Start Redis with `docker compose up -d`, then in two terminals:
 
 ```bash
 # Windows needs the solo pool
@@ -254,7 +264,43 @@ celery -A fristo beat -l info
 
 ## REST API
 
-*(TODO M7: endpoints, authentication with JWT, example requests.)*
+All endpoints are under `/api/` and return JSON. Opened in a browser, Django REST Framework shows a browsable page.
+
+- **Authentication:** the normal Fristo login (session). Log in on the site, then open the API in the same browser.
+- **Permissions:** private by default (`IsAuthenticated`). Without a login, private endpoints return **403**.
+- **Privacy:** private endpoints filter by `request.user` in `get_queryset()`. Another user's id returns **404**, and the owner field is never in the response.
+- **Pagination:** 10 items per page (`?page=2`); an invalid page returns 404.
+
+| Method | URL | Access | What it does |
+| --- | --- | --- | --- |
+| GET | `/api/providers/` | public | provider directory; `?search=` (name), `?ordering=name`, `-name`, `kind` |
+| GET | `/api/contracts/` | owner | own contracts, newest first, with `days_left` and `last_day_to_cancel` |
+| GET | `/api/contracts/<id>/` | owner | one own contract |
+| PATCH | `/api/letters/<id>/status/` | owner | change a letter's status: `open`, `answered` or `done`; other values return 400 |
+
+*(TODO M7: contract create and update, stats endpoint.)*
+
+Example: `GET /api/providers/?search=tel`
+
+```json
+{
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "name": "Telekom",
+            "slug": "telekom",
+            "website": "https://www.telekom.de",
+            "cancellation_address": "",
+            "kind": "telephone",
+            "kind_display": "Telephone"
+        }
+    ]
+}
+```
+
+Example: `PATCH /api/letters/3/status/` with `{"status": "done"}` returns `{"id": 3, "title": "...", "status": "done"}`.
 
 ---
 
@@ -283,7 +329,15 @@ With `DEBUG=False`, Django caches templates, so restart Gunicorn after every tem
 - SSH is only open for the owner's IP address.
 - Never run `do-release-upgrade` on the server.
 
-*(TODO M6: Celery worker and beat as systemd services, Redis on the server.)*
+### Background tasks on the server
+
+Redis runs on the server. The Celery worker and Celery beat run as two systemd services, `celery-worker` and `celery-beat`, so they start again after a reboot. After changing a task, restart them:
+
+```bash
+sudo systemctl restart celery-worker celery-beat
+sudo systemctl status celery-worker celery-beat --no-pager
+```
+
 *(TODO M8: domain, Nginx, HTTPS with Let's Encrypt, `python manage.py check --deploy`.)*
 
 ---
