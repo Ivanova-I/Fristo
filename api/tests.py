@@ -1,13 +1,14 @@
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from contracts.models import Category, Contract, Tag
-from providers.models import Provider
 from letters.models import Letter
+from providers.models import Provider
 
 User = get_user_model()
 
@@ -15,9 +16,9 @@ User = get_user_model()
 class ProviderListAPITests(APITestCase):
     def setUp(self):
         self.url = reverse("api:provider-list")
-        Provider.objects.create(name="Alpha", kind=Provider.Kind.INSURANCE)
-        Provider.objects.create(name="Beta", kind=Provider.Kind.INTERNET)
-        Provider.objects.create(name="Gamma", kind=Provider.Kind.BANK)
+        Provider.objects.create(name="Allianz", kind=Provider.Kind.INSURANCE)
+        Provider.objects.create(name="Telekom", kind=Provider.Kind.INTERNET)
+        Provider.objects.create(name="ING", kind=Provider.Kind.BANK)
 
     def test_anonymous_gets_200_and_count(self):
         response = self.client.get(self.url)
@@ -25,29 +26,33 @@ class ProviderListAPITests(APITestCase):
         self.assertEqual(response.data["count"], 3)
 
     def test_search_filters_by_name(self):
-        response = self.client.get(self.url, {"search": "bet"})
+        response = self.client.get(self.url, {"search": "tele"})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["count"], 1)
-        self.assertEqual(response.data["results"][0]["name"], "Beta")
+        self.assertEqual(response.data["results"][0]["name"], "Telekom")
 
     def test_ordering_descending_by_name(self):
         response = self.client.get(self.url, {"ordering": "-name"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data["results"][0]["name"], "Gamma")
+        self.assertEqual(response.data["results"][0]["name"], "Telekom")
 
     def test_bad_ordering_returns_200(self):
         response = self.client.get(self.url, {"ordering": "abc"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data["results"][0]["name"], "Alpha")
+        self.assertEqual(response.data["results"][0]["name"], "Allianz")
 
 
 class ContractAPITests(APITestCase):
     def setUp(self):
         self.user_a = User.objects.create_user(
-            username="user_a", email="a@example.com", password="pass1234"
+            username="user_test_a",
+            email="user_test_a@example.com",
+            password="user_test_a_123",
         )
         self.user_b = User.objects.create_user(
-            username="user_b", email="b@example.com", password="pass1234"
+            username="user_test_b",
+            email="user_test_b@example.com",
+            password="user_test_b_123",
         )
 
         self.category_a = Category.objects.create(name="Cat A", user=self.user_a)
@@ -57,7 +62,7 @@ class ContractAPITests(APITestCase):
             user=self.user_a,
             category=self.category_a,
             name="Contract A",
-            start_date=date.today(),
+            start_date=timezone.localdate(),
             first_term_months=12,
             notice_period_days=30,
             monthly_cost=Decimal("9.99"),
@@ -66,7 +71,7 @@ class ContractAPITests(APITestCase):
             user=self.user_b,
             category=self.category_b,
             name="Contract B",
-            start_date=date.today(),
+            start_date=timezone.localdate(),
             first_term_months=12,
             notice_period_days=30,
             monthly_cost=Decimal("19.99"),
@@ -77,14 +82,14 @@ class ContractAPITests(APITestCase):
         self.assertEqual(response.status_code, 403)
 
     def test_list_shows_only_own_contracts(self):
-        self.client.force_authenticate(user=self.user_a)
+        self.client.force_login(self.user_a)
         response = self.client.get(reverse("api:contract-list"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["name"], "Contract A")
 
     def test_own_detail_returns_200(self):
-        self.client.force_authenticate(user=self.user_a)
+        self.client.force_login(self.user_a)
         response = self.client.get(
             reverse("api:contract-detail", kwargs={"pk": self.contract_a.pk})
         )
@@ -92,31 +97,36 @@ class ContractAPITests(APITestCase):
         self.assertEqual(response.data["name"], "Contract A")
 
     def test_other_users_detail_returns_404(self):
-        self.client.force_authenticate(user=self.user_a)
+        self.client.force_login(self.user_a)
         response = self.client.get(
             reverse("api:contract-detail", kwargs={"pk": self.contract_b.pk})
         )
         self.assertEqual(response.status_code, 404)
 
     def test_no_owner_field_in_response(self):
-        self.client.force_authenticate(user=self.user_a)
+        self.client.force_login(self.user_a)
         response = self.client.get(
             reverse("api:contract-detail", kwargs={"pk": self.contract_a.pk})
         )
         self.assertNotIn("user", response.data)
 
+
 class LetterStatusAPITests(APITestCase):
     def setUp(self):
         self.user_a = User.objects.create_user(
-            username="letter_a", email="la@example.com", password="pass1234"
+            username="user_test_a",
+            email="user_test_a@example.com",
+            password="user_test_a_123",
         )
         self.user_b = User.objects.create_user(
-            username="letter_b", email="lb@example.com", password="pass1234"
+            username="user_test_b",
+            email="user_test_b@example.com",
+            password="user_test_b_123",
         )
         self.letter = Letter.objects.create(
             title="Kündigung Vodafone",
             sender="Vodafone",
-            received_on=date.today(),
+            received_on=timezone.localdate(),
             user=self.user_a,
             status=Letter.Status.OPEN,
         )
@@ -158,26 +168,33 @@ class LetterStatusAPITests(APITestCase):
         )
         self.assertEqual(response.status_code, 403)
 
+
 class ContractWriteAPITests(APITestCase):
     def setUp(self):
         self.user_a = User.objects.create_user(
-            username="write_a", email="wa@example.com", password="pass1234"
+            username="user_test_a",
+            email="user_test_a@example.com",
+            password="user_test_a_123",
         )
         self.user_b = User.objects.create_user(
-            username="write_b", email="wb@example.com", password="pass1234"
+            username="user_test_b",
+            email="user_test_b@example.com",
+            password="user_test_b_123",
         )
 
         self.category_a = Category.objects.create(name="Cat A", user=self.user_a)
         self.category_b = Category.objects.create(name="Cat B", user=self.user_b)
         self.tag_a = Tag.objects.create(name="Tag A", user=self.user_a)
         self.tag_b = Tag.objects.create(name="Tag B", user=self.user_b)
-        self.provider = Provider.objects.create(name="Vodafone", kind=Provider.Kind.INTERNET)
+        self.provider = Provider.objects.create(
+            name="Vodafone", kind=Provider.Kind.INTERNET
+        )
 
         self.contract_a = Contract.objects.create(
             user=self.user_a,
             category=self.category_a,
             name="Contract A",
-            start_date=date.today(),
+            start_date=timezone.localdate(),
             first_term_months=12,
             notice_period_days=30,
             monthly_cost=Decimal("9.99"),
@@ -186,7 +203,7 @@ class ContractWriteAPITests(APITestCase):
             user=self.user_b,
             category=self.category_b,
             name="Contract B",
-            start_date=date.today(),
+            start_date=timezone.localdate(),
             first_term_months=12,
             notice_period_days=30,
             monthly_cost=Decimal("19.99"),
@@ -215,6 +232,7 @@ class ContractWriteAPITests(APITestCase):
         self.assertIn("id", response.data)
         new_contract = Contract.objects.get(pk=response.data["id"])
         self.assertEqual(new_contract.user, self.user_a)
+        self.assertIn(self.tag_a, new_contract.tags.all())
 
     def test_create_with_other_users_category_returns_400(self):
         self.client.force_login(self.user_a)
@@ -290,3 +308,103 @@ class ContractWriteAPITests(APITestCase):
         )
         self.assertEqual(response.status_code, 403)
         self.assertEqual(Contract.objects.count(), count_before)
+
+
+class StatsAPITests(APITestCase):
+    def setUp(self):
+        today = timezone.localdate()
+
+        self.user_a = User.objects.create_user(
+            username="user_test_a",
+            email="user_test_a@example.com",
+            password="user_test_a_123",
+        )
+        self.user_b = User.objects.create_user(
+            username="user_test_b",
+            email="user_test_b@example.com",
+            password="user_test_b_123",
+        )
+        self.category_a = Category.objects.create(name="Stats A", user=self.user_a)
+        self.category_b = Category.objects.create(name="Stats B", user=self.user_b)
+
+        self.contract_a1 = Contract.objects.create(
+            user=self.user_a,
+            category=self.category_a,
+            name="Contract A1",
+            start_date=today,
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("9.99"),
+        )
+        self.contract_a2 = Contract.objects.create(
+            user=self.user_a,
+            category=self.category_a,
+            name="Contract TV",
+            start_date=today + timedelta(days=30),
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("20.01"),
+        )
+        self.contract_a3 = Contract.objects.create(
+            user=self.user_a,
+            category=self.category_a,
+            name="Contract Wifi",
+            start_date=today,
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("999.99"),
+            is_active=False,
+        )
+        self.contract_b1 = Contract.objects.create(
+            user=self.user_b,
+            category=self.category_b,
+            name="Contract B1",
+            start_date=today,
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("500.00"),
+        )
+
+    def _url(self):
+        return reverse("api:stats")
+
+    def test_anonymous_returns_403(self):
+        response = self.client.get(self._url())
+        self.assertEqual(response.status_code, 403)
+
+    def test_no_contracts_returns_zero(self):
+        empty_user = User.objects.create_user(
+            username="user_test_empty",
+            email="user_test_empty@example.com",
+            password="user_test_empty_123",
+        )
+        self.client.force_login(empty_user)
+        response = self.client.get(self._url())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["active_contracts"], 0)
+        self.assertEqual(response.data["total_monthly_cost"], "0.00")
+        self.assertIsNone(response.data["next_deadline"])
+
+    def test_counts_only_own_active_contracts(self):
+        self.client.force_login(self.user_a)
+        response = self.client.get(self._url())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["active_contracts"], 2)
+
+    def test_total_monthly_cost(self):
+        self.client.force_login(self.user_a)
+        response = self.client.get(self._url())
+        self.assertEqual(response.data["total_monthly_cost"], "30.00")
+
+    def test_next_deadline_is_nearest(self):
+        self.client.force_login(self.user_a)
+        response = self.client.get(self._url())
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNotNone(response.data["next_deadline"])
+        self.assertEqual(
+            response.data["next_deadline"]["name"], "Contract A1"
+        )
+        expected_date = self.contract_a1.last_day_to_cancel(
+            today=timezone.localdate()
+        ).isoformat()
+        self.assertEqual(response.data["next_deadline"]["date"], expected_date)
