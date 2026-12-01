@@ -1,3 +1,10 @@
+from decimal import Decimal
+
+from django.db.models import Sum
+from django.utils import timezone
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from rest_framework import permissions
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.generics import (
@@ -58,3 +65,36 @@ class LetterStatusAPIView(UpdateAPIView):
 
     def get_queryset(self):
         return Letter.objects.filter(user=self.request.user)
+
+
+class StatsAPIView(APIView):
+    def get(self, request):
+        contracts = Contract.objects.filter(user=request.user, is_active=True)
+
+        active_contracts = contracts.count()
+
+        agg = contracts.aggregate(total=Sum("monthly_cost"))
+        total_monthly_cost = f"{agg['total'] or Decimal('0'):.2f}"
+
+        today = timezone.localdate()
+        nearest = None
+        nearest_contract = None
+        for contract in contracts:
+            deadline = contract.last_day_to_cancel(today=today)
+            if deadline is not None and deadline >= today:
+                if nearest is None or deadline < nearest:
+                    nearest = deadline
+                    nearest_contract = contract
+
+        next_deadline = None
+        if nearest_contract is not None:
+            next_deadline = {
+                "name": nearest_contract.name,
+                "date": nearest.isoformat(),
+            }
+
+        return Response({
+            "active_contracts": active_contracts,
+            "total_monthly_cost": total_monthly_cost,
+            "next_deadline": next_deadline,
+        })
