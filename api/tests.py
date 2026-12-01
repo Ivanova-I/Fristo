@@ -7,6 +7,7 @@ from rest_framework.test import APITestCase
 
 from contracts.models import Category, Contract
 from providers.models import Provider
+from letters.models import Letter
 
 User = get_user_model()
 
@@ -103,3 +104,56 @@ class ContractAPITests(APITestCase):
             reverse("api:contract-detail", kwargs={"pk": self.contract_a.pk})
         )
         self.assertNotIn("user", response.data)
+
+class LetterStatusAPITests(APITestCase):
+    def setUp(self):
+        self.user_a = User.objects.create_user(
+            username="letter_a", email="la@example.com", password="pass1234"
+        )
+        self.user_b = User.objects.create_user(
+            username="letter_b", email="lb@example.com", password="pass1234"
+        )
+        self.letter = Letter.objects.create(
+            title="Kündigung Vodafone",
+            sender="Vodafone",
+            received_on=date.today(),
+            user=self.user_a,
+            status=Letter.Status.OPEN,
+        )
+
+    def _url(self):
+        return reverse("api:letter-status", kwargs={"pk": self.letter.pk})
+
+    def test_owner_patch_valid_status(self):
+        self.client.force_login(self.user_a)
+        response = self.client.patch(
+            self._url(), {"status": Letter.Status.ANSWERED.value}, format="json"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.letter.refresh_from_db()
+        self.assertEqual(self.letter.status, Letter.Status.ANSWERED)
+
+    def test_other_user_gets_404(self):
+        self.client.force_login(self.user_b)
+        response = self.client.patch(
+            self._url(), {"status": Letter.Status.ANSWERED.value}, format="json"
+        )
+        self.assertEqual(response.status_code, 404)
+        self.letter.refresh_from_db()
+        self.assertEqual(self.letter.status, Letter.Status.OPEN)
+
+    def test_owner_bad_status_returns_400(self):
+        self.client.force_login(self.user_a)
+        response = self.client.patch(
+            self._url(), {"status": "banana"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("status", response.data)
+        self.letter.refresh_from_db()
+        self.assertEqual(self.letter.status, Letter.Status.OPEN)
+
+    def test_anonymous_gets_403(self):
+        response = self.client.patch(
+            self._url(), {"status": Letter.Status.ANSWERED.value}, format="json"
+        )
+        self.assertEqual(response.status_code, 403)
