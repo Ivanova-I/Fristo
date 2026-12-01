@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from contracts.models import Contract
+from contracts.models import Contract, Category, Tag
 from letters.models import Letter
 from providers.models import Provider
 
@@ -49,3 +49,32 @@ class LetterStatusSerializer(serializers.ModelSerializer):
         model = Letter
         fields = ["id", "title", "status"]
         read_only_fields = ["id", "title"]
+
+class ContractWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Contract
+        fields = [
+            "name",
+            "category",
+            "provider",
+            "tags",
+            "start_date",
+            "first_term_months",
+            "renewal_term_months",
+            "notice_period_days",
+            "monthly_cost",
+            "is_active",
+            "notes",
+            "id"
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        request = self.context.get("request")
+        if request:
+            user = request.user
+            self.fields["category"].queryset = Category.objects.filter(user=user)
+            self.fields["tags"].child_relation.queryset = Tag.objects.filter(user=user)
+        else:
+            self.fields["category"].queryset = Category.objects.none()
+            self.fields["tags"].child_relation.queryset = Tag.objects.none()

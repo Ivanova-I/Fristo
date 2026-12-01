@@ -1,12 +1,23 @@
+from rest_framework import permissions
 from rest_framework.filters import OrderingFilter, SearchFilter
-from rest_framework.generics import ListAPIView, RetrieveAPIView, UpdateAPIView
+from rest_framework.generics import (
+    ListAPIView,
+    ListCreateAPIView,
+    RetrieveUpdateDestroyAPIView,
+    UpdateAPIView,
+)
 from rest_framework.permissions import AllowAny
 
 from contracts.models import Contract
 from letters.models import Letter
 from providers.models import Provider
 
-from .serializers import ContractSerializer, ProviderSerializer, LetterStatusSerializer
+from .serializers import (
+    ContractSerializer,
+    ContractWriteSerializer,
+    LetterStatusSerializer,
+    ProviderSerializer,
+)
 
 
 class ProviderListAPIView(ListAPIView):
@@ -17,9 +28,8 @@ class ProviderListAPIView(ListAPIView):
     search_fields = ["name"]
     ordering_fields = ["name", "kind"]
 
-class OwnedContractMixin:
-    """Filters the queryset to the requesting user's contracts."""
 
+class OwnedContractMixin:
     def get_queryset(self):
         return (
             Contract.objects.filter(user=self.request.user)
@@ -27,13 +37,20 @@ class OwnedContractMixin:
             .prefetch_related("tags")
         )
 
+    def get_serializer_class(self):
+        if self.request.method in permissions.SAFE_METHODS:
+            return ContractSerializer
+        return ContractWriteSerializer
 
-class ContractListAPIView(OwnedContractMixin, ListAPIView):
-    serializer_class = ContractSerializer
+
+class ContractListAPIView(OwnedContractMixin, ListCreateAPIView):
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
 
 
-class ContractDetailAPIView(OwnedContractMixin, RetrieveAPIView):
-    serializer_class = ContractSerializer
+class ContractDetailAPIView(OwnedContractMixin, RetrieveUpdateDestroyAPIView):
+    pass
+
 
 class LetterStatusAPIView(UpdateAPIView):
     serializer_class = LetterStatusSerializer
