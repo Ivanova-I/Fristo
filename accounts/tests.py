@@ -41,6 +41,11 @@ class GroupPermissionsTests(TestCase):
         codenames = set(support_group.permissions.values_list("codename", flat=True))
         self.assertEqual(codenames, {"view_appuser", "change_appuser"})
 
+    def test_editors_group_permission(self):
+        editors_group = Group.objects.get(name="Editors")
+        codenames = set(editors_group.permissions.values_list("codename", flat=True))
+        self.assertEqual(codenames, {"view_provider", "add_provider", "change_provider", "delete_provider"})
+
 
 class LoginTests(TestCase):
     def setUp(self):
