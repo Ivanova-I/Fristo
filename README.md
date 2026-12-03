@@ -315,6 +315,7 @@ All endpoints are under `/api/` and return JSON. Opened in a browser, Django RES
 | POST | `/api/contracts/` | owner | create a contract; the category must belong to the user (otherwise 400) |
 | GET | `/api/contracts/<id>/` | owner | one own contract |
 | PUT / PATCH | `/api/contracts/<id>/` | owner | update an own contract |
+| DELETE | `/api/contracts/<id>/` | owner | delete an own contract |
 | PATCH | `/api/letters/<id>/status/` | owner | change a letter's status: `open`, `answered` or `done`; other values return 400 |
 | GET | `/api/stats/` | owner | active contracts, total monthly cost, next deadline (used by the dashboard widget) |
 
