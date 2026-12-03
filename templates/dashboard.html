@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n fristo_tags %}
+{% load i18n static fristo_tags %}
 
 {% block title %}{% translate "Dashboard" %}{% endblock %}
 
@@ -8,6 +8,28 @@
     <h1>{% translate "Next 30 days" %}</h1>
     <a href="{% url 'contracts:contract-create' %}" class="btn btn-primary">{% translate "Add contract" %}</a>
   </section>
+
+  <section class="stats-widget" id="stats-widget"
+         data-url="{% url 'api:stats' %}"
+         data-empty-text="{% translate 'No upcoming deadline' %}">
+    <h2 class="stats-widget__title">{% translate "Overview" %}</h2>
+    <div class="stats-widget__grid">
+      <div class="stats-card">
+        <span class="stats-card__label">{% translate "Active contracts" %}</span>
+        <span class="stats-card__value" id="stat-active">–</span>
+      </div>
+      <div class="stats-card">
+        <span class="stats-card__label">{% translate "Monthly cost" %}</span>
+        <span class="stats-card__value" id="stat-cost">–</span>
+      </div>
+      <div class="stats-card">
+        <span class="stats-card__label">{% translate "Next deadline" %}</span>
+        <span class="stats-card__value" id="stat-deadline">–</span>
+      </div>
+    </div>
+    <p class="stats-widget__error" id="stats-error" hidden>{% translate "Could not load the overview." %}</p>
+  </section>
+  <script src="{% static 'js/stats_widget.js' %}" defer></script>
 
   <h2>{% translate "Cancellation deadlines" %}</h2>
   {% upcoming_deadlines upcoming_contracts %}

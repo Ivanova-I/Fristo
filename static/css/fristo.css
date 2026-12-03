@@ -843,3 +843,10 @@ main { flex: 1; padding: var(--space-5) 0; }
   .search-bar { grid-template-columns: 1fr; }
   .search-actions .btn { flex: 1; text-align: center; }
 }
+.stats-widget { margin: 1.5rem 0; }
+.stats-widget__title { font-size: 1.1rem; margin-bottom: .75rem; }
+.stats-widget__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.stats-card { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; border: 1px solid #e2e5ea; border-radius: 8px; background: #fff; }
+.stats-card__label { font-size: .85rem; color: #5f6773; }
+.stats-card__value { font-size: 1.5rem; font-weight: 600; }
+.stats-widget__error { color: #b42318; margin-top: .5rem; }
