@@ -34,7 +34,7 @@
   <h2>{% translate "Cancellation deadlines" %}</h2>
   {% upcoming_deadlines upcoming_contracts %}
 
-  <h2>{% translate "Letters to answer" %}</h2>
+  <h2 class="section-gap">{% translate "Letters to answer" %}</h2>
   {% if upcoming_letters %}
     <ul class="card-list">
       {% for letter in upcoming_letters %}

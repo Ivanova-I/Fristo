@@ -850,3 +850,4 @@ main { flex: 1; padding: var(--space-5) 0; }
 .stats-card__label { font-size: .85rem; color: #5f6773; }
 .stats-card__value { font-size: 1.5rem; font-weight: 600; }
 .stats-widget__error { color: #b42318; margin-top: .5rem; }
+.section-gap { margin-top: 2.5rem; }
