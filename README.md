@@ -6,6 +6,7 @@ You enter a contract once (start date, term, notice period). Fristo calculates t
 
 Made by **Iva Ivanova** ([GitHub: Ivanova-I](https://github.com/Ivanova-I)) as an individual project for the **Django Advanced** exam at [SoftUni](https://softuni.bg) (December 2026).
 
+> **Note:** This repository is the exam version of Fristo, including the fixes from the examiners' feedback. Development of Fristo as a product continues in a private repository. The code here is published for viewing only, see [LICENSE](LICENSE).
 ---
 
 ## Live demo
