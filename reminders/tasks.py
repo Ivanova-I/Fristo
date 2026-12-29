@@ -1,24 +1,30 @@
+import logging
 from datetime import date
-from django.core.mail import send_mail
+from smtplib import SMTPException
+
 from celery import shared_task
-from .models import ReminderLog
+from django.core.mail import send_mail
+from django.utils import timezone
 
 from contracts.models import Contract
+from .models import ReminderLog
+
+logger = logging.getLogger(__name__)
+
+MAIL_ERRORS = (SMTPException, OSError)
 
 
-@shared_task
-def add(x, y):
-    return x + y
-
-
-@shared_task
-def send_deadline_reminders(today=None):
+@shared_task(bind=True, max_retries=5)
+def send_deadline_reminders(self, today=None):
     if today is None:
-        today = date.today()
+        today = timezone.localdate()
+    elif isinstance(today, str):
+        today = date.fromisoformat(today)
 
     contracts = Contract.objects.filter(is_active=True).select_related("user")
 
     sent = 0
+    failed = 0
     for contract in contracts:
         days = contract.days_left(today=today)
         if days is None:
@@ -35,12 +41,18 @@ def send_deadline_reminders(today=None):
         ).exists():
             continue
 
-        send_mail(
-            subject=f"Deadline reminder: {contract.name}",
-            message=f"Your contract '{contract.name}' has {days} day(s) left.",
-            from_email=None,
-            recipient_list=[contract.user.email],
-        )
+        try:
+            send_mail(
+                subject=f"Deadline reminder: {contract.name}",
+                message=f"Your contract '{contract.name}' has {days} day(s) left.",
+                from_email=None,
+                recipient_list=[contract.user.email],
+            )
+        except MAIL_ERRORS:
+            logger.warning("Reminder for contract %s failed, will retry.", contract.pk)
+            failed += 1
+            continue
+
         ReminderLog.objects.create(
             kind=ReminderLog.Kind.CONTRACT,
             object_id=contract.pk,
@@ -49,4 +61,10 @@ def send_deadline_reminders(today=None):
             user=contract.user,
         )
         sent += 1
+
+    if failed:
+        raise self.retry(
+            kwargs={"today": today.isoformat()},
+            countdown=60 * 2 ** self.request.retries,
+        )
     return sent

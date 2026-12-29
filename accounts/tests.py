@@ -11,6 +11,7 @@ from django.core import mail
 from .forms import UserRegisterForm
 from .models import AppUser
 from .tasks import send_welcome_email
+from smtplib import SMTPException
 
 User = get_user_model()
 
@@ -75,8 +76,8 @@ class LoginTests(TestCase):
 class IdleLogoutTests(TestCase):
     def setUp(self):
         self.user = AppUser.objects.create_user(username="testuser",
-                                             password="test123",
-                                             email="testuser@example.de")
+                                                password="test123",
+                                                email="testuser@example.de")
         self.client.force_login(self.user)
 
     def set_last_activity(self, value):
@@ -96,6 +97,7 @@ class IdleLogoutTests(TestCase):
         response = self.client.get(reverse("contracts:category-list"))
         self.assertEqual(response.status_code, 200)
         self.assertIn("_auth_user_id", self.client.session)
+
 
 class SendWelcomeEmailTests(TestCase):
     def setUp(self):
@@ -120,3 +122,12 @@ class SendWelcomeEmailTests(TestCase):
         })
         new_user = AppUser.objects.get(email="registered@example.com")
         mock_delay.assert_called_once_with(new_user.pk)
+
+    @patch("accounts.tasks.send_mail", side_effect=SMTPException("server down"))
+    def test_welcome_email_failure_is_raised_for_retry(self, mock_send):
+        with self.assertRaises(SMTPException):
+            send_welcome_email(self.user.pk)
+
+    def test_welcome_email_for_deleted_user_does_nothing(self):
+        send_welcome_email(999999)
+        self.assertEqual(len(mail.outbox), 0)

@@ -262,7 +262,7 @@ Email: locally and on the demo server, emails are printed to the console or serv
 python manage.py test
 ```
 
-67 tests, among them:
+85 tests, among them:
 
 - **Deadline logic:** term end, last day to cancel, days left, contracts without renewal
 - **Privacy:** another user's contract, category or letter returns 404; forms only offer the user's own categories and tags
@@ -271,6 +271,7 @@ python manage.py test
 - **Deadline badges:** colors for 7 and 30 days
 - **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes), welcome email (task and registration view), Editors and Support group permissions
 - **Reminders:** a reminder is sent once on the right day, and not on another day
+- **Providers:** list and detail are public, an unknown slug returns 404; visitors are redirected to login and normal users get 403 on create, edit and delete; Editors can create, edit and delete; duplicate names (case-insensitive), names without Latin letters and invalid websites are refused
 - **REST API:** providers are public, search and ordering work, an invalid ordering value is ignored; contracts need a login (403), list only the user's own contracts, another user's contract returns 404, and the owner field is never in the response; letter status changes (200, other user 404, invalid value 400); contract create and update; stats endpoint
 
 ---
