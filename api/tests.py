@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 from decimal import Decimal
+from rest_framework.authtoken.models import Token
 
 from django.contrib.auth import get_user_model
 from django.urls import reverse
@@ -408,3 +409,89 @@ class StatsAPITests(APITestCase):
             today=timezone.localdate()
         ).isoformat()
         self.assertEqual(response.data["next_deadline"]["date"], expected_date)
+
+class TokenAuthAPITests(APITestCase):
+    def setUp(self):
+        self.user_a = User.objects.create_user(
+            username="token_a",
+            email="token_a@example.com",
+            password="token_a_123!",
+        )
+        self.user_b = User.objects.create_user(
+            username="token_b",
+            email="token_b@example.com",
+            password="token_b_123!",
+        )
+        category_a = Category.objects.create(name="Cat A", user=self.user_a)
+        category_b = Category.objects.create(name="Cat B", user=self.user_b)
+        self.contract_a = Contract.objects.create(
+            user=self.user_a,
+            category=category_a,
+            name="A gym",
+            start_date=date(2026, 1, 1),
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("20.00"),
+        )
+        self.contract_b = Contract.objects.create(
+            user=self.user_b,
+            category=category_b,
+            name="B gym",
+            start_date=date(2026, 1, 1),
+            first_term_months=12,
+            notice_period_days=30,
+            monthly_cost=Decimal("30.00"),
+        )
+        self.token_url = reverse("api:token")
+        self.list_url = reverse("api:contract-list")
+
+    def test_valid_login_returns_token(self):
+        response = self.client.post(
+            self.token_url, {"username": "token_a", "password": "token_a_123!"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["token"], Token.objects.get(user=self.user_a).key)
+
+    def test_wrong_password_returns_400(self):
+        response = self.client.post(
+            self.token_url, {"username": "token_a", "password": "wrong"}
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertNotIn("token", response.data)
+
+    def test_token_lists_only_own_contracts(self):
+        token = Token.objects.create(user=self.user_a)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+        response = self.client.get(self.list_url)
+        self.assertEqual(response.status_code, 200)
+        names = [contract["name"] for contract in response.data["results"]]
+        self.assertEqual(names, ["A gym"])
+
+    def test_token_other_users_contract_returns_404(self):
+        token = Token.objects.create(user=self.user_a)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+        url = reverse("api:contract-detail", kwargs={"pk": self.contract_b.pk})
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 404)
+
+    def test_invalid_token_is_refused(self):
+        self.client.credentials(HTTP_AUTHORIZATION="Token not-a-real-token")
+        response = self.client.get(self.list_url)
+        self.assertEqual(response.status_code, 403)
+
+    def test_token_can_create_contract_without_csrf(self):
+        token = Token.objects.create(user=self.user_a)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+        category = Category.objects.get(user=self.user_a)
+        response = self.client.post(self.list_url, {
+            "name": "Token contract",
+            "category": category.pk,
+            "start_date": "2026-02-01",
+            "first_term_months": 12,
+            "notice_period_days": 30,
+            "monthly_cost": "15.00",
+        })
+        self.assertEqual(response.status_code, 201)
+        self.assertTrue(
+            Contract.objects.filter(user=self.user_a, name="Token contract").exists()
+        )

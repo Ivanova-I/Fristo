@@ -262,17 +262,17 @@ Email: locally and on the demo server, emails are printed to the console or serv
 python manage.py test
 ```
 
-85 tests, among them:
+96 tests, among them:
 
 - **Deadline logic:** term end, last day to cancel, days left, contracts without renewal
 - **Privacy:** another user's contract, category or letter returns 404; forms only offer the user's own categories and tags
 - **Dashboard:** only own contracts and open letters in the 30-day window, overdue letters included
 - **Search and filters:** search, category and tag filters, sorting, invalid values are ignored, filters are remembered in the session, "Reset filters" clears them
 - **Deadline badges:** colors for 7 and 30 days
-- **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes), welcome email (task and registration view), Editors and Support group permissions
-- **Reminders:** a reminder is sent once on the right day, and not on another day
+- **Accounts:** idle logout (idle user logged out, active user stays logged in), failed logins (django-axes), welcome email (task, registration view, retry on mail errors, deleted user), Editors and Support group permissions
+- **Reminders:** a reminder is sent once on the right day, and not on another day; a failed mail asks for a retry and writes no log, a retry sends exactly once, and one failed mail does not stop the others
 - **Providers:** list and detail are public, an unknown slug returns 404; visitors are redirected to login and normal users get 403 on create, edit and delete; Editors can create, edit and delete; duplicate names (case-insensitive), names without Latin letters and invalid websites are refused
-- **REST API:** providers are public, search and ordering work, an invalid ordering value is ignored; contracts need a login (403), list only the user's own contracts, another user's contract returns 404, and the owner field is never in the response; letter status changes (200, other user 404, invalid value 400); contract create and update; stats endpoint
+- **REST API:** providers are public, search and ordering work, an invalid ordering value is ignored; contracts need a login (403), list only the user's own contracts, another user's contract returns 404, and the owner field is never in the response; letter status changes (200, other user 404, invalid value 400); contract create and update; stats endpoint; token login (valid 200, wrong password 400), token requests see only own contracts, another user's contract returns 404, an invalid token is refused, and a token can create a contract without CSRF
 
 ---
 
@@ -282,8 +282,8 @@ Celery uses Redis as message broker (`CELERY_BROKER_URL`) and the same time zone
 
 | Task | When | What it does |
 | --- | --- | --- |
-| `reminders.tasks.send_deadline_reminders` | every day at 07:00 UTC (08:00 Berlin), Celery beat | goes through all active contracts and emails the owner when the days left equal the user's reminder days. Before sending, it checks `ReminderLog`; after sending, it writes a log row. Running it twice on the same day sends nothing new |
-| `accounts.tasks.send_welcome_email` | after registration (`.delay()`) | sends a welcome email, so registration does not wait for the mail server |
+| `reminders.tasks.send_deadline_reminders` | every day at 07:00 UTC (08:00 Berlin), Celery beat | goes through all active contracts and emails the owner when the days left equal the user's reminder days. Before sending, it checks `ReminderLog`; after sending, it writes a log row. Running it twice on the same day sends nothing new. If a mail fails, the other reminders are still sent and the task retries up to 5 times (after 1, 2, 4, 8, 16 minutes) with the same date; already sent reminders are skipped |
+| `accounts.tasks.send_welcome_email` | after registration (`.delay()`) | sends a welcome email, so registration does not wait for the mail server. Retries automatically on mail errors (up to 5 times, growing wait, max 15 minutes) |
 
 The worker and beat need Redis. Start Redis with `docker compose up -d`, then in two terminals:
 
@@ -304,13 +304,16 @@ celery -A fristo beat -l info
 
 All endpoints are under `/api/` and return JSON. Opened in a browser, Django REST Framework shows a browsable page.
 
-- **Authentication:** the normal Fristo login (session). Log in on the site, then open the API in the same browser.
+- **Authentication:** two ways.
+    - **Session:** the normal Fristo login. Log in on the site, then open the API in the same browser (the dashboard widget uses this).
+    - **Token:** for scripts and other clients without a browser. `POST /api/token/` with `username` and `password` returns a token; send it in every request as the header `Authorization: Token <token>`. Token requests need no CSRF token. django-axes also protects this endpoint.
 - **Permissions:** private by default (`IsAuthenticated`). Without a login, private endpoints return **403**.
 - **Privacy:** private endpoints filter by `request.user` in `get_queryset()`. Another user's id returns **404**, and the owner field is never in the response.
 - **Pagination:** 10 items per page (`?page=2`); an invalid page returns 404.
 
 | Method | URL | Access | What it does |
 | --- | --- | --- | --- |
+| POST | `/api/token/` | public | get your API token with `username` and `password`; wrong login returns 400 |
 | GET | `/api/providers/` | public | provider directory; `?search=` (name), `?ordering=name`, `-name`, `kind` |
 | GET | `/api/contracts/` | owner | own contracts, newest first, with `days_left` and `last_day_to_cancel` |
 | POST | `/api/contracts/` | owner | create a contract; the category must belong to the user (otherwise 400) |
@@ -354,6 +357,13 @@ Example: `GET /api/stats/`
 ```
 
 `next_deadline` is `null` when no active contract has a deadline.
+
+Example with a token (PowerShell):
+
+```powershell
+curl.exe -X POST http://56.228.115.106/api/token/ -d "username=demo_user" -d "password=FristoDemo2026!"
+curl.exe http://56.228.115.106/api/stats/ -H "Authorization: Token <your token>"
+```
 
 Example: `PATCH /api/letters/3/status/` with `{"status": "done"}` returns `{"id": 3, "title": "...", "status": "done"}`.
 
